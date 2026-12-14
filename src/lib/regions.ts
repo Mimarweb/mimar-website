@@ -106,10 +106,10 @@ export const regions: Record<string, Region> = {
     path: "/3d-visualization-services-uae",
     name: "UAE",
     city: "Dubai",
-    seoTitle: "Top Professional 3D Visualizer in UAE | Mimar Studios",
+    seoTitle: "3D Visualizer & Rendering Company Dubai, UAE | Mimar Studios",
     // Description, H1, H2 and H3 from Deliverable 5 (19 Nov 2026, SEO_MIGRATION.md point 35).
     description:
-      "Looking for an expert 3D visualizer in Dubai and Abu Dhabi? Mimar Studios delivers premium off-plan rendering and architectural visuals across UAE.",
+      "3D visualization services in Dubai, Abu Dhabi and the UAE: photorealistic renders, walkthroughs and VR tours for off-plan projects. See our Dubai work.",
     keywords: [
       "3d visualizer",
       "3d rendering dubai",
@@ -118,14 +118,14 @@ export const regions: Record<string, Region> = {
       "3d rendering services dubai",
       "3d architectural visualization dubai",
     ],
-    h1: "3D Visualizer & Rendering Services in UAE",
+    h1: "3D Visualization in Dubai & UAE",
     label: "3D Visualization Services UAE",
     // Up-link to the Middle East hub, which links back down here (Deliverable 5).
     relatedRegions: ["middleEast"],
     // Keep this to roughly two lines - the hero uses max-w-xl, matching the
     // short, punchy subheads on the service pages.
     intro:
-      "Photorealistic rendering, animation and virtual tours for developers building in Dubai, Abu Dhabi and across the Emirates.",
+      "3D visualization services in the UAE: renders, walkthrough animations and VR tours for developers in Dubai and Abu Dhabi.",
     projectSlugs: [
       "aark-residences",
       "amer-al-ghurair",
@@ -135,13 +135,13 @@ export const regions: Record<string, Region> = {
       "karma-trinity",
     ],
     marketCopy:
-      "Making a mark in Dubai's skyline is not an easy feat. Mimar Studios works with developers, architects and real estate teams across Dubai, Abu Dhabi, Sharjah and the wider UAE - producing renderings, cinematics, VR tours and 3D on plan in-house. Architectural visualization makes a development more appealing and interactive for buyers, and helps it sell faster, which matters in a market where most units are sold off-plan. Explore our [core 3D visualization services](/services/3d-visualization) for the full scope of work.",
+      "Mimar Studios is a 3D architectural visualization company with an office in Dubai. We work with developers, architects and real estate teams across Dubai, Abu Dhabi, Sharjah and the wider UAE, producing architectural rendering, animation, VR tours and [3D on plan](/services/3d-visualization-hamza/3d-on-plan) in-house. In a market where many units are sold off-plan, buyers decide from what they can see before anything is built. Explore our [core 3D visualization services](/services/3d-visualization) for the full scope of work.",
     // Deliverable 5 asked for "Glass-Facade Sunlight Simulation"; "studies" describes what a render
     // actually shows (light at a chosen time of day) without implying an engineering analysis.
     marketHeading: "Off-Plan Real Estate Marketing & Glass-Facade Sunlight Studies",
     localHeading: {
       heading: "Serving Luxury Developers Across Dubai, Abu Dhabi & Sharjah",
-      body: "Aark Residences, Amer Al Ghurair, Divine Golf, Divine Residencia, H&S and Karma Trinity are all Dubai developments we visualized. Facades are rendered at the times of day buyers will see them, so glazing, reflections and shade read as they will on site.",
+      body: "Aark Residences, Amer Al Ghurair, Divine Golf, Divine Residencia, H&S and Karma Trinity are all Dubai developments we visualized. Our 3D rendering services in Dubai cover interiors, exteriors, walkthroughs and fly-throughs, and can start from plans, elevations or sketches.",
     },
     services: [
       {
@@ -171,28 +171,34 @@ export const regions: Record<string, Region> = {
     ],
     reasons: [
       {
-        title: "Attention to detail",
-        body: "Well-organized and meticulous results that make architectural and real estate projects more prominent in the market.",
+        title: "Six Dubai projects",
+        body:
+          "Every render set is on its own project page.",
       },
       {
-        title: "Competent team",
-        body: "A smart, accomplished and professional team - what makes us a trustworthy name for 3D visualization services in Dubai, Sharjah and other cities of the UAE.",
+        title: "A Dubai office",
+        body:
+          "WeWork One Central, The Offices 4, Dubai World Trade Centre, with a direct line.",
       },
       {
-        title: "3D expertise",
-        body: "We work with the latest 3D tools, software and technology. Visualizers and architectural experts work together on every project.",
+        title: "Review before the final render",
+        body:
+          "You agree the greyscale views first, and we take revisions at each stage.",
       },
       {
-        title: "Multiple revisions",
-        body: "We take feedback seriously and review the work at every stage until you are satisfied with the final result.",
+        title: "Itemised quotes in AED",
+        body:
+          "Priced by views, detail, scale and schedule.",
       },
       {
-        title: "Cost-effective",
-        body: "Exceptional-quality visualization at rates that make us the first choice for clients across the United Arab Emirates.",
+        title: "NDA as standard",
+        body:
+          "Unreleased developments stay private.",
       },
       {
-        title: "Commitment to excellence",
-        body: "Every project gets our full attention and technical expertise from the first brief through to final delivery.",
+        title: "Gulf working hours",
+        body:
+          "With overlap into European and Asian schedules.",
       },
     ],
     office: {
@@ -215,8 +221,6 @@ export const regions: Record<string, Region> = {
     currency: "AED",
     compliance: [
       "Deliverables prepared in formats used for Dubai Municipality and RERA submissions",
-      "Gulf Standard Time working hours with overlap into European and Asian schedules",
-      "NDAs signed for unreleased developments as standard",
     ],
     // Carried over verbatim from the old WordPress page, which showed these
     // three in a slider. Real named clients are the page's only third-party
@@ -243,34 +247,44 @@ export const regions: Record<string, Region> = {
     ],
     faqs: [
       {
-        question: "What is 3D rendering in real estate?",
-        answer:
-          "In real estate, 3D rendering is the process of creating high-resolution images of a property with intricate detail - materials, lighting, landscaping and context - before the building exists. Developers use these renders for off-plan sales, marketing campaigns and investor presentations.",
-      },
-      {
-        question: "What are the benefits of virtual tours?",
-        answer:
-          "360 panoramic tours of a real estate or construction site give an in-depth view of the property, interiors and surroundings without a site visit. For UAE developers selling to overseas investors, a web tour lets a buyer explore a unit from another country before it is built.",
-      },
-      {
         question: "How much do architectural 3D visualization services cost in the UAE?",
         answer:
-          "Cost depends on the number of views, level of detail, scale of the development and turnaround required. Pricing is quoted per project in AED. Contact our team with your drawings and a short brief and we will return an itemised quote.",
+          "Cost depends on the number of views, the level of detail, the size of the development and the turnaround required. We quote each project in AED. Send your drawings and a short brief and we will return an itemised quote.",
       },
       {
-        question: "Do you work with developers in Dubai and Abu Dhabi?",
+        question: "How fast can Mimar Studios deliver 3D renders for off-plan launches in Dubai and Abu Dhabi?",
         answer:
-          "Yes. We have delivered visualization for developments across Dubai including Aark Residences, Amer Al Ghurair, Divine Golf, Divine Residencia, H&S and Karma Trinity, and we work with developers and architects throughout the UAE.",
+          "A single still render is typically produced within 5-7 working days of approved inputs. Rush work can often be delivered in two to three working days once the greyscale stage is signed off. Larger sets and films are scheduled with you.",
       },
       {
-        question: "How quickly can you deliver a render?",
+        question: "Do you work with developers in Dubai, Abu Dhabi and Sharjah?",
         answer:
-          "A single still render is typically produced within 5-7 working days from approved inputs. Rush work can often be delivered in two to three working days once the greyscale stage is signed off.",
+          "Yes. As a 3D visualization company in Dubai, we have visualized six developments there, including Karma Trinity and Aark Residences, and we work with developers and architects throughout the UAE, including Abu Dhabi and Sharjah.",
+      },
+      {
+        question: "Can you make a 3D architectural walkthrough?",
+        answer:
+          "Yes. We produce 3D walkthrough animation, fly-throughs and cinematic films for Dubai developments from the same 3D model as the still renders.",
+      },
+      {
+        question: "Do you design buildings as well as render them?",
+        answer:
+          "Yes. The studio offers architectural design from concept and master planning through construction documentation, as well as 3D visualization.",
       },
       {
         question: "What do you need from me to start?",
         answer:
-          "Plans, elevations, a material direction and any useful references. If drawings are incomplete we can work from sketches and develop the detail with you during the greyscale stage.",
+          "Plans, elevations, a material direction and any useful references. If drawings are incomplete, we can work from sketches and develop the detail with you during the greyscale stage.",
+      },
+      {
+        question: "What is 3D rendering in real estate?",
+        answer:
+          "It is the process of creating detailed images of a property, with materials, lighting, landscaping and surroundings, before the building exists. Developers use them for off-plan sales, campaigns and investor presentations.",
+      },
+      {
+        question: "What are the benefits of virtual tours?",
+        answer:
+          "A 360° tour shows the property, its interiors and surroundings without a site visit. A developer selling to overseas buyers can let them explore a unit from another country before it is built.",
       },
     ],
     keyFacts: [
@@ -278,7 +292,7 @@ export const regions: Record<string, Region> = {
       "UAE projects delivered include Aark Residences, Amer Al Ghurair, Divine Golf, Divine Residencia, H&S and Karma Trinity, all in Dubai.",
       "A single still render is typically delivered within 5-7 working days of approved inputs.",
       "Services include photorealistic stills, cinematic animation, VR experiences, 360 web tours and interactive property tools.",
-      "The studio has completed 270+ projects across 14 countries since 2019, with offices in Islamabad, Jeddah, Dubai and the United States.",
+      "The studio has completed 250+ client projects in 10+ countries since 2019, with offices in Islamabad, Jeddah, Dubai and the United States.",
     ],
   },
   usa: {
@@ -555,7 +569,7 @@ export const regions: Record<string, Region> = {
       "US projects delivered include Nomi Downtown, an urban mixed-use development in Miami, and The Garden Residences.",
       "A single still render is typically delivered within 5-7 working days of approved inputs.",
       "Services include photorealistic stills, cinematic animation, VR experiences, 360 web tours and interactive property tools.",
-      "The studio has completed 270+ projects across 14 countries since 2019 and works from imperial drawings for US clients.",
+      "The studio has completed 250+ client projects in 10+ countries since 2019 and works from imperial drawings for US clients.",
     ],
   },
   saudiArabia: {
@@ -722,7 +736,7 @@ export const regions: Record<string, Region> = {
       "Saudi work delivered includes NANA 222, a contemporary development in Riyadh.",
       "A single still render is typically delivered within 5-7 working days of approved inputs.",
       "Services include photorealistic stills, cinematic animation, VR experiences, 360 web tours and interactive property tools.",
-      "The studio has completed 270+ projects across 14 countries since 2019 and works the Sunday to Thursday Gulf week.",
+      "The studio has completed 250+ client projects in 10+ countries since 2019 and works the Sunday to Thursday Gulf week.",
     ],
   },
   pakistan: {
@@ -900,7 +914,7 @@ export const regions: Record<string, Region> = {
       "Pakistani projects delivered include Faisal Town II and Faisal Hills in Islamabad, HMR in Karachi, Lake City in Lahore and DHA Multan Highrise.",
       "A single still render is typically delivered within 5-7 working days of approved inputs.",
       "Services include photorealistic stills, cinematic animation, VR experiences, 360 web tours, interactive property tools and branding.",
-      "The studio has completed 270+ projects across 14 countries since 2019, with a team of 40+ based in Islamabad.",
+      "The studio has completed 250+ client projects in 10+ countries since 2019, with a team of 40+ based in Islamabad.",
     ],
   },
   middleEast: {
@@ -1098,7 +1112,7 @@ export const regions: Record<string, Region> = {
       "Middle East projects delivered include six developments in Dubai, NANA 222 in Riyadh and Amerat Park in Muscat.",
       "The studio has locations in Dubai and Jeddah, and its main studio in Islamabad, Pakistan.",
       "A single still render is typically delivered within 5-7 working days of approved inputs.",
-      "The studio has completed 270+ projects across 14 countries since 2019.",
+      "The studio has completed 250+ client projects in 10+ countries since 2019.",
     ],
   },
 };

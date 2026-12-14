@@ -15,6 +15,10 @@ import { developmentsAr, deliveredAr, localizeRegion, officesAr, regionUi } from
 import { projectCoverAlt } from "@/lib/project-alt";
 import { linkedText } from "@/components/ui/LinkedText";
 import { LatestArticles } from "@/components/blog/ArticleExtras";
+import { ConsultationCta } from "@/components/services/shared";
+import { SectionHeading } from "@/components/services/ArchitecturalDesignSections";
+import { UaeFacts, UaeLight, UaeMarket, UaeProcess, UaeProjects, UaeWhy } from "@/components/regions/UaeSections";
+import { uaeCopy } from "@/content/pages/uae";
 
 /**
  * "Global offices" is dropped here: it is a company-wide figure that says
@@ -30,6 +34,10 @@ const regionStatIndexes = stats.flatMap((stat, index) => (stat.label !== "Global
  * could only output text blocks - that is why they carried three images and no
  * projects, contact details or CTA. This template leads with the work instead,
  * which is what the studio actually sells.
+ *
+ * The UAE page (content plan v2, 14 Dec 2026) takes the core service pages' headline and headings, keeps the
+ * hero, proof bar, services showcase, testimonials, figures and FAQs, and adds its own sections from
+ * UaeSections. The other four country pages are unchanged.
  */
 export default function RegionLanding({ region: englishRegion, lang = "en" }: { region: Region; lang?: Locale }) {
   const ar = lang === "ar";
@@ -43,6 +51,7 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
     .filter(Boolean)
     .map((related) => localizeRegion(related, lang));
   const hero = projects[0];
+  const uae = englishRegion.path === regions.uae.path ? uaeCopy[lang] : undefined;
   const localizedStatList = localizedStats(lang);
   const regionStats = regionStatIndexes.map((index) => localizedStatList[index]);
   // Latin-script runs (phone numbers, client names) are isolated in Arabic so
@@ -82,68 +91,196 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
         ? "md:grid-cols-2"
         : "md:grid-cols-2 lg:grid-cols-3";
 
+  /* Hero - full-bleed project render, not an article header */
+  const heroSection = (
+    <section data-band className="relative flex h-[100svh] min-h-[32rem] items-end overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
+      {hero && (
+        <Image
+          src={hero.cover}
+          alt={uae?.projects.cards[hero.slug]?.alt ?? projectCoverAlt(hero, lang)}
+          fill
+          priority
+          unoptimized
+          quality={90}
+          sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
+          className="object-cover"
+        />
+      )}
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
+        <Reveal>
+          <p className="eyebrow mb-8 text-paper/65">/ {region.city}{comma(lang)}{region.name}</p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          {/* One heading size on the country pages; the UAE page takes the core service pages' size. Its Arabic
+              heading is too long for that size (three lines, cut off under the header on a laptop), so it is smaller. */}
+          <h1 className={uae
+            ? ar
+              ? "max-w-5xl text-balance break-words text-[clamp(2.25rem,7.5vw,6rem)] font-medium leading-[1.2]"
+              : "max-w-5xl break-words text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.065em]"
+            : `max-w-6xl text-balance break-words font-medium uppercase ${
+                ar ? "text-[clamp(2rem,6vw,4rem)] leading-[1.2]" : "text-[clamp(2.1rem,6.5vw,5rem)] leading-[.9] tracking-[-.05em]"
+              }`}>
+            {region.h1}
+          </h1>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{region.intro}</p>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <Link href={href("/contact")} data-quote="region-hero" className="button-pill mt-10 text-paper">{dict.common.requestQuote}</Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+
+  /* Local proof bar - buyer must know within seconds that we are here */
+  const proofBar = (
+    <section data-band className="border-b border-line bg-paper">
+      <div className="container-page grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
+        <Reveal>
+          <p className="eyebrow text-muted">{ui.office}</p>
+          <p className="mt-3 text-sm">{region.office.city}</p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <p className="eyebrow text-muted">{ui.directLine}</p>
+          <a href={`tel:${region.office.phone.replace(/\s/g, "")}`} className="mt-3 block text-sm hover:text-accent">
+            {ltr(region.office.phone)}
+          </a>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="eyebrow text-muted">{ui.quotedIn}</p>
+          <p className="mt-3 text-sm">{region.currency}</p>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <p className="eyebrow text-muted">{ui.projectsHere}</p>
+          <p className="mt-3 text-sm">{ar ? deliveredAr(projects.length) : <>{projects.length} delivered</>}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+
+  /* Stats - same treatment as the studio block on the homepage: accent-coloured, count-up values with the label beneath. */
+  const statsBlock = (
+    <section className="container-page mx-auto max-w-7xl py-4 md:py-8">
+      <div className="grid grid-cols-2 lg:grid-cols-5">
+        {regionStats.map((stat, index) => (
+          <Reveal
+            key={stat.label}
+            delay={index * 0.08}
+            className="group flex min-h-40 flex-col items-center justify-center border-b border-line px-4 py-7 text-center transition-colors duration-300 even:border-s lg:col-span-1 lg:min-h-44 lg:border-b-0 lg:border-s-0 lg:border-e lg:px-5 lg:py-8 lg:last:border-e-0"
+          >
+            <p className="text-[clamp(2.5rem,4.5vw,5rem)] leading-none tracking-[-0.05em] text-accent">
+              <AnimatedStatValue value={stat.value} locale={lang} />
+            </p>
+            <p className="eyebrow mt-5 flex min-h-10 max-w-32 items-start justify-center text-muted">{stat.label}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+
+  /* Testimonials - the same editorial blockquote treatment as /about-us: rule above, large quote, eyebrow attribution. The old page used a slider, which hid two of the three quotes behind arrows; stacking them means all three are visible and crawlable. */
+  const testimonialsBlock = region.testimonials.length > 0 && (
+      <section className="container-page py-16 md:py-32" aria-labelledby="region-testimonials-heading">
+        {uae ? (
+          <SectionHeading id="region-testimonials-heading" eyebrow={uae.testimonials.eyebrow} heading={uae.testimonials.heading} />
+        ) : (
+          <Reveal>
+            <h2 id="region-testimonials-heading" className="eyebrow mb-12 text-muted">
+              {ui.testimonialsHeading[0]}{region.name}{ui.testimonialsHeading[1]}
+            </h2>
+          </Reveal>
+        )}
+        <div className={`grid gap-x-10 ${testimonialColumns}`}>
+          {region.testimonials.map((testimonial, index) => (
+            <Reveal key={testimonial.name} delay={(index % 2) * 0.05}>
+              <blockquote className="border-t border-line py-9">
+                <p className="text-xl leading-tight tracking-[-.02em] md:text-2xl">
+                  &ldquo;{testimonial.quote}&rdquo;
+                </p>
+                <footer className="eyebrow mt-8 text-muted">
+                  {isolate(testimonial.name)} - {testimonial.city}
+                </footer>
+              </blockquote>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    );
+
+  /* Verified Google Business Profile locations. These are on the page because the LocalBusiness markup carries their addresses, and Google expects marked-up detail to be visible to a reader too. It is also the crawlable text that ties each city we already rank for to a real address. */
+  const locationsBlock = region.locations.length > 0 && (
+      <section data-office className="container-page py-16 md:py-28" aria-labelledby="region-locations-heading">
+        <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="region-locations-heading" className="eyebrow text-muted">{ui.locationsHeading[0]}{region.name}{ui.locationsHeading[1]}</h2>
+          <p className="eyebrow text-accent">
+            {ar ? officesAr(region.locations.length) : <>{region.locations.length} {region.locations.length === 1 ? "office" : "offices"}</>}
+          </p>
+        </div>
+        <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {region.locations.map((location, index) => (
+            <Reveal key={`${location.city}-${location.streetAddress}`} delay={(index % 3) * 0.05}>
+              <div className="border-t border-line pt-5">
+                <h3 className="text-lg">
+                  {location.city}
+                  {location.area ? `${comma(lang)}${location.area}` : ""}
+                </h3>
+                <p className="section-body mt-2 text-sm">
+                  {location.streetAddress}
+                  {location.postalCode ? `${comma(lang)}${location.postalCode}` : ""}
+                </p>
+                <a
+                  href={`tel:${location.phone.replace(/[^\d+]/g, "")}`}
+                  className="mt-2 block text-sm transition-colors hover:text-accent"
+                >
+                  {ltr(location.phone)}
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    );
+
+  const faqBlock = (
+    <FaqSection
+      items={region.faqs}
+      lang={lang}
+      dict={dict}
+      heading={region.headings?.faq ?? `${ui.faqHeading[0]}${region.name}${ui.faqHeading[1]}`}
+      design={uae ? "core" : "centred"}
+    />
+  );
+
+  if (uae) {
+    return (
+      <div className="even-space">
+        {heroSection}
+        {proofBar}
+        <UaeMarket lang={lang} region={region} related={relatedRegions} />
+        <div data-band>
+          <ServicesPreview lang={lang} dict={dict} heading={ui.servicesHeading} />
+        </div>
+        {statsBlock}
+        <UaeLight lang={lang} />
+        <UaeProcess lang={lang} />
+        <UaeProjects lang={lang} projects={projects} />
+        <UaeWhy lang={lang} reasons={region.reasons} />
+        <UaeFacts lang={lang} region={region} working={`${ui.workingHeading[0]}${region.name}${ui.workingHeading[1]}`} keyFacts={ui.keyFacts} />
+        {testimonialsBlock}
+        {locationsBlock}
+        {faqBlock}
+        <LatestArticles lang={lang} chosen={uae.articles} />
+        <ConsultationCta lang={lang} heading={uae.cta.heading} body={uae.cta.body} bordered={false} longHeading />
+      </div>
+    );
+  }
+
   return (
     <>
-      {/* Hero - full-bleed project render, not an article header */}
-      <section className="relative flex h-[100svh] min-h-[32rem] items-end overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
-        {hero && (
-          <Image
-            src={hero.cover}
-            alt={projectCoverAlt(hero, lang)}
-            fill
-            priority
-            unoptimized
-            quality={90}
-            sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
-            className="object-cover"
-          />
-        )}
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
-          <Reveal>
-            <p className="eyebrow mb-8 text-paper/65">/ {region.city}{comma(lang)}{region.name}</p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            {/* Every country page uses one heading size; the H1s are short enough for two lines on a desktop. */}
-            <h1 className={`max-w-6xl text-balance break-words font-medium uppercase ${
-              ar ? "text-[clamp(2rem,6vw,4rem)] leading-[1.2]" : "text-[clamp(2.1rem,6.5vw,5rem)] leading-[.9] tracking-[-.05em]"
-            }`}>
-              {region.h1}
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{region.intro}</p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <Link href={href("/contact")} data-quote="region-hero" className="button-pill mt-10 text-paper">{dict.common.requestQuote}</Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Local proof bar - buyer must know within seconds that we are here */}
-      <section className="border-b border-line bg-paper">
-        <div className="container-page grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
-          <Reveal>
-            <p className="eyebrow text-muted">{ui.office}</p>
-            <p className="mt-3 text-sm">{region.office.city}</p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <p className="eyebrow text-muted">{ui.directLine}</p>
-            <a href={`tel:${region.office.phone.replace(/\s/g, "")}`} className="mt-3 block text-sm hover:text-accent">
-              {ltr(region.office.phone)}
-            </a>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="eyebrow text-muted">{ui.quotedIn}</p>
-            <p className="mt-3 text-sm">{region.currency}</p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="eyebrow text-muted">{ui.projectsHere}</p>
-            <p className="mt-3 text-sm">{ar ? deliveredAr(projects.length) : <>{projects.length} delivered</>}</p>
-          </Reveal>
-        </div>
-      </section>
-
+      {heroSection}
+      {proofBar}
       {/* Market positioning */}
       <section className="container-page py-16 md:py-28">
         <Reveal><p className="eyebrow mb-10 text-muted">{ui.marketHeading[0]}{region.name}{ui.marketHeading[1]}</p></Reveal>
@@ -246,24 +383,7 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
           its own heading and links straight into each service page. */}
       <ServicesPreview lang={lang} dict={dict} heading={ui.servicesHeading} />
 
-      {/* Stats - same treatment as the studio block on the homepage:
-          accent-coloured, count-up values with the label beneath. */}
-      <section className="container-page mx-auto max-w-7xl py-4 md:py-8">
-        <div className="grid grid-cols-2 lg:grid-cols-5">
-          {regionStats.map((stat, index) => (
-            <Reveal
-              key={stat.label}
-              delay={index * 0.08}
-              className="group flex min-h-40 flex-col items-center justify-center border-b border-line px-4 py-7 text-center transition-colors duration-300 even:border-s lg:col-span-1 lg:min-h-44 lg:border-b-0 lg:border-s-0 lg:border-e lg:px-5 lg:py-8 lg:last:border-e-0"
-            >
-              <p className="text-[clamp(2.5rem,4.5vw,5rem)] leading-none tracking-[-0.05em] text-accent">
-                <AnimatedStatValue value={stat.value} locale={lang} />
-              </p>
-              <p className="eyebrow mt-5 flex min-h-10 max-w-32 items-start justify-center text-muted">{stat.label}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {statsBlock}
 
       {/* Why clients here choose us */}
       <section className="container-page py-16 md:py-28" aria-labelledby="region-why-heading">
@@ -309,78 +429,9 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
         </div>
       </section>
 
-      {/* Testimonials - the same editorial blockquote treatment as /about-us:
-          rule above, large quote, eyebrow attribution. The old page used a
-          slider, which hid two of the three quotes behind arrows; stacking
-          them means all three are visible and crawlable. */}
-      {region.testimonials.length > 0 && (
-        <section className="container-page py-16 md:py-32" aria-labelledby="region-testimonials-heading">
-          <Reveal>
-            <h2 id="region-testimonials-heading" className="eyebrow mb-12 text-muted">
-              {ui.testimonialsHeading[0]}{region.name}{ui.testimonialsHeading[1]}
-            </h2>
-          </Reveal>
-          <div className={`grid gap-x-10 ${testimonialColumns}`}>
-            {region.testimonials.map((testimonial, index) => (
-              <Reveal key={testimonial.name} delay={(index % 2) * 0.05}>
-                <blockquote className="border-t border-line py-9">
-                  <p className="text-xl leading-tight tracking-[-.02em] md:text-2xl">
-                    &ldquo;{testimonial.quote}&rdquo;
-                  </p>
-                  <footer className="eyebrow mt-8 text-muted">
-                    {isolate(testimonial.name)} - {testimonial.city}
-                  </footer>
-                </blockquote>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Verified Google Business Profile locations.
-          These are on the page because the LocalBusiness markup carries their
-          addresses, and Google expects marked-up detail to be visible to a
-          reader too. It is also the crawlable text that ties each city we
-          already rank for to a real address. */}
-      {region.locations.length > 0 && (
-        <section className="container-page py-16 md:py-28" aria-labelledby="region-locations-heading">
-          <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h2 id="region-locations-heading" className="eyebrow text-muted">{ui.locationsHeading[0]}{region.name}{ui.locationsHeading[1]}</h2>
-            <p className="eyebrow text-accent">
-              {ar ? officesAr(region.locations.length) : <>{region.locations.length} {region.locations.length === 1 ? "office" : "offices"}</>}
-            </p>
-          </div>
-          <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-            {region.locations.map((location, index) => (
-              <Reveal key={`${location.city}-${location.streetAddress}`} delay={(index % 3) * 0.05}>
-                <div className="border-t border-line pt-5">
-                  <h3 className="text-lg">
-                    {location.city}
-                    {location.area ? `${comma(lang)}${location.area}` : ""}
-                  </h3>
-                  <p className="section-body mt-2 text-sm">
-                    {location.streetAddress}
-                    {location.postalCode ? `${comma(lang)}${location.postalCode}` : ""}
-                  </p>
-                  <a
-                    href={`tel:${location.phone.replace(/[^\d+]/g, "")}`}
-                    className="mt-2 block text-sm transition-colors hover:text-accent"
-                  >
-                    {ltr(location.phone)}
-                  </a>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <FaqSection
-        items={region.faqs}
-        lang={lang}
-        dict={dict}
-        heading={region.headings?.faq ?? `${ui.faqHeading[0]}${region.name}${ui.faqHeading[1]}`}
-      />
+      {testimonialsBlock}
+      {locationsBlock}
+      {faqBlock}
 
       {/* The site's standard closing CTA - same component every other page uses */}
       <LatestArticles lang={lang} />
