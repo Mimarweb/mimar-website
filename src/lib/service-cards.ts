@@ -87,7 +87,7 @@ const cards: Omit<ServiceCard, "href">[] = [
     title: "Branding",
     slug: "branding",
     description: "Strategic brand identities and visual systems that make projects recognizable across every touchpoint.",
-    deliverables: ["Brand Identity", "Corporate stationery", "Marketing collateral"],
+    deliverables: ["Branding Collateral", "Corporate stationery", "Marketing collateral"],
     media: "/services/branding/hero.png",
     mediaType: "image",
   },

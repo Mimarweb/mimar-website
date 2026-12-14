@@ -9,8 +9,9 @@ import {
   subServiceJsonLd,
 } from "@/components/services/shared";
 import FaqSection from "@/components/sections/FaqSection";
+import Link from "@/components/ui/Link";
 import Reveal from "@/components/ui/Reveal";
-import { localizeDigits, type Locale } from "@/i18n/config";
+import { localeHref, localizeDigits, pick, type Locale } from "@/i18n/config";
 import { localizeBrandingMarketingSubService } from "@/lib/ar/localized-sub-services";
 import { getServiceUi } from "@/lib/ar/service-ui";
 import { serviceImageAlt } from "@/lib/service-alt";
@@ -21,6 +22,7 @@ import {
   type BrandingMarketingSubService,
 } from "@/lib/branding-marketing-sub-services";
 import { buildMetadata, jsonLdScript } from "@/lib/seo";
+import { servicePath } from "@/lib/service-details";
 
 export function brandingMarketingStaticParams(parent: BrandingMarketingParent) {
   return Object.keys(brandingMarketingSubServices[parent]).map((slug) => ({ slug }));
@@ -69,6 +71,16 @@ export default function BrandingMarketingSubServiceView({ service: baseService, 
               <p className={index === 0 ? leadClass(lang) : "section-body mt-6 max-w-xl text-lg"}>{paragraph}</p>
             </Reveal>
           ))}
+          {/* Branding sub-pages link up to the core page with the words it targets, like the other sub-pages (11 Dec 2026). */}
+          {service.parent === "branding" && (
+            <Reveal delay={0.15}>
+              <p className="section-body mt-6 max-w-xl text-sm">
+                {pick(lang, "Part of our ", "جزء من ")}
+                <Link href={localeHref(lang, servicePath("branding"))} className="underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent">{pick(lang, "real estate branding services", "خدمات الهوية التجارية للعقارات")}</Link>
+                {pick(lang, ".", " لدينا.")}
+              </p>
+            </Reveal>
+          )}
         </div>
       </section>
 

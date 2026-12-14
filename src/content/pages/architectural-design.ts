@@ -21,7 +21,7 @@ type Heading = readonly [string, string];
 
 /**
  * The extra sections of a rewritten core service page (Architectural Design, then 3D Visualization and
- * Interactive Services, 10 Dec 2026). The pages show the same sections in the same order and design.
+ * Interactive Services, 10 Dec 2026, and Branding, 11 Dec 2026). The pages show the same sections in the same order and design.
  */
 export type CoreServiceCopy = {
   /** Heading block over the service tiles. */
@@ -37,10 +37,11 @@ export type CoreServiceCopy = {
     /** The other design projects, shown as cards: the kind of work and the project slugs. */
     more: { label: string; slugs: string[] }[];
     /**
-     * Live tours shown as the project cards instead of `detail.projects` (Interactive Services). `page` marks a
-     * Next.js page with an Arabic twin; the others are static tour exports, opened as they are.
+     * Cards shown instead of `detail.projects`: live tours (Interactive Services) or flipbooks (Branding). `page`
+     * marks a Next.js page with an Arabic twin; the others are static tour exports, opened as they are. A full
+     * https:// address (a flipbook) opens in a new tab. `alt` replaces the default 360° tour alt text; `position` is the CSS object-position when the middle crop cuts words off.
      */
-    tours?: { name: string; caption: string; href: string; image: string; page?: boolean }[];
+    tours?: { name: string; caption: string; href: string; image: string; page?: boolean; alt?: string; position?: string }[];
   };
   /** A heading for the country links; without it the default 3D Visualization block is used. */
   regions?: { heading: string };
