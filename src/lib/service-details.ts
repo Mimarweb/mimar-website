@@ -283,11 +283,13 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     next: "branding",
   },
   branding: {
-    slug: "branding", title: "Branding", eyebrow: "Service 04 / 05",
-    intro: "A strong project needs more than a logo. We build a clear identity system that holds together from the first presentation to the final campaign.",
+    // Content plan v5 (11 Dec 2026). The H1 is the page's biggest search ("branding services"); the title stays
+    // "Branding" for the menu, cards and breadcrumb. The rest of the page is in src/content/pages/branding.ts.
+    slug: "branding", title: "Branding", heading: "Branding Services", eyebrow: "Service 04 / 05",
+    intro: "Mimar Studios offers real estate branding for developers: brand identity, brand guidelines, stationery, and the brochures and hoardings that launch a project.",
     hero: "/services/branding/hero.png",
     includedImage: "/services/branding/hero.png",
-    outputs: ["Brand Identity", "Corporate stationery", "Marketing collateral"],
+    outputs: ["Branding Collateral", "Corporate stationery", "Marketing collateral"],
     outputImages: ["/service-media/branding-identity.png", "/services/branding/corporate-stationery.jpg", "/services/branding/marketing-collateral.jpg"],
     outputLinks: [
       brandingMarketingSubServicePath("branding", "branding-collateral"),
@@ -296,22 +298,21 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     showFacts: false,
     processImage: "/services/branding/process.png",
-    portfolio: [
-      { title: "Olivia Residences", category: "Brand Manual", url: "https://online.fliphtml5.com/lutjp/rcen/" },
-      { title: "Deca Properties", category: "Brand Manual", url: "https://online.fliphtml5.com/lutjp/dbnp/" },
-      { title: "Aark Residences", category: "Brand Manual", url: "https://online.fliphtml5.com/lutjp/zphp/" },
-      { title: "Trinity Residences", category: "Real Estate Project Brochure", url: "https://online.fliphtml5.com/lutjp/ucky/" },
-      { title: "Aurum One", category: "Real Estate Project Brochure", url: "https://online.fliphtml5.com/lutjp/biyq/" },
-      { title: "Serene Towers", category: "Real Estate Project Brochure", url: "https://online.fliphtml5.com/lutjp/nkfm/" },
-      { title: "Beverly Hills Resorts", category: "Real Estate Project Brochure", url: "https://online.fliphtml5.com/lutjp/knih/" },
-      { title: "Oak Square", category: "Real Estate Project Brochure", url: "https://online.fliphtml5.com/lutjp/seox/" },
-      { title: "PIPE '22", category: "Real Estate Project Brochure", url: "https://online.fliphtml5.com/lutjp/amay/" },
+    process: [
+      ["Research", "We study the project, the buyers it is for and the competing projects around it."],
+      ["Values and name", "We agree what the brand stands for and who it speaks to, and propose a naming direction if the project needs one."],
+      ["Visual identity", "We design the logo system, colour palette, typography and visual language, and put them together in a brand manual."],
+      ["Collateral and print", "The identity is applied to stationery and business cards, brochures, pamphlets, hoardings, billboards, standees, invitations, packaging and branded merchandise, and we manage the printing if you want."],
     ],
-    showProjects: false,
-    process: [["Identity", "Logo, visual language, typography and colour systems are developed into a cohesive brand identity."], ["Application", "Brand identity is translated across stationery, business cards, packaging and branded merchandise."], ["Collateral", "Brochures, pamphlets, billboards, standees, invitations and promotional materials are designed for consistent communication."]],
-    included: ["Logo system", "Typography & colour", "Brand guidelines", "Sales collateral"],
+    included: ["Naming direction", "Brand guidelines", "Social media templates", "Signage", "Packaging and merchandise", "Printing and production"],
     projects: [],
-    faqs: [["Can you create a complete identity from scratch?", "Yes. We can develop the strategy, naming direction, visual identity and complete guideline system."], ["Can you refresh an existing property brand?", "Yes. We can retain recognizable equity while improving the identity and how it works across digital and printed applications."], ["Do you design launch collateral too?", "Yes. Brochures, presentations, social templates, signage and other launch materials can be included in the scope."], ["Can you arrange printing as well?", "Yes. We can manage printing and production for approved stationery, brochures, packaging and other brand collateral for our clients."]],
+    faqs: [
+      ["What is real estate branding?", "Real estate branding is the name, logo, visual identity and message that make a developer or a project recognisable to buyers. Our branding services for real estate cover brand strategy and a naming direction, the logo and visual identity, brand guidelines, corporate stationery, and marketing collateral such as brochures, hoardings, billboards, invitations and other promotional materials. We can also manage the printing."],
+      ["Can you create a brand identity from scratch?", "Yes. We can develop the strategy, naming direction, visual identity and full brand guidelines for a company or for a single project, as we did for the brand manuals of Olivia Residences and Aark Residences."],
+      ["Can you refresh an existing property brand?", "Yes. We can keep what people already recognise and improve the identity so it stays cohesive across digital and printed applications."],
+      ["Can you arrange printing as well?", "Yes. We manage printing and production for approved stationery, brochures, packaging and other brand collateral."],
+      ["How much do real estate branding services cost?", "It depends on the scope: a logo and stationery, a full brand identity with a brand manual, or a launch set with brochures and hoardings. Tell us what the project needs and we will reply with a quote."],
+    ],
     next: "marketing",
   },
   marketing: {

@@ -21,6 +21,7 @@ import { LinkedAnswer, MoreProjects, OneStudio, SectionHeading, Sectors, section
 import { architecturalDesignCopy } from "@/content/pages/architectural-design";
 import { threeDVisualizationCopy } from "@/content/pages/3d-visualization";
 import { interactiveServicesCopy } from "@/content/pages/interactive-services";
+import { brandingCopy } from "@/content/pages/branding";
 
 /**
  * Shared layout for /services/{slug} and /services/interactive-services/{slug},
@@ -38,7 +39,6 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
     tourAlt: (project: string, title: string) =>
       pick(lang, `${project} ${title} 360° virtual tour`, `جولة افتراضية 360° - ${project} - ${title}`),
     byMimar: (title: string) => pick(lang, `${title} by Mimar Studios`, `${title} من استوديوهات معمار`),
-    flipbook: (title: string) => pick(lang, `${title} flipbook preview`, `معاينة كتيب ${title}`),
   };
   const arrow = externalArrow(lang);
   const arrowMove = rtl ? "group-hover:-translate-x-1" : "group-hover:translate-x-1";
@@ -60,13 +60,16 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
       .filter((project) => project !== undefined),
     lang,
   );
-  // Architectural Design (content plan v3, 1 Dec), 3D Visualization (content plan v3, 10 Dec) and Interactive Services
-  // (content plan v2, 10 Dec) carry the same extra sections, in the same order and design (`rich`): the core service
-  // pages are meant to look alike. Every other service renders as before.
+  // Architectural Design (content plan v3, 1 Dec), 3D Visualization (content plan v3, 10 Dec), Interactive Services
+  // (content plan v2, 10 Dec) and Branding (content plan v5, 11 Dec) carry the same extra sections, in the same order
+  // and design (`rich`): the core service pages are meant to look alike. Every other service renders as before.
   const arch = englishDetail.slug === "architectural-design" ? architecturalDesignCopy[lang] : null;
   const viz = englishDetail.slug === "3d-visualization" ? threeDVisualizationCopy[lang] : null;
   const ix = englishDetail.slug === interactiveServicesSlug ? interactiveServicesCopy[lang] : null;
-  const rich = arch ?? viz ?? ix;
+  const br = englishDetail.slug === "branding" ? brandingCopy[lang] : null;
+  const rich = arch ?? viz ?? ix ?? br;
+  // Interactive Services and Branding use the Architectural Design "Where we work" block.
+  const regionCopy = arch ?? ix ?? br;
   const tourCards = rich?.projects.tours ?? [];
   const StepHeading = rich ? "h3" : "h2";
   const nextEnglish = serviceDetails[detail.next];
@@ -292,18 +295,11 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
             {detail.portfolio.map((item, index) => (
               <Reveal key={item.url} delay={(index % 3) * 0.05}>
                 <a href={item.url} target="_blank" rel="noreferrer" className="group block">
-                  {detail.slug === "branding" ? (
-                    <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-                      <iframe src={item.url} title={ui.flipbook(item.title)} loading="lazy" tabIndex={-1} aria-hidden="true" className="pointer-events-none h-full w-full border-0 transition-transform duration-700 group-hover:scale-[1.015]" />
-                      <div className="absolute inset-0 bg-black/5 transition-colors group-hover:bg-transparent" />
-                    </div>
-                  ) : (
-                    <div className="flex aspect-[4/3] flex-col justify-between overflow-hidden bg-ink p-6 text-paper transition-colors group-hover:bg-accent sm:p-8">
-                      <span className="eyebrow text-paper/45">{ui.mimarDigital}</span>
-                      <p className="break-words text-[clamp(1.5rem,2.3vw,2.5rem)] leading-[.95] tracking-[-.045em]" dir={rtl ? "ltr" : undefined}>{item.title}</p>
-                      <span className="eyebrow text-paper/55">{`${dict.common.openProject} ${arrow}`}</span>
-                    </div>
-                  )}
+                  <div className="flex aspect-[4/3] flex-col justify-between overflow-hidden bg-ink p-6 text-paper transition-colors group-hover:bg-accent sm:p-8">
+                    <span className="eyebrow text-paper/45">{ui.mimarDigital}</span>
+                    <p className="break-words text-[clamp(1.5rem,2.3vw,2.5rem)] leading-[.95] tracking-[-.045em]" dir={rtl ? "ltr" : undefined}>{item.title}</p>
+                    <span className="eyebrow text-paper/55">{`${dict.common.openProject} ${arrow}`}</span>
+                  </div>
                   <p className="eyebrow mt-4 text-muted">{item.category}</p>
                   <div className="mt-2 flex items-center justify-between gap-4">
                     <h2 className="text-xl tracking-[-.025em]" dir={rtl ? "ltr" : undefined}>{item.title}</h2>
@@ -326,11 +322,11 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
           <div className="grid gap-8 md:grid-cols-3">
             {tourCards.map((tour, index) => (
               <Reveal key={tour.href} delay={(index % 3) * 0.06}>
-                {/* Plain <a>: most tours are static Pano2VR exports, not Next.js routes. */}
-                <a href={withTrailingSlash(tour.page ? localeHref(lang, tour.href) : tour.href)} className="group block">
-                  <div className="relative aspect-video overflow-hidden bg-ink/5"><Image src={tour.image} alt={pick(lang, `${tour.name} 360° virtual tour by Mimar Studios`, `جولة افتراضية 360° - ${tour.name} - استوديوهات معمار`)} fill unoptimized sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" /></div>
+                {/* Plain <a>: most tours are static Pano2VR exports, not Next.js routes. Flipbooks (https://) open in a new tab. */}
+                <a href={/^https?:\/\//.test(tour.href) ? tour.href : withTrailingSlash(tour.page ? localeHref(lang, tour.href) : tour.href)} {...(/^https?:\/\//.test(tour.href) ? { target: "_blank", rel: "noreferrer" } : {})} className="group block">
+                  <div className="relative aspect-video overflow-hidden bg-ink/5"><Image src={tour.image} alt={tour.alt ?? pick(lang, `${tour.name} 360° virtual tour by Mimar Studios`, `جولة افتراضية 360° - ${tour.name} - استوديوهات معمار`)} fill unoptimized sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" style={tour.position ? { objectPosition: tour.position } : undefined} /></div>
                   <div className="mt-4">
-                    <h3 className="flex items-end justify-between gap-3 text-base"><span>{localizeDigits(tour.name, lang)}</span><span aria-hidden="true" className={`text-accent transition-transform ${arrowMove}`}>{arrow}</span></h3>
+                    <h3 className="flex items-end justify-between gap-3 text-base"><span>{/[\u0600-\u06FF]/.test(tour.name) ? localizeDigits(tour.name, lang) : <bdi>{tour.name}</bdi>}</span><span aria-hidden="true" className={`text-accent transition-transform ${arrowMove}`}>{arrow}</span></h3>
                     <p className="eyebrow mt-1 text-muted">{localizeDigits(tour.caption, lang)}</p>
                   </div>
                 </a>
@@ -359,9 +355,9 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
         {rich && rich.projects.more.length > 0 && <MoreProjects lang={lang} groups={rich.projects.more} />}
       </section>}
 
-      {/* Core service page -> region pages (Deliverable 5). Interactive Services uses the Architectural Design block. */}
+      {/* Core service page -> region pages (Deliverable 5). Interactive Services and Branding use the Architectural Design block. */}
       {englishDetail.slug === "3d-visualization" && <RegionLinks lang={lang} tight />}
-      {(arch ?? ix) && <RegionLinks lang={lang} heading={(arch ?? ix)?.regions?.heading} short tight order={["/3d-visualization-services-pakistan", "/3d-visualization-services-uae", "/3d-visualization-services-saudi-arabia", "/3d-visualization-usa", "/3d-visualization-middle-east"]} />}
+      {regionCopy && <RegionLinks lang={lang} heading={regionCopy.regions?.heading} short tight order={["/3d-visualization-services-pakistan", "/3d-visualization-services-uae", "/3d-visualization-services-saudi-arabia", "/3d-visualization-usa", "/3d-visualization-middle-east"]} />}
 
       <section className={`container-page ${rich ? sectionPad : "py-16 md:py-28"}`}>
         <Reveal><p className="eyebrow mb-10 text-muted">{`/ ${dict.common.questions}`}</p></Reveal>

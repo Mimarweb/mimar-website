@@ -61,8 +61,8 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
     keywords: ["virtual smart home", "smart home showroom", "smart home demo", "interactive real estate"],
   },
   branding: {
-    title: "Real Estate Branding & Brand Identity Services | Mimar",
-    description: "Brand strategy, visual identity, guidelines and property collateral for architecture and real estate projects.",
+    title: "Real Estate Branding Services & Brand Identity | Mimar Studios",
+    description: "Branding services for real estate developers from Mimar Studios: brand identity, brand guidelines, stationery, brochures and launch collateral, with printing.",
     keywords: ["real estate branding", "property branding", "brand identity services", "real estate brand strategy"],
   },
 };
