@@ -45,7 +45,7 @@ type StudioCopy = {
 
 export const studioContent: Record<Locale, StudioCopy> = {
   en: {
-    title: "Studio - mimAR",
+    title: "Studio | Mimar Studios",
     description: "award winning emerging company",
     home: "Home",
     aboutName: "About Us",
@@ -114,7 +114,7 @@ export const studioContent: Record<Locale, StudioCopy> = {
     ],
   },
   ar: {
-    title: "الاستوديو - معمار",
+    title: "الاستوديو | استوديوهات معمار",
     description: "شركة ناشئة حائزة على جوائز",
     home: "الرئيسية",
     aboutName: "من نحن",

@@ -35,7 +35,7 @@ const meetingLinks = [
 
 export const bookingContent: Record<Locale, BookingCopy> = {
   en: {
-    title: "Booking - mimAR",
+    title: "Booking | Mimar Studios",
     description: "Your Booking is just a click away!",
     home: "Home",
     breadcrumbName: "Booking",
@@ -62,7 +62,7 @@ export const bookingContent: Record<Locale, BookingCopy> = {
     contactCta: "Contact the studio",
   },
   ar: {
-    title: "الحجز - معمار",
+    title: "الحجز | استوديوهات معمار",
     description: "موعدك على بُعد نقرة واحدة!",
     home: "الرئيسية",
     breadcrumbName: "الحجز",
@@ -107,7 +107,7 @@ type MyBookingsCopy = {
 
 export const myBookingsContent: Record<Locale, MyBookingsCopy> = {
   en: {
-    title: "My Bookings - mimAR",
+    title: "My Bookings | Mimar Studios",
     description: "Manage your meeting with Mimar Studios: use the link in your booking email, book a new meeting or contact our team.",
     home: "Home",
     breadcrumbName: "My Bookings",
@@ -119,7 +119,7 @@ export const myBookingsContent: Record<Locale, MyBookingsCopy> = {
     contact: "Contact us",
   },
   ar: {
-    title: "حجوزاتي - معمار",
+    title: "حجوزاتي | استوديوهات معمار",
     description: "أدر اجتماعك مع استوديوهات معمار: استخدم الرابط الوارد في بريد الحجز الإلكتروني، أو احجز اجتماعاً جديداً، أو تواصل مع فريقنا.",
     home: "الرئيسية",
     breadcrumbName: "حجوزاتي",
@@ -149,7 +149,7 @@ type ProposalCopy = {
 
 export const proposalContent: Record<Locale, ProposalCopy> = {
   en: {
-    title: "Visualization Proposal - mimAR",
+    title: "Visualization Proposal | Mimar Studios",
     description: "View the Mimar Studios 3D visualization proposal and get a quote for your project.",
     home: "Home",
     breadcrumbName: "Visualization Proposal",
@@ -161,7 +161,7 @@ export const proposalContent: Record<Locale, ProposalCopy> = {
     contact: "Contact us",
   },
   ar: {
-    title: "عرض التصور البصري - معمار",
+    title: "عرض التصور البصري | استوديوهات معمار",
     description: "اطلع على عرض استوديوهات معمار للتصور ثلاثي الأبعاد واحصل على عرض سعر لمشروعك.",
     home: "الرئيسية",
     breadcrumbName: "عرض التصور البصري",
