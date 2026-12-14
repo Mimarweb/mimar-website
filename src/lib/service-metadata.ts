@@ -65,6 +65,11 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
     description: "Branding services for real estate developers from Mimar Studios: brand identity, brand guidelines, stationery, brochures and launch collateral, with printing.",
     keywords: ["real estate branding", "property branding", "brand identity services", "real estate brand strategy"],
   },
+  marketing: {
+    title: "Real Estate Marketing Services in Pakistan | Mimar Studios",
+    description: "Real estate marketing services from Mimar Studios: digital and social media marketing, project websites, SEO and TV commercials for developers.",
+    keywords: ["real estate marketing services", "real estate marketing", "digital marketing services", "social media marketing"],
+  },
 };
 
 export async function serviceMetadata(slug: string, lang: Locale = "en"): Promise<Metadata> {
