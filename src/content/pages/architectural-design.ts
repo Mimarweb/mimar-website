@@ -39,9 +39,9 @@ export type CoreServiceCopy = {
     /**
      * Cards shown instead of `detail.projects`: live tours (Interactive Services) or flipbooks (Branding). `page`
      * marks a Next.js page with an Arabic twin; the others are static tour exports, opened as they are. A full
-     * https:// address (a flipbook) opens in a new tab. `alt` replaces the default 360° tour alt text; `position` is the CSS object-position when the middle crop cuts words off.
+     * https:// address (a flipbook) opens in a new tab. `alt` replaces the default 360° tour alt text; `position` is the CSS object-position when the middle crop cuts words off; a card without `image` is dark with the name in it and turns orange on hover (Marketing).
      */
-    tours?: { name: string; caption: string; href: string; image: string; page?: boolean; alt?: string; position?: string }[];
+    tours?: { name: string; caption: string; href: string; image?: string; page?: boolean; alt?: string; position?: string }[];
   };
   /** A heading for the country links; without it the default 3D Visualization block is used. */
   regions?: { heading: string };

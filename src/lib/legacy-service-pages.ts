@@ -44,7 +44,7 @@ export const legacyServicePages = {
   tvCommercials: {
     path: "/services/marketing/tv-commercials-and-advertisements",
     parentSlug: "marketing",
-    seoTitle: "TV Commercials and Advertisements - mimAR",
+    seoTitle: "TV Commercials and Advertisements | Mimar Studios",
     seoDescription: "TV commercials and real estate showreels (DVCs) that combine live footage with 3D rendered scenes to promote your project and build your brand.",
     keywords: ["TV commercials", "real estate advertisements", "real estate showreels", "DVC", "video commercials"],
     title: "TV Commercials and Advertisements",
@@ -67,7 +67,7 @@ export const legacyServicePages = {
   terrainMapping: {
     path: "/services/3d-visualization-hamza/terrain-mapping",
     parentSlug: "3d-visualization",
-    seoTitle: "Terrain Mapping - mimAR",
+    seoTitle: "Terrain Mapping | Mimar Studios",
     seoDescription: "Drone terrain mapping that captures your site in 3D: its shape, water, vegetation, roads and other features, for better planning decisions.",
     keywords: ["terrain mapping", "topographic mapping", "drone mapping", "3D terrain model", "site topography"],
     title: "Terrain Mapping",
@@ -91,7 +91,7 @@ export const legacyServicePages = {
   threeDOnPlan: {
     path: "/services/3d-visualization-hamza/3d-on-plan",
     parentSlug: "3d-visualization",
-    seoTitle: "3d On Plan - mimAR",
+    seoTitle: "3D On Plan | Mimar Studios",
     seoDescription: "3D floor plans you can rotate on a phone or tablet: see the layout and potential of a residential or commercial property in three dimensions.",
     keywords: ["3D on plan", "3D floor plans", "augmented reality floor plan", "3D property modeling", "interactive floor plan app"],
     title: "3D On Plan",
@@ -116,7 +116,7 @@ export const legacyServicePages = {
   threeDOnConstructionSite: {
     path: "/services/3d-visualization-hamza/3d-on-construction-site",
     parentSlug: "3d-visualization",
-    seoTitle: "3d On Construction Site - mimAR",
+    seoTitle: "3D On Construction Site | Mimar Studios",
     seoDescription: "See your future building in 3D over its construction site on a phone or tablet, to test ideas, spot design flaws and avoid unnecessary costs.",
     keywords: ["3D on construction site", "augmented reality construction", "3D building on site", "AR building preview", "3D on-site visualization"],
     title: "3D On Construction Site",
@@ -142,7 +142,7 @@ export const legacyServicePages = {
   sampleSpatialData: {
     path: "/services/architectural-design/smart-topography-survey/sample-spatial-data",
     parentSlug: "architectural-design",
-    seoTitle: "Sample Spatial Data - mimAR",
+    seoTitle: "Sample Spatial Data | Mimar Studios",
     seoDescription: "Representative Outputs, Equipment & Survey Approach for Aerial LiDAR and 3D Documentation Projects",
     keywords: ["sample spatial data", "aerial LiDAR survey", "LiDAR point cloud", "drone 3D documentation", "smart topography survey"],
     title: "Sample Spatial Data",

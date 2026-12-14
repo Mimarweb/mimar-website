@@ -45,7 +45,6 @@ export function localizeServiceDetail(detail: ServiceDetail, lang: Locale): Serv
   const process = sameLength(detail.process, ar.process);
   const included = sameLength(detail.included, ar.included);
   const faqs = sameLength(detail.faqs, ar.faqs);
-  const categories = detail.portfolio ? sameLength(detail.portfolio, ar.portfolioCategories) : undefined;
   const tours = detail.tours ? sameLength(detail.tours, ar.tours) : undefined;
 
   return {
@@ -60,10 +59,6 @@ export function localizeServiceDetail(detail: ServiceDetail, lang: Locale): Serv
     included: (included ?? detail.included).map((item) => d(item, lang)),
     includedLabel: detail.includedLabel && ar.includedLabel ? d(ar.includedLabel, lang) : detail.includedLabel,
     faqs: (faqs ?? detail.faqs).map(([a, b]) => [d(a, lang), d(b, lang)] as [string, string]),
-    portfolio: detail.portfolio?.map((item, index) => ({
-      ...item,
-      category: categories ? d(categories[index], lang) : item.category,
-    })),
     tours: detail.tours?.map((tour, index) => ({
       ...tour,
       project: tours ? d(tours[index].project, lang) : tour.project,

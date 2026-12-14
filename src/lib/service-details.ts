@@ -17,7 +17,6 @@ export type ServiceDetail = {
   /** Optional link per output tile, by index, for outputs that have their own page. */
   outputLinks?: (string | undefined)[];
   processImage?: string;
-  portfolio?: { title: string; category: string; url: string }[];
   featuredMedia?: Array<
     | { type: "video"; src: string; title: string; poster?: string }
     | { type: "youtube" | "drive"; src: string; title: string }
@@ -316,43 +315,32 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     next: "marketing",
   },
   marketing: {
-    slug: "marketing", title: "Marketing", eyebrow: "Service 05 / 05",
-    intro: "Renders and animations only sell a project if the right people see them. We plan the campaign around the same visual assets we produce.",
+    slug: "marketing", title: "Marketing", heading: "Marketing Services", eyebrow: "Service 05 / 05",
+    intro: "Mimar Studios offers real estate marketing services for developers: digital marketing, social media campaigns, project websites, SEO and TV commercials.",
     hero: "/service-media/marketing-hero.png",
     includedImage: "/service-media/marketing-hero.png",
-    outputs: ["Digital Marketing", "Social Media Marketing", "Web Development", "SEO & Online Visibility"],
-    outputImages: ["/service-media/marketing-digital.png", "/service-media/marketing-social.png", "/service-media/marketing-web.png", "/service-media/marketing-seo.png"],
+    outputs: ["Digital Marketing", "Social Media Marketing", "Web Development", "SEO & Online Visibility", "TV Commercials"],
+    outputImages: ["/service-media/marketing-digital.png", "/service-media/marketing-social.png", "/service-media/marketing-web.png", "/service-media/marketing-seo.png", "/services/tv-commercials/tv-commercial-film-set.webp"],
     outputLinks: [
       brandingMarketingSubServicePath("marketing", "digital-marketing"),
       brandingMarketingSubServicePath("marketing", "social-media-marketing"),
       brandingMarketingSubServicePath("marketing", "web-development"),
       brandingMarketingSubServicePath("marketing", "seo"),
+      "/services/marketing/tv-commercials-and-advertisements",
     ],
     processImage: "/service-media/marketing-process.png",
     showFacts: false,
     facts: [["14+ countries served", "Reach"], ["120+ B2B clients", "Track record"], ["Renders to launch", "Scope"], ["SEO, paid & social", "Channels"]],
-    process: [["Strategy", "Goals, target audiences and digital channels are defined to establish a focused marketing direction."], ["Content", "Social media, campaigns and digital content are developed to communicate the brand and engage its audience."], ["Digital Presence", "Websites and online platforms are designed and developed to create a strong, accessible digital presence."], ["Growth", "SEO and digital optimization improve visibility, reach and long-term online performance."]],
-    included: ["Social Media Content", "Website & Landing Pages", "SEO & Search Optimization"],
+    process: [["Strategy", "Goals, target audiences and digital channels are defined to establish a focused marketing direction, after we study your project and current online presence."], ["Content", "We develop social media content, ads, articles and videos for your marketing strategy that communicate the brand and engage its audience, using renders and footage of your project."], ["Digital presence", "Websites, landing pages and online platforms are designed and developed to create a strong, accessible digital presence; we publish on social media and run the paid campaigns."], ["Growth", "SEO and digital optimization improve visibility, reach and long-term online performance. We look at website visits, engagement and enquiries, and adjust."]],
+    included: ["Social media content", "Targeted social media ads", "Website and landing pages", "SEO and search optimization", "Search ads (SEM and PPC)", "Email and content marketing", "Audience analytics and reports", "Real estate showreels (DVCs) and billboard design"],
     projects: [],
-    portfolio: [
-      { title: "Faisal Town", category: "Website", url: "https://faisaltowngroup.com/" },
-      { title: "Faisal Heights", category: "Website", url: "https://faisalheights.com/" },
-      { title: "Union Tower", category: "Website", url: "https://uniontower.mimar.live/" },
-      { title: "Al Ashraf", category: "Website", url: "https://al-ashraf.mimar.live/" },
-      { title: "Park One", category: "Website", url: "https://parkone.com.pk/" },
-      { title: "Serene Towers", category: "Website", url: "https://serenetower.com/" },
-      { title: "Orchard Lake Farmhouses", category: "Website", url: "https://olfislamabad.mimar.live/" },
-      { title: "Sunset Oasis", category: "Website", url: "https://sunset-oasis-resort.online/" },
-      { title: "Azure", category: "Website", url: "https://azure-retreat.online/" },
-      { title: "Garden Residences", category: "Website", url: "https://garden.mimar.live/" },
-      { title: "Aurum One", category: "Website", url: "https://aurumone.com.pk/" },
-      { title: "Deca Properties", category: "Website", url: "https://deca-properties.online/" },
-      { title: "Faisal Jewels", category: "Website", url: "https://faisaljewel.mimar.live/" },
-      { title: "360 Residences", category: "Website", url: "https://hajvairydevelopers.com/" },
-      { title: "Digital Marketing Services", category: "Services Presentation", url: "https://docs.google.com/presentation/d/1z758oMhEgGaUf_Z__rUhyeg3OH_wFFDZ5gvfS8tx9tY/edit" },
+    faqs: [
+      ["What is real estate marketing?", "Real estate marketing is the work of putting a property project in front of the buyers it is meant for and turning their interest into enquiries. For a developer it usually means a project website, social media content and ads, search engine optimization and launch videos."],
+      ["Do you design the brand as well as run the campaign?", "Yes. Brand identity, collateral and campaign strategy are handled as one integrated service."],
+      ["Can you build a project microsite or landing page?", "Yes. Web development is part of the service, often built around the same renders and tours we produce. We offer custom and WordPress real estate websites."],
+      ["Do you handle paid and organic together?", "Yes. SEO, content, paid social and search are planned as one channel mix, not separately. SEO is the unpaid side of search; SEM and PPC are the paid ads."],
+      ["How much do real estate marketing services cost?", "It depends on the channels, how long the campaign runs and what has to be made. Share your project and we send a quote."],
     ],
-    showProjects: false,
-    faqs: [["Do you design the brand as well as run the campaign?", "Yes. Brand identity, collateral and campaign strategy are handled as one integrated service."], ["Can you build a project microsite or landing page?", "Yes. Web development is part of the service, often built around the same renders and tours we produce."], ["Do you handle paid and organic together?", "Yes. SEO, content, paid social and search are planned as one channel mix, not separately."],],
-    next: "architectural-design",
+next: "architectural-design",
   },
 };

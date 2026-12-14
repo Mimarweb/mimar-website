@@ -8,12 +8,14 @@ import {
   leadClass,
   subServiceJsonLd,
 } from "@/components/services/shared";
+import Link from "@/components/ui/Link";
 import Reveal from "@/components/ui/Reveal";
-import { localizeDigits, type Locale } from "@/i18n/config";
+import { localeHref, localizeDigits, pick, type Locale } from "@/i18n/config";
 import { localizeLegacyServicePage } from "@/lib/ar/localized-sub-services";
 import type { LegacyServiceImage, LegacyServicePage as LegacyServicePageData } from "@/lib/legacy-service-pages";
 import { buildMetadata, jsonLdScript } from "@/lib/seo";
 import { serviceImageAlt } from "@/lib/service-alt";
+import { servicePath } from "@/lib/service-details";
 
 export function legacyServiceMetadata(basePage: LegacyServicePageData, lang: Locale = "en"): Metadata {
   const page = localizeLegacyServicePage(basePage, lang);
@@ -98,6 +100,16 @@ export default function LegacyServicePage({ page: basePage, lang = "en" }: { pag
               <ul className="mt-6 max-w-xl border-b border-line">
                 {page.introList.map((item) => <li key={item} className="section-body border-t border-line py-3 text-sm">{item}</li>)}
               </ul>
+            </Reveal>
+          )}
+          {/* The TV Commercials page links up to Marketing like the other marketing sub-pages (14 Dec 2026). */}
+          {page.parentSlug === "marketing" && (
+            <Reveal delay={0.2}>
+              <p className="section-body mt-6 max-w-xl text-sm">
+                {pick(lang, "Part of our ", "جزء من ")}
+                <Link href={localeHref(lang, servicePath("marketing"))} className="underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent">{pick(lang, "real estate marketing services", "خدمات التسويق العقاري")}</Link>
+                {pick(lang, ".", " لدينا.")}
+              </p>
             </Reveal>
           )}
         </div>
