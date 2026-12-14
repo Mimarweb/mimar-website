@@ -257,6 +257,8 @@ Last updated: 28 Sep 2026.
     - **Projects:** the 14 websites and one presentation are fifteen cards, three to a row, same links (new tab), under a new section heading. They keep the page's earlier dark card design that turns orange on hover; the owner preferred it to pictures (14 Dec). Several of the sites do not open; the owner chose to leave the links as they are (14 Dec).
     - **Still to do:** one link sentence in the Miami condo marketing and Dubai broker collateral articles (`/admin/blog`, after launch); a native review of the new Arabic. Compare impressions about eight weeks after launch.
 
+64. **Remaining "- mimAR" page titles (14 Dec 2026, owner request).** Studio, Meta, EdTech, Booking, My Bookings and Visualization Proposal now end "| Mimar Studios" (Arabic "| استوديوهات معمار"). Meta is capitalised. Descriptions and addresses are unchanged.
+
 ## 1. Context
 
 | Item | Value |
@@ -330,7 +332,7 @@ Findings the other sections don't cover:
 | `/meta/` | Standalone page at `/meta` | Verify 200 HTML, old title/description, self-canonical and sitemap; old hero, services and Why Us content are restored. |
 | `/meta/app/*` | Redirect to `/services/vr-360-tours` | Audit exact old URLs and content before replacing this redirect. |
 | `/booking/` | Standalone page at `/booking` | Verify 200 HTML, old title/description, self-canonical, three working Koalendar calendars, and sitemap. See `BOOKING_MIGRATION.md`. |
-| `/about-us/studio/` (30 clicks) | Standalone page at `/about-us/studio` | Verify 200 HTML, title `Studio - mimAR`, description `award winning emerging company`, self-canonical, H1 `Studio` and sitemap. Keep the original CEO message and film, team sections (including Development and Creative), and Life at Mimar culture copy. The owner removed the old workspace photo from the hero and gallery; do not re-add it. Employee names and job titles are intentionally omitted until the owner supplies an approved roster. |
+| `/about-us/studio/` (30 clicks) | Standalone page at `/about-us/studio` | Verify 200 HTML, title `Studio \| Mimar Studios` (changed 14 Dec 2026, point 64), description `award winning emerging company`, self-canonical, H1 `Studio` and sitemap. Keep the original CEO message and film, team sections (including Development and Creative), and Life at Mimar culture copy. The owner removed the old workspace photo from the hero and gallery; do not re-add it. Employee names and job titles are intentionally omitted until the owner supplies an approved roster. |
 | `/expos/` | Page exists in repo | Sheet5 saw 404 on its preview — verify it returns 200; add to sitemap |
 
 ### Pass (same content, title, description, H1) — do not regress
