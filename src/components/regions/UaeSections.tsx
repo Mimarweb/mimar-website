@@ -1,0 +1,206 @@
+import Image from "next/image";
+import Link from "@/components/ui/Link";
+import Reveal from "@/components/ui/Reveal";
+import { OneStudio, SectionHeading, Sectors, sectionPad } from "@/components/services/ArchitecturalDesignSections";
+import { linkedText } from "@/components/ui/LinkedText";
+import { uaeCopy } from "@/content/pages/uae";
+import { isRtl, localeHref, localizeDigits, type Locale } from "@/i18n/config";
+import Num from "@/i18n/Num";
+import type { Region } from "@/lib/regions";
+import type { Project } from "@/lib/site-config";
+
+/**
+ * Sections of /3d-visualization-services-uae/ that the shared country template does not have (owner review,
+ * 14 Dec 2026). The space between sections is set for the whole page by `.even-space` in globals.css. The
+ * services block is the shared ServicesPreview showcase and "who we work with" is the ruled rows of the
+ * architectural design page. Copy: src/content/pages/uae.ts and, for the parts the JSON-LD also reads,
+ * src/lib/regions.ts. RegionLanding mounts them for that one page.
+ */
+
+const linkClass = "underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent";
+
+/** Heading on one side, its lead paragraph on the other, level with the last heading line. */
+function SplitHeading({ id, eyebrow, heading, body }: { id: string; eyebrow: string; heading: readonly [string, string]; body: string }) {
+  return (
+    <div className="mb-10 grid gap-5 md:grid-cols-2 md:items-end md:gap-16">
+      <SectionHeading id={id} eyebrow={eyebrow} heading={heading} className="" />
+      <Reveal delay={0.1}><p className="section-body max-w-md md:ms-auto">{body}</p></Reveal>
+    </div>
+  );
+}
+
+/** The two consultant headings (Deliverable 5), the market text and, beside them, a Dubai glass facade. */
+export function UaeMarket({ lang, region, related }: { lang: Locale; region: Region; related: Region[] }) {
+  const { market } = uaeCopy[lang];
+  return (
+    <section data-market className={`container-page ${sectionPad}`} aria-labelledby="uae-market-heading">
+      <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+        <div>
+          <Reveal><p className="eyebrow text-muted">/ {market.eyebrow}</p></Reveal>
+          <Reveal delay={0.05}>
+            <h2 id="uae-market-heading" className="mt-5 text-[clamp(1.6rem,2.4vw,2.25rem)] font-medium leading-tight tracking-[-.02em] rtl:leading-snug rtl:tracking-normal">
+              <span className="block text-balance">{market.heading[0]}</span>{" "}
+              <span className="block text-balance text-accent">{market.heading[1]}</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}><p className="section-body mt-6">{linkedText(region.marketCopy, lang)}</p></Reveal>
+          {region.localHeading && (
+            <Reveal delay={0.1}>
+              <div className="mt-8 border-t border-line pt-6">
+                <h3 className="text-lg leading-snug">{region.localHeading.heading}</h3>
+                <p className="section-body mt-3">{linkedText(region.localHeading.body, lang)}</p>
+                <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+                  {related.map((other) => (
+                    <Link key={other.path} href={localeHref(lang, other.path)} className={linkClass}>{other.label}</Link>
+                  ))}
+                </p>
+              </div>
+            </Reveal>
+          )}
+        </div>
+        <Reveal delay={0.1} className="md:h-full">
+          <div className="relative aspect-[4/3] overflow-hidden bg-ink/5 md:aspect-auto md:h-full md:min-h-[24rem]">
+            <Image src={market.image} alt={market.imageAlt} fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Light and material, shown: three times of day from three of the Dubai render sets. */
+export function UaeLight({ lang }: { lang: Locale }) {
+  const { light } = uaeCopy[lang];
+  return (
+    <section className={`container-page ${sectionPad}`} aria-labelledby="uae-light-heading">
+      <SplitHeading id="uae-light-heading" eyebrow={light.eyebrow} heading={light.heading} body={localizeDigits(light.body, lang)} />
+      <div className="grid gap-8 md:grid-cols-3">
+        {light.items.map((item, index) => (
+          <Reveal key={item.title} delay={index * 0.06}>
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink/5">
+              <Image src={item.image} alt={item.alt} fill quality={85} sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+            </div>
+            <h3 className="mt-4 text-lg">{item.title}</h3>
+            <p className="section-body mt-1 text-sm">{localizeDigits(item.text, lang)}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Picture on one side, four numbered steps on the other, as on the core pages; then the studio strip. */
+export function UaeProcess({ lang }: { lang: Locale }) {
+  const { process, oneStudio } = uaeCopy[lang];
+  const number = (index: number) => String(index + 1).padStart(2, "0");
+  return (
+    <>
+      <section className={`container-page ${sectionPad}`} aria-labelledby="uae-process-heading">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+          <Reveal className="md:h-full">
+            <div className="relative aspect-[1.1] overflow-hidden bg-ink/5 md:aspect-auto md:h-full md:min-h-[22rem]">
+              <Image src={process.image} alt={process.imageAlt} fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <div>
+            <SectionHeading id="uae-process-heading" eyebrow={process.eyebrow} heading={process.heading} className="mb-8" />
+            {process.steps.map(([step, text], index) => (
+              <Reveal key={step} delay={index * 0.05}>
+                <div className="grid grid-cols-[4rem_1fr] gap-3 border-t border-line py-7">
+                  <p className="text-4xl font-light text-accent/40">{isRtl(lang) ? <Num value={number(index)} locale={lang} /> : number(index)}</p>
+                  <div><h3 className="text-lg">{step}</h3><p className="section-body mt-2 text-sm">{localizeDigits(text, lang)}</p></div>
+                </div>
+              </Reveal>
+            ))}
+            <Reveal>
+              <p className="border-t border-line pt-7 text-sm">
+                <Link href={localeHref(lang, process.moreLinkHref)} className={linkClass}>{process.moreLinkText}</Link>
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+      <OneStudio lang={lang} eyebrow={oneStudio.eyebrow} heading={oneStudio.heading} body={[oneStudio.body]} steps={oneStudio.steps} />
+    </>
+  );
+}
+
+/** The six Dubai developments as picture cards, three to a row, then who the work is for. */
+export function UaeProjects({ lang, projects }: { lang: Locale; projects: Project[] }) {
+  const { projects: copy, sectors } = uaeCopy[lang];
+  return (
+    <>
+      <section data-wide-gap className={`container-page ${sectionPad}`} aria-labelledby="region-projects-heading">
+        <SectionHeading id="region-projects-heading" eyebrow={copy.eyebrow} heading={copy.heading}><p>{copy.body}</p></SectionHeading>
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+          {projects.map((project, index) => (
+            <Reveal key={project.slug} delay={(index % 3) * 0.06}>
+              <Link href={localeHref(lang, `/projects/${project.slug}`)} className="group block">
+                <div className="relative aspect-video overflow-hidden bg-ink/5">
+                  <Image src={project.cover} alt={copy.cards[project.slug]?.alt ?? project.title} fill quality={85} sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
+                </div>
+                <div className="mt-4">
+                  <h3 className="text-base">{project.title}</h3>
+                  <p className="section-body mt-1 text-sm">{copy.cards[project.slug]?.caption}</p>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <p className="mt-8 text-sm"><Link href={localeHref(lang, copy.film.href)} className={linkClass}>{copy.film.text}</Link></p>
+        </Reveal>
+      </section>
+
+      <Sectors lang={lang} eyebrow={sectors.eyebrow} heading={sectors.heading} items={sectors.items} />
+    </>
+  );
+}
+
+/** Six points a developer can check, beside their heading. */
+export function UaeWhy({ lang, reasons }: { lang: Locale; reasons: Region["reasons"] }) {
+  const { why } = uaeCopy[lang];
+  return (
+    <section className={`container-page ${sectionPad}`} aria-labelledby="region-why-heading">
+      <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14">
+        <SectionHeading id="region-why-heading" eyebrow={why.eyebrow} heading={why.heading} className="" />
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {reasons.map((reason, index) => (
+            <Reveal key={reason.title} delay={(index % 2) * 0.05}>
+              <div className="border-t border-line pt-5">
+                <h3 className="text-lg">{reason.title}</h3>
+                <p className="section-body mt-2 text-sm">{reason.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** One dark band: the submission-format line beside the key facts. */
+export function UaeFacts({ lang, region, working, keyFacts }: { lang: Locale; region: Region; working: string; keyFacts: string }) {
+  const { projects } = uaeCopy[lang];
+  return (
+    <section data-band="dark" className={`relative overflow-hidden bg-ink text-paper ${sectionPad}`}>
+      <Image src="/projects/catalog/karma-trinity/image-5.webp" alt={projects.cards["karma-trinity"].alt} fill unoptimized sizes="100vw" className="object-cover opacity-25" />
+      <div className="container-page relative grid gap-10 md:grid-cols-[1fr_2fr] md:gap-14">
+        {region.compliance && region.compliance.length > 0 && (
+          <div>
+            <p className="eyebrow mb-6 text-paper/55">{working}</p>
+            {region.compliance.map((item) => <p key={item} className="border-t border-paper/25 pt-5 text-sm">{item}</p>)}
+          </div>
+        )}
+        <div>
+          <p className="eyebrow mb-6 text-paper/55">{keyFacts}</p>
+          <div className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+            {region.keyFacts.map((fact) => (
+              <p key={fact} className="border-t border-paper/25 pt-5 text-sm text-paper/85">{fact}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

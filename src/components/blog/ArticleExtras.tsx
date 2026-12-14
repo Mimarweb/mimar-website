@@ -43,13 +43,15 @@ function ArticleCards({ articles, lang }: { articles: SiteArticle[]; lang: Local
  * Google already crawls (1 Dec 2026: none of six recent posts was indexed). Taken off the service pages
  * on 9 Dec 2026 (owner choice). Styled like the other home sections: centred eyebrow and two-line
  * heading, sharp-cornered pictures, a rule above each card's date, and the site's pill button.
+ * A page that has its own subject passes `chosen`: its articles, in that order, under its own heading
+ * (the UAE page, 14 Dec 2026).
  */
-export async function LatestArticles({ lang = "en" }: { lang?: Locale }) {
+export async function LatestArticles({ lang = "en", chosen }: { lang?: Locale; chosen?: { eyebrow: string; heading: readonly [string, string]; paths: string[] } }) {
   const copy = getDictionary(lang).legacyArticle;
-  const picks = (await getBlogEntries())
-    .filter((entry) => lang !== "ar" || entry.titleAr !== undefined)
-    .sort((a, b) => b.published.localeCompare(a.published))
-    .slice(0, 3);
+  const entries = (await getBlogEntries()).filter((entry) => lang !== "ar" || entry.titleAr !== undefined);
+  const picks = chosen
+    ? chosen.paths.map((path) => entries.find((entry) => entry.path === path)).filter((entry) => entry !== undefined)
+    : entries.sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const articles = (await Promise.all(picks.map(async (entry) => ({ entry, article: await getBlogArticle(entry.path, lang) }))))
     .filter((item): item is { entry: (typeof picks)[number]; article: SiteArticle } => item.article !== null);
   if (articles.length === 0) return null;
@@ -59,15 +61,16 @@ export async function LatestArticles({ lang = "en" }: { lang?: Locale }) {
     <section aria-labelledby="latest-articles-heading" className="container-page section-py">
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>
-          <p className="eyebrow text-muted">{copy.latestEyebrow}</p>
+          <p className="eyebrow text-muted">{chosen ? `/ ${chosen.eyebrow}` : copy.latestEyebrow}</p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 id="latest-articles-heading" className="section-heading mx-auto mt-6">
-            <span className="block">{copy.latestArticles}</span>{" "}
-            <span className="block text-accent">{copy.latestAccent}</span>
+            <span className="block">{chosen ? chosen.heading[0] : copy.latestArticles}</span>{" "}
+            <span className="block text-accent">{chosen ? chosen.heading[1] : copy.latestAccent}</span>
           </h2>
         </Reveal>
       </div>
+      {/* A chosen set holds every title to two lines, so the three cards stay level. */}
       <ul className="mx-auto mt-14 grid max-w-7xl gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
         {articles.map(({ entry, article }, index) => {
           const image = thumbnail(article, lang);
@@ -80,7 +83,7 @@ export async function LatestArticles({ lang = "en" }: { lang?: Locale }) {
                   </div>
                   <div className="mt-6 border-t border-line pt-5">
                     <time dateTime={entry.published.slice(0, 10)} className="eyebrow text-muted">{localizeDigits(date.format(new Date(entry.published)), lang)}</time>
-                    <h3 className="mt-3 text-xl leading-snug tracking-tight transition-colors group-hover:text-accent rtl:tracking-normal">{localizeDigits(article.title, lang)}</h3>
+                    <h3 className={`mt-3 leading-snug tracking-tight transition-colors group-hover:text-accent rtl:tracking-normal ${chosen ? "line-clamp-2 min-h-[2.75em] text-lg" : "text-xl"}`}>{localizeDigits(article.title, lang)}</h3>
                     <p className="section-body mt-2 line-clamp-2 text-sm">{localizeDigits(article.description, lang)}</p>
                   </div>
                 </Link>

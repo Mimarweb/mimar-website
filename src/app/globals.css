@@ -226,6 +226,68 @@ select:focus {
 }
 
 /*
+ * The UAE page (owner review, 15 Dec 2026): the same visible space between all its sections. Two plain
+ * sections share the gap (half each); beside a full-width block (`data-band`: hero, proof bar, services
+ * showcase, dark facts band) the plain section carries the whole gap on that side. Unlayered, so it wins
+ * over the padding classes the shared sections set for themselves.
+ */
+.even-space {
+  --section-gap: 4rem;
+}
+@media (min-width: 768px) {
+  .even-space {
+    --section-gap: 7rem;
+  }
+}
+.even-space > section:not([data-band]) {
+  padding-block: calc(var(--section-gap) / 2);
+}
+.even-space > [data-band] + section:not([data-band]) {
+  padding-top: var(--section-gap);
+}
+.even-space > section:not([data-band]):has(+ [data-band]),
+.even-space > section:not([data-band]):last-of-type {
+  padding-bottom: var(--section-gap);
+}
+.even-space > section[data-band="dark"] {
+  padding-block: var(--section-gap);
+}
+/* Two wider exceptions (owner, 15 Dec 2026): 130px above and below the market section, and the core service
+   pages' space (160px) from the studio strip to the projects. */
+.even-space > section[data-market] {
+  --section-gap: 6rem;
+}
+@media (min-width: 768px) {
+  .even-space > section[data-market] {
+    --section-gap: 130px;
+  }
+}
+.even-space > section:has(+ [data-wide-gap]) {
+  padding-bottom: 3rem;
+}
+.even-space > section[data-wide-gap] {
+  padding-top: 3rem;
+}
+@media (min-width: 768px) {
+  .even-space > section:has(+ [data-wide-gap]) {
+    padding-bottom: 5rem;
+  }
+  .even-space > section[data-wide-gap] {
+    padding-top: 5rem;
+  }
+}
+/* 130px above and below the office block (owner, 15 Dec 2026); its neighbours give half the gap. */
+@media (min-width: 768px) {
+  .even-space > section[data-office] {
+    padding-block: calc(130px - var(--section-gap) / 2);
+  }
+}
+/* A quote's own bottom padding would add to the gap under the row. */
+.even-space blockquote {
+  padding-bottom: 0;
+}
+
+/*
  * Arabic (RTL) typography. Arabic letters join, so any letter-spacing breaks
  * the script - the tracked/negative-tracked utilities used across the English
  * design are reset. Tajawal also reads smaller than DM Sans at the same size
