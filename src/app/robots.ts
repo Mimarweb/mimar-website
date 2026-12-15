@@ -21,6 +21,15 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "ClaudeBot", allow: "/", disallow: blocked },
       { userAgent: "Google-Extended", allow: "/", disallow: blocked },
       { userAgent: "CCBot", allow: "/", disallow: blocked },
+      // Named added 15 Dec 2026 (GEO audit): they were already allowed through "*", but a bot that
+      // looks for its own group now finds one. Claude-SearchBot and Claude-User are Anthropic's
+      // search and user-request fetchers; Applebot-Extended and Meta-ExternalAgent govern use of
+      // the content for Apple and Meta AI; Amazonbot is Amazon's crawler.
+      { userAgent: "Claude-SearchBot", allow: "/", disallow: blocked },
+      { userAgent: "Claude-User", allow: "/", disallow: blocked },
+      { userAgent: "Applebot-Extended", allow: "/", disallow: blocked },
+      { userAgent: "Meta-ExternalAgent", allow: "/", disallow: blocked },
+      { userAgent: "Amazonbot", allow: "/", disallow: blocked },
     ],
     // The CRM portal (a separate app proxied under /portal, see next.config.mjs)
     // publishes its own sitemap; list it here so crawlers can find it.
