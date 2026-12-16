@@ -52,7 +52,7 @@ test('each region page has its own Service @id and quotes its branches in the lo
 });
 
 test('llms.txt lists the regional pages in English and Arabic', () => {
-  const src = read('src/app/llms.txt/route.ts');
+  const src = read('src/lib/llms-txt.ts');
   assert.match(src, /"## Regional pages"/);
   assert.match(src, /regionList\.map\(\(r\) => \{\s*const ar = localizeRegion\(r, "ar"\)/);
 });
@@ -67,5 +67,5 @@ test('Dubai, the six US cities and Istanbul are listed in llms.txt, matching the
   assert.ok(istanbul.address.includes(istanbulNode.address.streetAddress) && istanbul.address.includes(istanbulNode.address.postalCode));
   assert.equal(istanbul.gbpUrl, istanbulNode.hasMap);
   assert.equal(istanbul.phone, undefined);
-  assert.match(read('src/app/llms.txt/route.ts'), /"## Business Profile locations"/);
+  assert.match(read('src/lib/llms-txt.ts'), /"## Business Profile locations"/);
 });
