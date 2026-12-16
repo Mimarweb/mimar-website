@@ -74,7 +74,10 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 isolate transition-colors duration-500 ${dark ? "bg-paper" : "bg-transparent"}`}>
-      <div className="container-page relative flex h-14 items-center justify-between">
+      {/* data-nosnippet: the bar's words ("Get a quote", the logo, E/ع, "Menu") come first on every
+          page and were being quoted as its description (16 Dec 2026). Google honours it for search
+          snippets and AI Overviews; it only works on div, span and section, not on <header>. */}
+      <div data-nosnippet className="container-page relative flex h-14 items-center justify-between">
         <div className="flex items-center gap-4">
           <Link
             href={localeHref(lang, "/contact")}
