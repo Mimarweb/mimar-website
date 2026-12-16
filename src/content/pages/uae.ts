@@ -19,7 +19,13 @@ import { threeDVisualizationSubServicePath } from "@/lib/three-d-visualization-s
 type Heading = readonly [string, string];
 
 export type UaeCopy = {
-  market: { eyebrow: string; heading: Heading; image: string; imageAlt: string };
+  /** The four cells of the proof bar under the hero. Left out, the page shows the region's office, phone, currency and project count. */
+  proof?: { label: string; value: string; tel?: boolean }[];
+  /** The picture behind the dark key-facts band. */
+  facts: { image: string; alt: string };
+  /** The US page only: the label over the city rows and the button under them. */
+  cities?: { eyebrow: string; heading: Heading; button: string };
+  market: { eyebrow: string; heading: Heading; image: string; imageAlt: string; /** The image is a drawing on white: shown whole, not cropped. */ drawing?: boolean };
   light: { eyebrow: string; heading: Heading; body: string; items: { title: string; text: string; image: string; alt: string }[] };
   process: { eyebrow: string; heading: Heading; steps: [string, string][]; image: string; imageAlt: string; moreLinkText: string; moreLinkHref: string };
   oneStudio: { eyebrow: string; heading: Heading; body: string; steps: { label: string; href?: string }[] };
@@ -28,8 +34,11 @@ export type UaeCopy = {
     heading: Heading;
     body: string;
     /** Per project slug: what the render set contains, and the alt text of its cover. */
-    cards: Record<string, { caption: string; alt: string }>;
-    film: { text: string; href: string };
+    cards: Record<string, { caption: string; alt?: string }>;
+    /** Link lines under the cards (a film, or other regions' work). */
+    links: { text: string; href: string }[];
+    /** A page with one project shows it as a row of its pictures, each card opening that project. */
+    views?: { title: string; caption: string; image: string; alt: string }[];
   };
   sectors: { eyebrow: string; heading: Heading; items: [string, string][] };
   why: { eyebrow: string; heading: Heading };
@@ -44,6 +53,9 @@ const design = servicePath("architectural-design");
 const explorer = servicePath("property-explorer");
 const branding = servicePath("branding");
 
+/** The pages the "One studio" strip links to, shared by the four country pages. */
+export const studioPaths = { render, films, design, explorer, branding };
+
 const articlePaths = [
   "/blog/dubai-off-plan-real-estate-rendering-drives-pre-construction-sales",
   "/blog/what-real-estate-sales-collateral-do-developers-need-dubai-broker",
@@ -54,6 +66,7 @@ const marketImage = "/projects/catalog/aark-residences/image-3.webp";
 const lightImages = ["/projects/catalog/karma-trinity/image-6.webp", "/projects/catalog/aark-residences/image-2.webp", "/projects/catalog/divine-golf/image-3.webp"];
 
 const en: UaeCopy = {
+  facts: { image: "/projects/catalog/karma-trinity/image-5.webp", alt: "Karma Trinity, Dubai: aerial 3D render of the terraced tower and its pools, by Mimar Studios" },
   market: { eyebrow: "UAE market", heading: ["Off-Plan Real Estate Marketing", "& Glass-Facade Sunlight Studies"], image: marketImage, imageAlt: "Aark Residences, Dubai: 3D render of the glass facade and balconies, by Mimar Studios" },
   light: {
     eyebrow: "Light and material",
@@ -103,7 +116,7 @@ const en: UaeCopy = {
       "h-and-s": { caption: "A curved façade from four viewpoints, by day and by night.", alt: "H&S, Dubai: 3D night render of the curved façade from the street, by Mimar Studios" },
       "karma-trinity": { caption: "Exteriors, lobby, apartments, pool, gym and splash pad.", alt: "Karma Trinity, Dubai: aerial 3D render of the terraced tower and its pools, by Mimar Studios" },
     },
-    film: { text: "Watch the Amer Al Ghurair walkthrough", href: films },
+    links: [{ text: "Watch the Amer Al Ghurair walkthrough", href: films }],
   },
   sectors: {
     eyebrow: "Who we work with",
@@ -124,6 +137,7 @@ const en: UaeCopy = {
 };
 
 const ar: UaeCopy = {
+  facts: { image: "/projects/catalog/karma-trinity/image-5.webp", alt: "كارما ترينيتي، دبي: رندر جوي للبرج المدرّج ومسابحه، من استوديوهات معمار" },
   market: { eyebrow: "سوق الإمارات", heading: ["تسويق العقارات على الخارطة", "ورندر الواجهات الزجاجية بضوء الشمس الطبيعي"], image: marketImage, imageAlt: "آرك ريزيدنسز، دبي: رندر للواجهة الزجاجية والشرفات، من استوديوهات معمار" },
   light: {
     eyebrow: "الضوء والخامة",
@@ -173,7 +187,7 @@ const ar: UaeCopy = {
       "h-and-s": { caption: "واجهة منحنية من أربع زوايا، نهاراً وليلاً.", alt: "إتش أند إس، دبي: رندر ليلي للواجهة المنحنية من الشارع، من استوديوهات معمار" },
       "karma-trinity": { caption: "الواجهات والردهة والشقق والمسبح والنادي ومنطقة ألعاب الماء.", alt: "كارما ترينيتي، دبي: رندر جوي للبرج المدرّج ومسابحه، من استوديوهات معمار" },
     },
-    film: { text: "شاهد جولة عامر الغرير السينمائية", href: films },
+    links: [{ text: "شاهد جولة عامر الغرير السينمائية", href: films }],
   },
   sectors: {
     eyebrow: "عملاؤنا",
