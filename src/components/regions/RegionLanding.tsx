@@ -17,8 +17,8 @@ import { linkedText } from "@/components/ui/LinkedText";
 import { LatestArticles } from "@/components/blog/ArticleExtras";
 import { ConsultationCta } from "@/components/services/shared";
 import { SectionHeading } from "@/components/services/ArchitecturalDesignSections";
-import { UaeFacts, UaeLight, UaeMarket, UaeProcess, UaeProjects, UaeWhy } from "@/components/regions/UaeSections";
-import { uaeCopy } from "@/content/pages/uae";
+import { UaeFacts, UaeLight, UaeMarket, UaeProcess, UaeProjects, UaeWhy, UsCities } from "@/components/regions/UaeSections";
+import { corePageCopy } from "@/content/pages/core-copy";
 
 /**
  * "Global offices" is dropped here: it is a company-wide figure that says
@@ -35,9 +35,9 @@ const regionStatIndexes = stats.flatMap((stat, index) => (stat.label !== "Global
  * projects, contact details or CTA. This template leads with the work instead,
  * which is what the studio actually sells.
  *
- * The UAE page (content plan v2, 14 Dec 2026) takes the core service pages' headline and headings, keeps the
- * hero, proof bar, services showcase, testimonials, figures and FAQs, and adds its own sections from
- * UaeSections. The other four country pages are unchanged.
+ * The UAE page (content plan v2, 14 Dec 2026) and, since 15 Dec 2026, the Saudi Arabia, Pakistan and USA pages take
+ * the core service pages' headline and headings, keep the hero, proof bar, services showcase, testimonials, figures
+ * and FAQs, and add their own sections from UaeSections (copy: src/content/pages). The Middle East hub is unchanged.
  */
 export default function RegionLanding({ region: englishRegion, lang = "en" }: { region: Region; lang?: Locale }) {
   const ar = lang === "ar";
@@ -51,7 +51,7 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
     .filter(Boolean)
     .map((related) => localizeRegion(related, lang));
   const hero = projects[0];
-  const uae = englishRegion.path === regions.uae.path ? uaeCopy[lang] : undefined;
+  const uae = corePageCopy(englishRegion.path, lang);
   const localizedStatList = localizedStats(lang);
   const regionStats = regionStatIndexes.map((index) => localizedStatList[index]);
   // Latin-script runs (phone numbers, client names) are isolated in Arabic so
@@ -109,15 +109,19 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
       <div className="absolute inset-0 bg-black/45" />
       <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
         <Reveal>
-          <p className="eyebrow mb-8 text-paper/65">/ {region.city}{comma(lang)}{region.name}</p>
+          <p className="eyebrow mb-8 text-paper/65">/ {region.city}{comma(lang)}{region.name === "USA" ? "United States" : region.name}</p>
         </Reveal>
         <Reveal delay={0.05}>
           {/* One heading size on the country pages; the UAE page takes the core service pages' size. Its Arabic
               heading is too long for that size (three lines, cut off under the header on a laptop), so it is smaller. */}
           <h1 className={uae
             ? ar
-              ? "max-w-5xl text-balance break-words text-[clamp(2.25rem,7.5vw,6rem)] font-medium leading-[1.2]"
-              : "max-w-5xl break-words text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.065em]"
+              ? // The USA's Arabic headline needs the wider box to stay on two lines.
+                `${region.h1.length > 40 ? "max-w-6xl" : "max-w-5xl"} text-balance break-words text-[clamp(2.25rem,7.5vw,6rem)] font-medium leading-[1.2]`
+              : region.h1.length > 36
+                ? // A longer keyword headline (Saudi Arabia, Pakistan, USA) is sized to the width so it still fits two lines.
+                  "break-words text-[clamp(2.4rem,6.4vw,8rem)] font-medium uppercase leading-[.86] tracking-[-.06em]"
+                : "max-w-5xl break-words text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.065em]"
             : `max-w-6xl text-balance break-words font-medium uppercase ${
                 ar ? "text-[clamp(2rem,6vw,4rem)] leading-[1.2]" : "text-[clamp(2.1rem,6.5vw,5rem)] leading-[.9] tracking-[-.05em]"
               }`}>
@@ -134,28 +138,28 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
     </section>
   );
 
-  /* Local proof bar - buyer must know within seconds that we are here */
+  /* Local proof bar - buyer must know within seconds that we are here. A core-design page can set its own four cells. */
+  const proofCells = uae?.proof ?? [
+    { label: ui.office, value: region.office.city },
+    { label: ui.directLine, value: region.office.phone, tel: true },
+    { label: ui.quotedIn, value: region.currency },
+    { label: ui.projectsHere, value: ar ? deliveredAr(projects.length) : `${projects.length} delivered` },
+  ];
   const proofBar = (
     <section data-band className="border-b border-line bg-paper">
       <div className="container-page grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
-        <Reveal>
-          <p className="eyebrow text-muted">{ui.office}</p>
-          <p className="mt-3 text-sm">{region.office.city}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <p className="eyebrow text-muted">{ui.directLine}</p>
-          <a href={`tel:${region.office.phone.replace(/\s/g, "")}`} className="mt-3 block text-sm hover:text-accent">
-            {ltr(region.office.phone)}
-          </a>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="eyebrow text-muted">{ui.quotedIn}</p>
-          <p className="mt-3 text-sm">{region.currency}</p>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p className="eyebrow text-muted">{ui.projectsHere}</p>
-          <p className="mt-3 text-sm">{ar ? deliveredAr(projects.length) : <>{projects.length} delivered</>}</p>
-        </Reveal>
+        {proofCells.map((cell, index) => (
+          <Reveal key={cell.label} delay={index * 0.05}>
+            <p className="eyebrow text-muted">{cell.label}</p>
+            {cell.tel ? (
+              <a href={`tel:${cell.value.replace(/\s/g, "")}`} className="mt-3 block text-sm hover:text-accent">
+                {ltr(cell.value)}
+              </a>
+            ) : (
+              <p className="mt-3 text-sm">{cell.value}</p>
+            )}
+          </Reveal>
+        ))}
       </div>
     </section>
   );
@@ -258,16 +262,17 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
       <div className="even-space">
         {heroSection}
         {proofBar}
-        <UaeMarket lang={lang} region={region} related={relatedRegions} />
+        <UaeMarket lang={lang} copy={uae} region={region} related={relatedRegions} />
         <div data-band>
           <ServicesPreview lang={lang} dict={dict} heading={ui.servicesHeading} />
         </div>
         {statsBlock}
-        <UaeLight lang={lang} />
-        <UaeProcess lang={lang} />
-        <UaeProjects lang={lang} projects={projects} />
-        <UaeWhy lang={lang} reasons={region.reasons} />
-        <UaeFacts lang={lang} region={region} working={`${ui.workingHeading[0]}${region.name}${ui.workingHeading[1]}`} keyFacts={ui.keyFacts} />
+        <UaeLight lang={lang} copy={uae} />
+        <UaeProcess lang={lang} copy={uae} />
+        {uae.cities && <UsCities lang={lang} copy={uae} region={region} />}
+        <UaeProjects lang={lang} copy={uae} projects={projects} />
+        <UaeWhy lang={lang} copy={uae} reasons={region.reasons} />
+        <UaeFacts copy={uae} region={region} working={`${ui.workingHeading[0]}${region.name}${ui.workingHeading[1]}`} keyFacts={ui.keyFacts} />
         {testimonialsBlock}
         {locationsBlock}
         {faqBlock}

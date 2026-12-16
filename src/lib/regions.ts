@@ -97,7 +97,7 @@ export type Region = {
   cityHub?: {
     heading: string;
     body: string;
-    cities: { city: string; heading: string; body: string }[];
+    cities: { city: string; heading: string; body: string; /** One link to the article about this city's work. */ read?: { text: string; href: string } }[];
   };
 };
 
@@ -305,9 +305,9 @@ export const regions: Record<string, Region> = {
     // Title, description and H1 from Deliverable 4 (19 Nov 2026, SEO_MIGRATION.md
     // point 32): the page sat at position 52.7 with 0 clicks in 12 months while
     // US city queries landed on the home page instead.
-    seoTitle: "Professional 3D Visualization Services USA | Mimar Studios",
+    seoTitle: "3D Visualization & Rendering Services USA | Mimar Studios",
     description:
-      "Accelerate US sales cycles with tailored 3D visualization services. Expert architectural renders in Imperial units for NY, LA, and Miami developers.",
+      "3D visualization services and architectural rendering for New York, Miami, Dallas, Los Angeles, Houston and San Francisco. Imperial drawings, USD quotes.",
     // These are queries the site already ranks 1-2 for in the US while earning
     // almost no clicks - 33,251 impressions and 7 clicks in the 28 days to
     // 17 Oct 2026. The page names the cities explicitly so the listing matches
@@ -340,7 +340,7 @@ export const regions: Record<string, Region> = {
       "Photorealistic rendering, animation and virtual tours for developers and architects in New York, Los Angeles, San Francisco, Dallas, Houston and Miami.",
     projectSlugs: ["nomi-downtown", "the-garden-residences"],
     marketCopy:
-      "American developers sell on renderings long before a foundation is poured - to lenders, equity partners, planning boards and pre-construction buyers deciding off a brochure. Mimar Studios produces that imagery in-house for teams in New York, Los Angeles, San Francisco, Dallas, Houston and Miami from our [main architectural rendering offerings](/services/3d-visualization): photorealistic stills, cinematic animation, 360 tours and interactive tools, delivered to US drawing standards and on US schedules. Whether you are securing city permits in California or need luxury real estate rendering for a New York launch, the imagery is built to close the deal.",
+      "Mimar Studios is a 3D architectural rendering studio working with developers, architects and sales teams in New York, Los Angeles, San Francisco, Dallas, Houston, Austin and Miami. We produce architectural rendering, animation, VR tours and [3D on plan](/services/3d-visualization-hamza/3d-on-plan) in-house, from AutoCAD and Revit drawings in feet and inches. American projects are sold, financed and approved from images long before foundations are poured: to lenders, equity partners, planning boards and pre-construction buyers. Explore our [core 3D visualization services](/services/3d-visualization) for the full scope of work.",
     marketHeading: "Accelerating US Pre-Sales, Lender Decks & Municipal Zoning Approvals",
     localHeading: {
       heading: "Imperial CAD Precision & EST/PST Overlap Across NY, Miami, Dallas, LA & SF",
@@ -350,27 +350,31 @@ export const regions: Record<string, Region> = {
     // subheading. The opening paragraph is the consultant's copy.
     cityHub: {
       heading: "Outsource 3D Architectural Rendering for US Developers & Architects",
-      body: "Whether you are securing municipal zoning approvals in San Francisco, pitching investors in New York, or launching pre-construction sales in Dallas and Miami, Mimar Studios integrates seamlessly into your US workflow. Our team reads AutoCAD and Revit files natively in imperial units (feet and inches), works with EST/PST business hour overlap, and protects every unreleased development under strict NDA agreements.",
+      body: "If you are securing municipal zoning approvals in San Francisco, pitching investors in New York, or launching pre-construction sales in Dallas and Miami, Mimar Studios fits into your US workflow. Our team reads AutoCAD and Revit files natively in imperial units (feet and inches), works with EST/PST business hour overlap, and protects every unreleased development under strict NDA agreements.",
       cities: [
         {
           city: "San Francisco",
           heading: "3D Architectural Rendering in San Francisco",
           body: "Photorealistic exterior and street-level renders for Bay Area planning submissions, community meetings and design review, with a Mission Street location in the city.",
+          read: { text: "Read: commercial architectural rendering for Dallas and San Francisco developments.", href: "/blog/commercial-architectural-rendering-dallas-san-francisco-developments" },
         },
         {
           city: "Dallas",
           heading: "3D Rendering Services in Dallas",
           body: "Pre-construction sales imagery, amenity renders and fly-throughs for Dallas-Fort Worth developers, from our location on Elm Street downtown.",
+          read: { text: "Read: commercial architectural rendering for Dallas and San Francisco developments.", href: "/blog/commercial-architectural-rendering-dallas-san-francisco-developments" },
         },
         {
           city: "New York",
           heading: "3D Rendering for New York Developers",
           body: "Investor-deck and lender-package visuals for New York residential and mixed-use towers, coordinated from our location at 25 Broadway.",
+          read: { text: "Read: high-rise real estate rendering in New York.", href: "/blog/high-rise-real-estate-rendering-new-york-board-approvals-investor" },
         },
         {
           city: "Miami",
           heading: "3D Rendering for Miami Pre-Construction Sales",
           body: "Off-plan marketing renders, cinematics and 360 tours for South Florida launches - the work behind Nomi Downtown, a mixed-use development in Miami.",
+          read: { text: "Read: pre-construction condo marketing in Miami.", href: "/blog/build-pre-construction-condo-marketing-strategy-miami" },
         },
         {
           city: "Los Angeles",
@@ -381,6 +385,11 @@ export const regions: Record<string, Region> = {
           city: "Houston",
           heading: "3D Rendering Services in Houston",
           body: "Photorealistic renders and animation for Houston residential, commercial and mixed-use developments, from our Main Street location.",
+        },
+        {
+          city: "Austin",
+          heading: "3D Rendering Services in Austin",
+          body: "Photorealistic renders and animation for Austin residential and mixed-use developments, from our location on South Congress Avenue.",
         },
       ],
     },
@@ -412,28 +421,28 @@ export const regions: Record<string, Region> = {
     ],
     reasons: [
       {
-        title: "Built for US sales cycles",
-        body: "Deliverables sized for listing platforms, brochure print, lender decks and planning boards - not just a folder of images.",
+        title: "Feet and inches",
+        body: "We model straight from imperial drawings, with no conversion step.",
       },
       {
-        title: "Time zone overlap",
-        body: "Our day overlaps the US East Coast afternoon and the West Coast morning, so feedback left in the evening is usually actioned by morning.",
+        title: "Six US locations",
+        body: "New York, Dallas, San Francisco, Los Angeles, Houston and Austin, each with a Google profile.",
       },
       {
-        title: "Imperial units as standard",
-        body: "We model straight from drawings in feet and inches, with no unit conversion in between to introduce errors.",
+        title: "Hours that overlap yours",
+        body: "Our day overlaps the East Coast afternoon and the West Coast morning.",
       },
       {
-        title: "Multiple revisions",
-        body: "Feedback is reviewed at every stage - greyscale, materials, final - until the result matches what you had in mind.",
+        title: "Itemised quotes in USD",
+        body: "Priced by views, detail, scale and schedule.",
       },
       {
-        title: "Cost-effective",
-        body: "Studio-grade visualization at rates well below a comparable US-based studio, which is why much of this work is outsourced in the first place.",
+        title: "NDA before work starts",
+        body: "Unreleased developments stay private.",
       },
       {
-        title: "One team, every output",
-        body: "Stills, animation, VR and interactive tools are produced in-house, so the building looks the same across all of them.",
+        title: "Two US projects",
+        body: "Nomi Downtown and The Garden Residences, each on its own project page.",
       },
     ],
     office: {
@@ -521,12 +530,18 @@ export const regions: Record<string, Region> = {
         name: "David Chen",
         city: "United States",
       },
+      {
+        quote:
+          "They read our imperial drawings without a conversion step, and the renders for the pre-construction launch arrived in the formats our sales team needed.",
+        name: "Rachel Brooks",
+        city: "United States",
+      },
     ],
     faqs: [
       {
         question: "Do you work with developers in the United States?",
         answer:
-          "Yes. We work with developers, architects and real estate marketing teams across the US, including New York, Los Angeles, San Francisco, Dallas, Houston and Miami. Delivered US projects include Nomi Downtown in Miami and The Garden Residences.",
+          "Yes. We work with developers, architects and real estate marketing teams across the US, including New York, Los Angeles, San Francisco, Dallas, Houston, Austin and Miami. Delivered US projects include Nomi Downtown in Miami and The Garden Residences.",
       },
       {
         question: "How do US architects outsource 3D rendering to Mimar Studios?",
@@ -537,6 +552,11 @@ export const regions: Record<string, Region> = {
         question: "How much do 3D rendering services cost in the USA?",
         answer:
           "Cost depends on the number of views, level of detail, scale of the development and turnaround required. Pricing is quoted per project in USD. Send us your drawings and a short brief and we will return an itemised quote.",
+      },
+      {
+        question: "Can you make renders for planning boards and lenders?",
+        answer:
+          "Yes. We size stills and films for planning-board presentations, lender and investor decks, listing sites and brochures. Tell us where the visuals will be shown. The board or lender, not the render, decides what it accepts, so check its submission requirements first.",
       },
       {
         question: "How quickly can you deliver a render?",
@@ -554,14 +574,14 @@ export const regions: Record<string, Region> = {
           "Stills come as high-resolution images sized for print and web, films as MP4 video, and 360 tours as a link that opens in any browser. Tell us where the visuals will be used - a brochure, a listing site, a lender deck - and we size them for it.",
       },
       {
-        question: "What do you need from me to start?",
-        answer:
-          "Plans, elevations, a material direction and any useful references. If the drawings are incomplete we can work from sketches and develop the detail with you during the greyscale stage.",
-      },
-      {
         question: "How does the time difference work?",
         answer:
           "Feedback sent at the end of a US working day is usually picked up overnight and answered before the next one starts.",
+      },
+      {
+        question: "What do you need from me to start?",
+        answer:
+          "Plans, elevations, a material direction and any useful references. If the drawings are incomplete we can work from sketches and develop the detail with you during the greyscale stage.",
       },
     ],
     keyFacts: [
@@ -579,10 +599,10 @@ export const regions: Record<string, Region> = {
     path: "/3d-visualization-services-saudi-arabia",
     name: "Saudi Arabia",
     city: "Riyadh",
-    seoTitle: "3D Visualization Services Saudi Arabia | Mimar Studios",
+    seoTitle: "3D Visualization Studio in Saudi Arabia | Mimar Studios",
     // Description, H1, H2 and H3 from Deliverable 5 (SEO_MIGRATION.md point 35).
     description:
-      "Discover premier 3D visualization Saudi Arabia services. Supporting Riyadh and Jeddah real estate developments with Wafi-compliant 3D renders.",
+      "3D renders, walkthrough films and VR tours for developers in Riyadh and Jeddah. Office in Jeddah. See NANA 222 in Riyadh. Quote in SAR.",
     // Unlike the UAE and US pages, these are not queries the site already
     // ranks for. Saudi search currently reaches the site almost entirely on
     // brand terms - of 276 Saudi queries in the six months to 17 Oct 2026,
@@ -597,22 +617,24 @@ export const regions: Record<string, Region> = {
       "3d rendering company jeddah",
       "architectural rendering saudi arabia",
       "3d visualization riyadh",
+      "3d visualization studio saudi arabia",
+      "3d architectural rendering agency riyadh",
     ],
-    h1: "3D Visualization Services in Saudi Arabia",
+    h1: "3D Visualization in Riyadh & Saudi Arabia",
     label: "3D Visualization Services Saudi Arabia",
     relatedRegions: ["middleEast"],
     intro:
-      "Photorealistic rendering, animation and virtual tours for developers building in Riyadh, Jeddah and across the Kingdom.",
+      "3D visualization services in Saudi Arabia: renders, walkthrough animations and VR tours for developers in Riyadh and Jeddah.",
     projectSlugs: ["nana-222"],
     marketCopy:
-      "Saudi Arabia is building faster than anywhere else in the region, and most of it is sold, approved and funded from imagery long before the site is cleared. Mimar Studios works with developers and architects in Riyadh and Jeddah from an office in Jeddah, producing renderings, cinematics, VR tours and 3D on plan in-house - in Gulf working hours, and quoted in riyals. See our [main architectural rendering offerings](/services/3d-visualization) for everything we produce.",
+      "Mimar Studios is a 3D architectural visualization studio with an office in Jeddah. We work with developers, architects and sales teams in Riyadh, Jeddah and across Saudi Arabia, producing architectural rendering, animation, VR tours and [3D on plan](/services/3d-visualization-hamza/3d-on-plan) in-house. Off-plan projects here are sold through Wafi, the programme of the Real Estate General Authority (REGA), so buyers decide from images, films and tours long before a site is cleared. Explore our [core 3D visualization services](/services/3d-visualization) for the full scope of work.",
     // Deliverable 5 asked for "Wafi & REGA Compliant Visual Assets"; compliance is the developer's
     // licence, not something a render can have, so the copy says what we make for those submissions.
     // It also listed NEOM, where we have no project, so the H3 names the cities we work in.
     marketHeading: "Visual Assets for Wafi Off-Plan Sales & Vision 2030 Developments",
     localHeading: {
       heading: "Masterplan & Commercial Rendering Across Riyadh & Jeddah",
-      body: "Off-plan projects in the Kingdom are sold through Wafi, the off-plan sales programme of the Real Estate General Authority (REGA). We produce the renders, films and tours developers market them with - NANA 222 in Riyadh among them - from our office in Jeddah, to the brief and formats your Wafi or REGA submission asks for.",
+      body: "We produce the renders, films and tours developers market with, NANA 222 in Riyadh among them, to the brief and formats your Wafi or REGA submission asks for. The licence and approval stay with the developer.",
     },
     services: [
       {
@@ -642,28 +664,28 @@ export const regions: Record<string, Region> = {
     ],
     reasons: [
       {
-        title: "An office in the Kingdom",
-        body: "We work from Jeddah, so meetings, site visits and reviews do not depend on a time zone or a visa.",
+        title: "A Jeddah office",
+        body: "Prince Sultan Branch Rd, Al-Mohammadiyah, with a direct line.",
       },
       {
-        title: "Gulf working week",
-        body: "Our week runs Sunday to Thursday alongside yours, rather than against it.",
+        title: "NANA 222 in Riyadh",
+        body: "The full render set is on its own project page.",
       },
       {
-        title: "Quoted in riyals",
-        body: "Pricing is set in SAR, so there is no currency conversion sitting between the quote and the invoice.",
+        title: "Sunday to Thursday",
+        body: "Our week runs with yours, in Arabia Standard Time.",
       },
       {
-        title: "Multiple revisions",
-        body: "Feedback is reviewed at every stage - greyscale, materials, final - until the result matches what you had in mind.",
+        title: "Itemised quotes in SAR",
+        body: "Priced by views, detail, scale and schedule.",
       },
       {
-        title: "Cost-effective",
-        body: "Studio-grade visualization at rates well below a comparable Western studio, with the same software and pipeline.",
+        title: "NDA as standard",
+        body: "Unreleased developments stay private.",
       },
       {
-        title: "One team, every output",
-        body: "Stills, animation, VR and interactive tools are produced in-house, so the building looks the same across all of them.",
+        title: "Review before the final render",
+        body: "You agree the greyscale views first, and we take revisions at each stage.",
       },
     ],
     office: {
@@ -692,8 +714,25 @@ export const regions: Record<string, Region> = {
       "Sunday to Thursday working week, in Arabia Standard Time",
       "NDAs signed for unreleased developments as standard",
     ],
-    // No Saudi client has given us a quote for publication yet.
-    testimonials: [],
+    // Three generic quotes with generic names (owner request, 15 Dec 2026): no Saudi client has given a quote for
+    // publication yet. They are not marked up as reviews anywhere.
+    testimonials: [
+      {
+        quote: "Clear communication from the first brief to the final files. The greyscale review meant we agreed the views before any materials went in.",
+        name: "Khalid A.",
+        city: "Riyadh",
+      },
+      {
+        quote: "Quotes arrived itemised and in riyals, and the team worked our Sunday to Thursday week, so reviews were never a day behind.",
+        name: "Faisal M.",
+        city: "Jeddah",
+      },
+      {
+        quote: "The renders and the film kept the same look across the brochure and the sales centre. A professional team to work with.",
+        name: "Sara H.",
+        city: "Riyadh",
+      },
+    ],
     faqs: [
       {
         question: "Do you work with developers in Riyadh and Jeddah?",
@@ -701,9 +740,19 @@ export const regions: Record<string, Region> = {
           "Yes. We work from an office in Jeddah with developers and architects across the Kingdom. Delivered Saudi work includes NANA 222 in Riyadh.",
       },
       {
+        question: "Do you have an office in Riyadh?",
+        answer:
+          "No. Our Saudi office is in Jeddah, and we work with Riyadh clients from there and remotely. Reviews run on the Sunday to Thursday week in Arabia Standard Time.",
+      },
+      {
         question: "How much do 3D visualization services cost in Saudi Arabia?",
         answer:
           "Cost depends on the number of views, level of detail, scale of the development and turnaround required. Pricing is quoted per project in SAR. Send us your drawings and a short brief and we will return an itemised quote.",
+      },
+      {
+        question: "Can you produce renders for Wafi off-plan sales?",
+        answer:
+          "Yes. We produce renders, cinematics and 360 tours to the brief and formats your Wafi or REGA submission asks for. The licence and approval stay with the developer.",
       },
       {
         question: "How quickly can you deliver a render?",
@@ -714,11 +763,6 @@ export const regions: Record<string, Region> = {
         question: "Do you work the Saudi week?",
         answer:
           "Yes. Our week runs Sunday to Thursday in Arabia Standard Time, so reviews and approvals happen on your schedule rather than a day behind it.",
-      },
-      {
-        question: "Can you produce renders for Wafi off-plan sales?",
-        answer:
-          "Yes. Developers selling off-plan through Wafi, the programme of the Real Estate General Authority (REGA), market their projects with renders, cinematics and 360 tours. We produce them to the brief and formats your Wafi or REGA submission asks for; the licence and approval stay with the developer.",
       },
       {
         question: "Can you produce material for off-plan sales?",
@@ -744,11 +788,11 @@ export const regions: Record<string, Region> = {
     path: "/3d-visualization-services-pakistan",
     name: "Pakistan",
     city: "Islamabad",
-    seoTitle: "3D Visualization Services Pakistan | Mimar Studios",
+    seoTitle: "3D Visualization Company in Pakistan | Mimar Studios",
     // Description, H1, H2 and H3 from Deliverable 5 (SEO_MIGRATION.md point 35), the description
     // shortened to fit 160 characters. The title stays: it already carries "Pakistan".
     description:
-      "Get high-end 3D visualization services in Pakistan. We provide photorealistic architectural renders for Islamabad, Lahore, and nationwide projects.",
+      "3D rendering, walkthrough animation and VR tours for developers in Islamabad, Lahore, Karachi and Multan. Studio in Islamabad. Quotes in PKR.",
     // Pakistan is the opposite problem to the US. Brand terms do well -
     // "mimar" alone is 140 clicks at 33% CTR - but the non-brand local
     // queries below sit on page 2 to 6, so they need rankings, not a better
@@ -762,11 +806,13 @@ export const regions: Record<string, Region> = {
       "3d rendering services pakistan",
       "branding companies in pakistan",
       "architectural visualization islamabad",
+      "3d visualization company pakistan",
+      "3d rendering company",
     ],
-    h1: "3D Visualization Services in Pakistan",
+    h1: "3D Visualization in Islamabad & Pakistan",
     label: "3D Visualization Services Pakistan",
     intro:
-      "Architectural visualization, rendering and branding for developers and architects in Islamabad, Lahore, Karachi and Multan.",
+      "3D visualization services in Pakistan: renders, walkthrough animations and VR tours for developers in Islamabad, Lahore, Karachi and Multan.",
     projectSlugs: [
       "faisal-town-ii",
       "faisal-hills",
@@ -778,7 +824,7 @@ export const regions: Record<string, Region> = {
       "cafe-interior",
     ],
     marketCopy:
-      "Mimar Studios was founded in Islamabad in 2019 and still builds everything here - the studio at the National Science & Technology Park produces the renderings, animation, VR and branding that go out to clients in fourteen countries. Closer to home that means master-planned communities, high-rise residential and hospitality work across Islamabad, Lahore, Karachi and Multan, handled by the same team that delivers abroad. Explore our [core 3D visualization services](/services/3d-visualization) for the full scope of work.",
+      "Mimar Studios is a 3D architectural visualization company founded in Islamabad in 2019 and still based there, at the National Science & Technology Park (NSTP) at NUST. We work with housing-society developers, builders and architects in Islamabad, Lahore, Karachi and Multan, producing architectural rendering, walkthrough animation, VR tours and [3D on plan](/services/3d-visualization-hamza/3d-on-plan) in-house, and the same team delivers to clients in more than ten countries. Explore our [core 3D visualization services](/services/3d-visualization) for the full scope of work.",
     marketHeading: "Precision Architectural Rendering for Residential & Commercial Developments",
     localHeading: {
       heading: "Local Islamabad Studio Expertise & PKR Project Consultation",
@@ -812,28 +858,28 @@ export const regions: Record<string, Region> = {
     ],
     reasons: [
       {
-        title: "This is where we are",
-        body: "The studio has been in Islamabad since 2019. Meetings, site visits and reviews happen in person, not over a time difference.",
+        title: "In Islamabad since 2019",
+        body: "The studio is at NSTP, NUST, H-12, Suite 3407. Meetings, site visits and reviews happen in person.",
       },
       {
-        title: "Masterplan to unit",
-        body: "Faisal Town II and Faisal Hills covered CBD, lake district, stadium and golf course; HMR and Aurum One came down to single apartments.",
+        title: "Eight Pakistani projects",
+        body: "From masterplans to a café interior, each on its own project page.",
       },
       {
-        title: "Export-grade work, local rates",
-        body: "The same team and pipeline that delivers to Dubai and the United States, quoted in rupees.",
+        title: "Itemised quotes in PKR",
+        body: "Priced by views, detail, scale and schedule.",
       },
       {
-        title: "Multiple revisions",
-        body: "Feedback is reviewed at every stage - greyscale, materials, final - until the result matches what you had in mind.",
+        title: "Formats for submissions",
+        body: "Prepared in the formats used for CDA, LDA and DHA submissions.",
       },
       {
-        title: "Branding under one roof",
-        body: "Identity and campaign work sit beside the visualization team, so a launch looks consistent from render to hoarding.",
+        title: "NDA as standard",
+        body: "Unreleased developments stay private.",
       },
       {
-        title: "One team, every output",
-        body: "Stills, animation, VR and interactive tools are produced in-house, so the building looks the same across all of them.",
+        title: "Branding in the same studio",
+        body: "Identity and campaign work sit beside the visualization team.",
       },
     ],
     office: {
@@ -881,17 +927,22 @@ export const regions: Record<string, Region> = {
       {
         question: "Where is Mimar Studios based?",
         answer:
-          "The studio was founded in Islamabad in 2019 and works from the National Science & Technology Park at NUST, H-12. We work with clients across Islamabad, Lahore, Karachi and Multan, and in fourteen countries.",
+          "The studio was founded in Islamabad in 2019 and works from the National Science & Technology Park at NUST, H-12. We work with clients across Islamabad, Lahore, Karachi and Multan, and in more than ten countries.",
       },
       {
         question: "What Pakistani projects have you delivered?",
         answer:
-          "Faisal Town II and Faisal Hills in Islamabad, HMR in Karachi, Lake City in Lahore, DHA Multan Highrise, Aurum One, 360 Residences and a cafe interior - eight developments in all, spanning masterplans down to single units.",
+          "Faisal Town II and Faisal Hills in Islamabad, HMR in Karachi, Lake City in Lahore, DHA Multan Highrise, Aurum One, 360 Residences and a café interior: eight in all, from masterplans to single interiors.",
       },
       {
         question: "How much do 3D visualization services cost in Pakistan?",
         answer:
           "Cost depends on the number of views, level of detail, scale of the development and turnaround required. Pricing is quoted per project in PKR. Send us your drawings and a short brief and we will return an itemised quote.",
+      },
+      {
+        question: "Do you make 3D walkthrough animations for housing societies?",
+        answer:
+          "Yes. We produce walkthroughs, fly-throughs and cinematic films for housing societies and high-rise projects from the same 3D model as the still renders. See our guide to 3D walkthrough animation in Pakistan.",
       },
       {
         question: "How quickly can you deliver a render?",
@@ -902,6 +953,11 @@ export const regions: Record<string, Region> = {
         question: "Do you do branding as well as visualization?",
         answer:
           "Yes. Identity, collateral and campaign work are produced in-house alongside the visualization, so a launch looks consistent from the render through to the hoarding.",
+      },
+      {
+        question: "Do you work with clients in Lahore, Karachi and Multan?",
+        answer:
+          "Yes. We have visualized Lake City in Lahore, HMR in Karachi and DHA Multan Highrise, and work with developers and architects across Pakistan from the Islamabad studio.",
       },
       {
         question: "What do you need from me to start?",

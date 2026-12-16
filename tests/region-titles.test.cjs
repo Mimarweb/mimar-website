@@ -43,11 +43,11 @@ test('the Middle East hub lists the Gulf projects, links its markets, and keeps 
 });
 
 // Deliverable 4 (19 Nov 2026): US city queries landed on the home page; the USA page now has one
-// subheading per city, in both languages.
+// subheading per city, in both languages. Austin was added with the 15 Dec 2026 rebuild (its Google profile is verified).
 test('the USA page names each searched city in its own subheading', () => {
   const { regions } = load('src/lib/regions.ts');
   const usa = regions.usa;
-  const cities = ['San Francisco', 'Dallas', 'New York', 'Miami', 'Los Angeles', 'Houston'];
+  const cities = ['San Francisco', 'Dallas', 'New York', 'Miami', 'Los Angeles', 'Houston', 'Austin'];
   assert.equal(JSON.stringify(usa.cityHub.cities.map(c => c.city)), JSON.stringify(cities));
   for (const c of usa.cityHub.cities) assert.ok(c.heading.includes(c.city), c.heading);
   const ar = localizeRegion(usa, 'ar');
@@ -108,7 +108,7 @@ test('the UAE and Saudi pages link up to the Middle East hub, and the USA has it
   assert.equal(usa.headings.projects, 'Featured US Architectural Developments');
   assert.equal(usa.headings.why, 'Built for US Real Estate Workflows');
   assert.ok(localizeRegion(usa, 'ar').headings.faq, 'Arabic USA FAQ heading');
-  assert.match(usa.description, /Imperial units/);
+  assert.match(usa.description, /Imperial drawings/);
   assert.ok(usa.faqs.some(f => /files do you deliver/.test(f.question)));
   assert.equal(localizeRegion(usa, 'ar').faqs.length, usa.faqs.length, 'Arabic USA FAQs match');
 });
