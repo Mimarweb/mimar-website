@@ -197,6 +197,12 @@ export function jobPostingJsonLd(job: {
 }
 
 /**
+ * The studio's other name. It goes by mimAR (Google Business, Facebook, LinkedIn) as well as
+ * Mimar Studios (owner, 16 Dec 2026), so search and AI engines are told both are one company.
+ */
+const brandAlternateNames = ["mimAR", "mimAR Studios"];
+
+/**
  * Site-wide structured data rendered in <head> on every page, supplied
  * verbatim by the SEO team (Sep 2026). Replaces the earlier generated
  * Organization/WebSite blocks, so keep the #organization and #website @ids
@@ -209,6 +215,7 @@ export const siteJsonLd = {
       "@type": "Organization",
       "@id": "https://mim.archi/#organization",
       name: "Mimar Studios",
+      alternateName: brandAlternateNames,
       url: "https://mim.archi/",
       logo: "https://mim.archi/logo.png",
       email: "info@mim.archi",
@@ -262,6 +269,7 @@ export const siteJsonLd = {
       "@id": "https://mim.archi/#website",
       url: "https://mim.archi/",
       name: "Mimar Studios",
+      alternateName: brandAlternateNames,
       publisher: { "@id": "https://mim.archi/#organization" },
       inLanguage: "en",
     },
@@ -296,7 +304,8 @@ export const siteJsonLd = {
       address: {
         "@type": "PostalAddress",
         // Suite 3407 (owner confirmed 19 Nov 2026), as in site-config and on the Pakistan page
-        // (src/lib/regions.ts). The Business Profile said 1403 that day; it is being corrected.
+        // (src/lib/regions.ts). The Business Profile says 1403, which is also the studio's (owner,
+        // 16 Dec 2026).
         streetAddress: "3407, National Science & Technology Park (NSTP), NUST, H-12",
         addressLocality: "Islamabad",
         postalCode: "44000",

@@ -38,6 +38,7 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
     "",
     `> ${siteConfig.description}`,
     "",
+    "Mimar Studios is also known as mimAR.",
     `Founded ${siteConfig.foundingDate} at ${siteConfig.foundingLocation}.`,
     "Mimar Studios is led by founder Naqi Ejaz and works with architecture, real estate and design teams worldwide.",
     ...(full ? [] : ["", `A longer version with every article and the Arabic project and article lists is at ${siteUrl("/llms-full.txt")}.`]),
