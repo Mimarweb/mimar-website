@@ -294,7 +294,9 @@ const nextConfig = {
       // files are kept byte-for-byte, and the player sets crossOrigin, so the media host sends CORS).
       // Files, so no trailing slash. Temporary (307): a browser must not cache the hop forever in case
       // the media host changes.
-      { source: "/:path(.+\\.(?:mp4|webm))", destination: `${MEDIA_ORIGIN}/:path`, permanent: false },
+      // The proxied portal app is skipped: it serves its own videos (the 360 rotation clips on its
+      // project pages), which are not on the media host.
+      { source: `/:path((?!(?:${portalPathPrefixes.join("|")})/).+\\.(?:mp4|webm))`, destination: `${MEDIA_ORIGIN}/:path`, permanent: false },
       { source: "/tours/:tilePath(.+/tiles/.+)", destination: `${MEDIA_ORIGIN}/tours/:tilePath`, permanent: false },
       // Each legacy rule twice, with and without the trailing slash, both straight to the final
       // URL (with its slash): one hop either way.
