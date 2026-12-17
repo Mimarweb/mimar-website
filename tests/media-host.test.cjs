@@ -36,10 +36,24 @@ test('next.config.mjs and src/lib/media.ts use the same media host', () => {
 
 test('old video and tile URLs redirect to the media host, and the CSP allows it', () => {
   const config = read('next.config.mjs');
-  assert.ok(config.includes('{ source: "/:path(.+\\\\.(?:mp4|webm))", destination: `${MEDIA_ORIGIN}/:path`'));
   assert.ok(config.includes('{ source: "/tours/:tilePath(.+/tiles/.+)", destination: `${MEDIA_ORIGIN}/tours/:tilePath`'));
   for (const directive of ['img-src', 'media-src', 'connect-src']) {
     assert.match(config, new RegExp('`' + directive + " 'self'[^`]*\\$\\{MEDIA_ORIGIN\\}"), directive);
+  }
+});
+
+test("old video URLs redirect to the media host, except the proxied portal app's own videos", async () => {
+  const { pathToFileURL } = require('node:url');
+  const { getPathMatch } = require('next/dist/shared/lib/router/utils/path-match');
+  const { default: config } = await import(pathToFileURL(path.join(root, 'next.config.mjs')));
+  const rules = (await config.redirects()).filter(rule => rule.destination === 'https://media.mim.archi/:path');
+  assert.equal(rules.length, 1);
+  const match = getPathMatch(rules[0].source, { strict: true, removeUnnamedParams: true });
+  for (const file of ['hero/hero-section.mp4', 'blog/x/video-2.mp4', 'services/a/b.webm', 'portal-tour.mp4']) {
+    assert.equal(match(`/${file}`).path, file);
+  }
+  for (const url of ['/portal/assets/facades/view_southwest_day_8a01f502bd61.mp4', '/portal/a.webm', '/api/v1/a.mp4', '/__/auth/a.mp4', '/hero/poster.webp']) {
+    assert.equal(match(url), false, url);
   }
 });
 
