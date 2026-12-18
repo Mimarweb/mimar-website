@@ -19,6 +19,8 @@ import { threeDVisualizationSubServicePath } from "@/lib/three-d-visualization-s
 type Heading = readonly [string, string];
 
 export type UaeCopy = {
+  /** The line over the hero headline. Left out, the page shows "<city>, <country>". */
+  hero?: { eyebrow: string };
   /** The four cells of the proof bar under the hero. Left out, the page shows the region's office, phone, currency and project count. */
   proof?: { label: string; value: string; tel?: boolean }[];
   /** The picture behind the dark key-facts band. */
@@ -39,6 +41,8 @@ export type UaeCopy = {
     links: { text: string; href: string }[];
     /** A page with one project shows it as a row of its pictures, each card opening that project. */
     views?: { title: string; caption: string; image: string; alt: string }[];
+    /** Further pictures after the project cards, each opening its project (the Middle East shows a second Amerat Park picture so the last row is full). */
+    extra?: { slug: string; title: string; caption: string; image: string; alt: string }[];
   };
   sectors: { eyebrow: string; heading: Heading; items: [string, string][] };
   why: { eyebrow: string; heading: Heading };

@@ -109,7 +109,7 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
       <div className="absolute inset-0 bg-black/45" />
       <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
         <Reveal>
-          <p className="eyebrow mb-8 text-paper/65">/ {region.city}{comma(lang)}{region.name === "USA" ? "United States" : region.name}</p>
+          <p className="eyebrow mb-8 text-paper/65">/ {uae?.hero?.eyebrow ?? <>{region.city}{comma(lang)}{region.name === "USA" ? "United States" : region.name}</>}</p>
         </Reveal>
         <Reveal delay={0.05}>
           {/* One heading size on the country pages; the UAE page takes the core service pages' size. Its Arabic

@@ -136,7 +136,10 @@ export function UaeProjects({ lang, copy: page, projects }: { lang: Locale; copy
   // One project: its pictures make the row, so the section fills the width like the other pages'.
   const cards = copy.views && projects[0]
     ? copy.views.map((view) => ({ key: view.image, slug: projects[0].slug, image: view.image, alt: view.alt, title: localizeDigits(view.title, lang), caption: localizeDigits(view.caption, lang) }))
-    : projects.map((project) => ({ key: project.slug, slug: project.slug, image: project.cover, alt: copy.cards[project.slug]?.alt ?? projectCoverAlt(project, lang), title: project.title, caption: copy.cards[project.slug]?.caption }));
+    : [
+        ...projects.map((project) => ({ key: project.slug, slug: project.slug, image: project.cover, alt: copy.cards[project.slug]?.alt ?? projectCoverAlt(project, lang), title: project.title, caption: copy.cards[project.slug]?.caption })),
+        ...(copy.extra ?? []).map((card) => ({ key: card.image, slug: card.slug, image: card.image, alt: card.alt, title: card.title, caption: card.caption })),
+      ];
   // Three columns, as on the other core pages; a short last row is fine. Two cards fill two columns.
   const grid = cards.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 md:grid-cols-3";
   const sizes = cards.length === 2 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw";
@@ -192,7 +195,7 @@ export function UsCities({ lang, copy, region }: { lang: Locale; copy: UaeCopy; 
             </h2>
           </Reveal>
         </div>
-        <Reveal delay={0.1}><p className="section-body max-w-md md:ms-auto">{hub.body}</p></Reveal>
+        {hub.body && <Reveal delay={0.1}><p className="section-body max-w-md md:ms-auto">{hub.body}</p></Reveal>}
       </div>
       <div className="border-b border-line">
         {hub.cities.map((city, index) => (
