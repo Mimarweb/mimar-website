@@ -984,11 +984,13 @@ export const regions: Record<string, Region> = {
     path: "/3d-visualization-middle-east",
     name: "Middle East",
     city: "Dubai & Jeddah",
-    seoTitle: "3D Visualization Services in the Middle East | Mimar Studios",
+    seoTitle: "3D Visualization Services Middle East & GCC | Mimar Studios",
     // Description, H1, H2 and H3 from Deliverable 5 (SEO_MIGRATION.md point 35). Deliverable 5 marks
     // this hub "to confirm"; the owner asked for it on 16 Nov (point 30), so it stays live.
+    // Rebuilt 18 Dec 2026 (content plan): the title adds GCC, the description names the locations and the three
+    // countries the studio has finished work in.
     description:
-      "Discover premier 3D visualization services across the Middle East. Mimar Studios provides architectural rendering for GCC commercial & residential projects.",
+      "3D visualization and architectural rendering for GCC developers. Locations in Dubai and Jeddah; finished work in the UAE, Saudi Arabia and Oman.",
     // Sheet D5 (Mimar.xlsx, "Middle East (Regional Hub)").
     keywords: [
       "3d visualization services middle east",
@@ -997,7 +999,7 @@ export const regions: Record<string, Region> = {
       "architectural rendering middle east",
       "3d rendering gcc",
     ],
-    h1: "3D Visualization Services in the Middle East",
+    h1: "3D Visualization Services in the Middle East & GCC",
     label: "3D Visualization Services Middle East",
     // Sheet D5: "Link to UAE and KSA sub-pages".
     relatedRegions: ["uae", "saudiArabia"],
@@ -1014,13 +1016,13 @@ export const regions: Record<string, Region> = {
       "h-and-s",
     ],
     marketCopy:
-      "Across the Gulf, developments are sold, approved and funded from imagery long before they are built. Mimar Studios began as a 3D architectural visualization studio in Pakistan and now works with developers, architects and real estate teams in the UAE, Saudi Arabia and Oman from locations in Dubai and Jeddah, producing renderings, cinematics, VR tours, property explorers and 3D on plan in-house. See our [main architectural rendering offerings](/services/3d-visualization) for everything we produce.",
+      "Mimar Studios provides 3D visualization and architectural rendering across the Middle East from locations in Dubai and Jeddah. Developers, architects and real estate teams in the UAE, Saudi Arabia, Oman and the wider GCC get renders, cinematics, VR tours, property explorers and [3D on plan](/services/3d-visualization-hamza/3d-on-plan) from one in-house team. See our [core 3D visualization services](/services/3d-visualization) for everything we produce.",
     // Deliverable 5's H3 named Qatar, Bahrain and Kuwait, where we have no projects; it names the
     // countries we have delivered in instead.
     marketHeading: "Cross-Border GCC Visualization Solutions for Regional Developers",
     localHeading: {
       heading: "Unified Delivery Across the UAE, Saudi Arabia, Oman & the Wider GCC",
-      body: "One team across Dubai, Jeddah and Islamabad handles every market, so a developer with projects in more than one Gulf country gets the same pipeline, the same look and one point of contact. The UAE and Saudi Arabia have their own pages, linked below.",
+      body: "One team across Dubai, Jeddah and Islamabad handles every market, so a developer with launches in more than one Gulf country gets the same pipeline, the same visual standard and one point of contact.",
     },
     // The six services the old page listed, one real sentence each.
     services: [
@@ -1049,34 +1051,42 @@ export const regions: Record<string, Region> = {
         body: "Floor plans turned into furnished 3D views, so buyers can read a layout at a glance.",
       },
     ],
-    // From the old page's "Why choose us" and "Our benefits", without the claims
-    // nobody can check (a guaranteed result, a reply within an hour).
+    // Six points a visitor can check (content plan, 18 Dec 2026), as on the UAE and Saudi pages. They replace the
+    // old page's general claims ("Extraordinary results", "Affordability").
     reasons: [
-      {
-        title: "Advanced technology",
-        body: "We work with the latest 3D tools and VR/AR technology. Advanced software and innovative technology are the key to our 3D visualization and rendering services.",
-      },
-      {
-        title: "Extraordinary results",
-        body: "Whether it is rendering, cinematics, 3D on plan or VR tours, our team of 3D visual artists works to deliver the finest results for your real estate project.",
-      },
-      {
-        title: "Prompt response",
-        body: "We know how valuable your time is. Contact our team any time for a free quote and we will get back to you quickly with the information you need.",
-      },
-      {
-        title: "Professionalism",
-        body: "Let the 3D specialists at Mimar Studios handle your architectural and real estate projects with professionalism and expertise.",
-      },
-      {
-        title: "Commitment",
-        body: "We make your project stand out in a competitive market by being fully committed to it and sharing progress with honesty and integrity.",
-      },
-      {
-        title: "Affordability",
-        body: "High-quality 3D visualization at rates that make sense for developers across the Gulf, quoted per project in AED or SAR.",
-      },
+      { title: "Two Gulf locations", body: "Dubai at One Central, and Jeddah, each with a direct line." },
+      { title: "Work in three countries", body: "Eight featured projects in Dubai, Riyadh and Muscat, each with its own page." },
+      { title: "One team for every market", body: "The same pipeline and visual standard for launches in different countries." },
+      { title: "Itemised quotes in AED or SAR", body: "Priced by views, detail, scale and schedule." },
+      { title: "NDA as standard", body: "Unreleased developments stay private." },
+      { title: "Review before the final render", body: "You agree the greyscale views first, and we take revisions at each stage." },
     ],
+    // The three countries the studio takes work from (owner decision, 18 Dec 2026), as ruled rows like the USA's
+    // cities. No lead paragraph: the heading and the rows carry it.
+    cityHub: {
+      heading: "Where we work in the Middle East",
+      body: "",
+      cities: [
+        {
+          city: "UAE",
+          heading: "3D visualization in the UAE",
+          body: "10-15 projects in the UAE and a location at One Central, Dubai World Trade Centre.",
+          read: { text: "See the UAE page.", href: "/3d-visualization-services-uae" },
+        },
+        {
+          city: "Saudi Arabia",
+          heading: "3D visualization in Saudi Arabia",
+          body: "3-4 projects in Saudi Arabia, among them NANA 222 in Riyadh, and an office in Jeddah.",
+          read: { text: "See the Saudi Arabia page.", href: "/3d-visualization-services-saudi-arabia" },
+        },
+        {
+          city: "Oman",
+          heading: "3D visualization in Oman",
+          body: "Amerat Park, a retail and leisure destination in Muscat.",
+          read: { text: "See the Amerat Park project.", href: "/projects/amerat-park" },
+        },
+      ],
+    },
     office: {
       city: "Dubai",
       country: "United Arab Emirates",
@@ -1135,12 +1145,17 @@ export const regions: Record<string, Region> = {
       {
         question: "Which Middle East countries do you work in?",
         answer:
-          "Our delivered projects in the region are in the UAE (Aark Residences, Amer Al Ghurair, Divine Golf, Divine Residencia, H&S and Karma Trinity in Dubai), Saudi Arabia (NANA 222 in Riyadh) and Oman (Amerat Park in Muscat). We work with developers and architects across the GCC.",
+          "Our delivered projects in the region are in the UAE (10-15 projects), Saudi Arabia (3-4 projects) and Oman (Muscat). We work with developers and architects in all three countries.",
       },
       {
         question: "Do you have offices in the Middle East?",
         answer:
           "Yes. We have a location in Dubai at One Central, Dubai World Trade Centre, and an office in Jeddah, Saudi Arabia, alongside the studio in Islamabad.",
+      },
+      {
+        question: "Can one studio handle launches in more than one GCC country?",
+        answer:
+          "Yes. One team produces the material for every market, so projects in different countries share the same pipeline, visual standard and point of contact.",
       },
       {
         question: "How much do 3D visualization services cost in the GCC?",
@@ -1165,7 +1180,7 @@ export const regions: Record<string, Region> = {
     ],
     keyFacts: [
       "Mimar Studios provides 3D architectural visualization, rendering, animation and virtual tours to developers and architects across the Middle East.",
-      "Middle East projects delivered include six developments in Dubai, NANA 222 in Riyadh and Amerat Park in Muscat.",
+      "Middle East projects delivered include 10-15 in the UAE, 3-4 in Saudi Arabia and Amerat Park in Muscat.",
       "The studio has locations in Dubai and Jeddah, and its main studio in Islamabad, Pakistan.",
       "A single still render is typically delivered within 5-7 working days of approved inputs.",
       "The studio has completed 250+ client projects in 10+ countries since 2019.",
