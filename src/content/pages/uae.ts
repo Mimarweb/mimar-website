@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { regions } from "@/lib/regions";
 import { servicePath } from "@/lib/service-details";
 import { threeDVisualizationSubServicePath } from "@/lib/three-d-visualization-sub-services";
 
@@ -120,7 +121,10 @@ const en: UaeCopy = {
       "h-and-s": { caption: "A curved façade from four viewpoints, by day and by night.", alt: "H&S, Dubai: 3D night render of the curved façade from the street, by Mimar Studios" },
       "karma-trinity": { caption: "Exteriors, lobby, apartments, pool, gym and splash pad.", alt: "Karma Trinity, Dubai: aerial 3D render of the terraced tower and its pools, by Mimar Studios" },
     },
-    links: [{ text: "Watch the Amer Al Ghurair walkthrough", href: films }],
+    links: [
+      { text: "Watch the Amer Al Ghurair walkthrough", href: films },
+      { text: "More Gulf work: NANA 222 in Riyadh on the Saudi Arabia page", href: regions.saudiArabia.path },
+    ],
   },
   sectors: {
     eyebrow: "Who we work with",
@@ -191,7 +195,10 @@ const ar: UaeCopy = {
       "h-and-s": { caption: "واجهة منحنية من أربع زوايا، نهاراً وليلاً.", alt: "إتش أند إس، دبي: رندر ليلي للواجهة المنحنية من الشارع، من استوديوهات معمار" },
       "karma-trinity": { caption: "الواجهات والردهة والشقق والمسبح والنادي ومنطقة ألعاب الماء.", alt: "كارما ترينيتي، دبي: رندر جوي للبرج المدرّج ومسابحه، من استوديوهات معمار" },
     },
-    links: [{ text: "شاهد جولة عامر الغرير السينمائية", href: films }],
+    links: [
+      { text: "شاهد جولة عامر الغرير السينمائية", href: films },
+      { text: "مزيد من أعمالنا في الخليج: نانا 222 في الرياض على صفحة السعودية", href: regions.saudiArabia.path },
+    ],
   },
   sectors: {
     eyebrow: "عملاؤنا",
