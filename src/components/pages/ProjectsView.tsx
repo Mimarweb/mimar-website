@@ -1,4 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
+import { linkedText } from "@/components/ui/LinkedText";
 import ProjectsFilter from "@/components/ProjectsFilter";
 import { itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import type { Project } from "@/lib/site-config";
@@ -39,6 +40,13 @@ export default function ProjectsView({ projects: source, lang = "en" }: { projec
       <div className="mt-10">
         <ProjectsFilter projects={projects} lang={lang} />
       </div>
+
+      <section className="container-page mt-20 md:mt-28">
+        <Reveal><h2 className="section-heading max-w-3xl">{c.about.heading}</h2></Reveal>
+        {c.about.paragraphs.map((text) => (
+          <Reveal key={text} delay={0.05}><p className="section-body mt-6 max-w-3xl">{linkedText(text, lang)}</p></Reveal>
+        ))}
+      </section>
     </div>
   );
 }

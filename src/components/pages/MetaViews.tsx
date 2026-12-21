@@ -108,9 +108,11 @@ export function MetaView({ lang = "en" }: { lang?: Locale }) {
   );
 }
 
+// The web AR demos (mywebar.com/p/Project_4_h3xjhfscnb and Project_4_tvdsxbiaob) answer "402 Payment
+// Required" since at least 21 Dec 2026, so the cards lead to the contact form. Link them again once the plan is renewed.
 const experiences = [
-  { icon: "/edtech/magnetic-field-of-solenoid-icon.svg", href: "https://mywebar.com/p/Project_4_h3xjhfscnb" },
-  { icon: "/edtech/galvanic-cell-icon.svg", href: "https://mywebar.com/p/Project_4_tvdsxbiaob" },
+  { icon: "/edtech/magnetic-field-of-solenoid-icon.svg" },
+  { icon: "/edtech/galvanic-cell-icon.svg" },
 ] as const;
 
 /** Shared body of /meta/app/edtech and /ar/meta/app/edtech. */
@@ -160,11 +162,9 @@ export function EdTechView({ lang = "en" }: { lang?: Locale }) {
             {experiences.map((experience, index) => {
               const title = c.experiences[index];
               return (
-                <a
-                  key={experience.href}
-                  href={experience.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  key={experience.icon}
+                  href={localeHref(lang, "/contact")}
                   className="group flex min-h-[20rem] flex-col justify-between border border-line p-8 transition-colors hover:border-accent md:p-10"
                 >
                   <div className="flex items-start justify-between gap-6">
@@ -172,9 +172,10 @@ export function EdTechView({ lang = "en" }: { lang?: Locale }) {
                     <Image src={experience.icon} alt={title} width={96} height={104} unoptimized className="h-24 w-auto" />
                   </div>
                   <h2 className="mt-12 text-3xl font-medium uppercase tracking-[-.035em] transition-colors group-hover:text-accent md:text-4xl">
-                    {title}{` ${arrow}`}
+                    {title}
                   </h2>
-                </a>
+                  <p className="section-body mt-4 text-sm">{c.demoNote}</p>
+                </Link>
               );
             })}
           </div>

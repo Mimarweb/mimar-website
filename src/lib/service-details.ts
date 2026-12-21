@@ -188,7 +188,12 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     included: ["VR walk-throughs", "Interactive material changes", "Headset builds", "Sales-suite setup"],
     projects: ["karma-trinity", "the-garden-residences"],
     showProjects: false,
-    faqs: [["Do we need to buy headsets?", "Headsets can be supplied or configured on demand, and we can also work with existing compatible hardware."], ["Is VR worth it for a small scheme?", "A focused set of key spaces can be more useful than a full building."], ["Can several people join at once?", "Multi-user review sessions are available where the brief needs them."],],
+    faqs: [
+      ["What is a VR 360 tour?", "A VR 360 tour lets a buyer look around a property that may not be built yet. We model the rooms in 3D, and the visitor explores them at real scale in a headset or as 360° views on a screen. The HMR tours on this page are live examples you can open now."],
+      ["Do we need to buy headsets?", "Headsets can be supplied or configured on demand, and we can also work with existing compatible hardware."], ["Is VR worth it for a small scheme?", "A focused set of key spaces can be more useful than a full building."], ["Can several people join at once?", "Multi-user review sessions are available where the brief needs them."],
+      ["What do you need from us to start?", "Floor plans, elevations or a 3D model if you have one, and references for the finishes and furniture. We then agree which rooms to build, the route between them and any interactions, such as changing a material."],
+      ["What is the difference between a VR tour and a web tour?", "A VR tour is built for headsets and works best in a sales suite or a design review. A web tour opens from a link in a phone or computer browser. Many projects use both, made from the same 3D model."],
+    ],
     next: "web-tours",
   },
   "web-tours": {
@@ -210,7 +215,12 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     tours: [{ project: "Foodpanda", title: "Pandamart Game & Virtual Tour", href: "/tours/pandamart", image: "/projects/foodpanda-pandamart/pandamart-game-tour-poster.jpg", page: true }],
     projects: ["the-garden-residences", "abuja"],
     showProjects: false,
-    faqs: [["Can it be embedded in our CMS?", "Yes. It embeds like a video and works with common CMS platforms."], ["Does it work on older phones?", "It progressively adapts image quality to the device and connection."], ["Can we update it later?", "Yes. The experience can be updated after launch."],],
+    faqs: [
+      ["What is a web tour?", "A web tour is a set of linked 360° views that opens in a browser from a link, with no app to install. Visitors move from room to room, tap hotspots for details and switch finishes where the project needs it. You can send the link by message or email, or place it on the project website."],
+      ["Can it be embedded in our CMS?", "Yes. It embeds like a video and works with common CMS platforms."], ["Does it work on older phones?", "It progressively adapts image quality to the device and connection."], ["Can we update it later?", "Yes. The experience can be updated after launch."],
+      ["What do you need from us to start?", "The layout, and references for materials and furniture. We build the 3D model first and you approve it. Then we render the panoramas and add the navigation, hotspots and your interface styling."],
+      ["Can we see how people use the tour?", "Yes. The tour is published with analytics, so you can follow how visitors use it after launch and decide what to update."],
+    ],
     next: "dual-screen-navigator",
   },
   "dual-screen-navigator": {
@@ -227,7 +237,13 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     included: ["Client display app", "Content CMS", "On-site install"],
     projects: ["aark-residences", "faisal-town-ii"],
     showProjects: false,
-    faqs: [["Do you supply the hardware?", "Hardware can be supplied directly or specified for a local integrator."], ["Do we need two screens?", "No. The experience can also work with one touch screen."],],
+    faqs: [
+      ["What is a Dual Screen Navigator?", "It is a sales gallery setup with two screens. The sales agent controls the 3D presentation from a touch panel, while buyers watch the result on a large display. The agent can move through units, views and availability during the conversation, and the buyers only see the finished presentation."],
+      ["Do you supply the hardware?", "Hardware can be supplied directly or specified for a local integrator."], ["Do we need two screens?", "No. The experience can also work with one touch screen."],
+      ["Who is it for?", "Developers and sales teams who present projects in a sales gallery, a showroom or at an exhibition. It is most useful when a project has many units and the agent needs to jump quickly to the one a buyer asks about."],
+      ["Can we update the content and availability ourselves?", "Yes. The setup includes a content management system, and the unit inventory can be synced so the agent shows current availability."],
+      ["What happens before it is installed?", "We prepare a clickable prototype for you to test and approve. After that we develop the application, install and calibrate the hardware on site, and train your sales team to use it."],
+    ],
     next: "interactive-prints",
   },
   "interactive-prints": {
@@ -244,7 +260,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     included: ["Brochure design", "Physical prints", "Custom app", "AR content build"],
     projects: ["aurum-one", "nana-222"],
     showProjects: false,
-    faqs: [["Do you provide a custom app?", "Yes. We provide custom apps according to the project requirements."], ["Can we add other interactive AR features?", "Yes. Videos and other AR features can be added as required."], ["Can both exterior and interior spaces be included?", "Yes. Both can be included, including interiors across multiple floors."],],
+    faqs: [
+      ["What are interactive prints?", "They are printed pieces, such as brochures, hoardings and boards, that open a 3D model of the building on a phone through augmented reality. The buyer points the phone at the page and sees the project in three dimensions, at the sales gallery or later at home."],
+      ["Do you provide a custom app?", "Yes. We provide custom apps according to the project requirements."], ["Can we add other interactive AR features?", "Yes. Videos and other AR features can be added as required."], ["Can both exterior and interior spaces be included?", "Yes. Both can be included, including interiors across multiple floors."],
+      ["Do you handle both the design and the printing?", "Yes. We design the brochure or board, build the 3D content and produce the physical prints, then test the printed piece and the digital experience together before handover."],
+    ],
     next: "property-explorer",
   },
   "property-explorer": {
@@ -261,7 +281,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     included: ["Unit filter engine", "Floor-plate viewer", "Day & night views", "CRM linkage"],
     projects: ["nomi-downtown", "faisal-hills"],
     showProjects: false,
-    faqs: [["Can it show sold units?", "Yes. Availability can sync from a sheet, CRM or API."], ["Which CRMs do you support?", "We connect to standard property CRMs and documented APIs."], ["Can agents use it in the gallery?", "Yes, when the experience is web-based. It works on compatible touchscreens and tablets."],],
+    faqs: [
+      ["What is a property explorer?", "It is an interactive 3D model of your project that buyers use to find a unit. They filter by price, size, availability and amenities, open the floor plate, check the view by day or night, and save a shortlist that becomes an enquiry for your sales team."],
+      ["Can it show sold units?", "Yes. Availability can sync from a sheet, CRM or API."], ["Which CRMs do you support?", "We connect to standard property CRMs and documented APIs."], ["Can agents use it in the gallery?", "Yes, when the experience is web-based. It works on compatible touchscreens and tablets."],
+      ["What do you need from us to start?", "The architectural drawings or 3D model, the list of units with sizes and prices, and access to the sheet, CRM or API that holds availability."],
+    ],
     next: "smart-home",
   },
   "smart-home": {
@@ -278,7 +302,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     included: ["Scene simulation", "Device demos", "Custom control panels", "Developer showroom setup"],
     projects: ["the-garden-residences", "360-residences"],
     showProjects: false,
-    faqs: [["What equipment do we need?", "We provide recommendations; normally the setup uses compatible headsets and computer systems."], ["Can it match our automation brand?", "Yes. Controls and terminology can match the specified ecosystem."], ["Can we add custom interactions and panels?", "Yes. Interactions and control panels can be customized according to the requirement."],],
+    faqs: [
+      ["What is a virtual smart home?", "It is an interactive 3D version of the home where buyers can try the automation before the property is built. They dim the lights, close the blinds, change the climate settings and run scenes, and the room responds as they watch."],
+      ["What equipment do we need?", "We provide recommendations; normally the setup uses compatible headsets and computer systems."], ["Can it match our automation brand?", "Yes. Controls and terminology can match the specified ecosystem."], ["Can we add custom interactions and panels?", "Yes. Interactions and control panels can be customized according to the requirement."],
+      ["Where can buyers use it?", "On a kiosk in your showroom, on a tablet or in a headset. We install the build and test it on the system you plan to use."],
+    ],
     next: "branding",
   },
   branding: {

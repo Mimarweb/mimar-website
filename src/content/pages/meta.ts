@@ -202,6 +202,8 @@ type EdTechCopy = {
   h1Accent: string;
   body: string;
   cta: string;
+  /** Under each lesson while the public demos are offline. */
+  demoNote: string;
   photoAlt: string;
   linkedin: string;
   experiencesEyebrow: string;
@@ -213,7 +215,7 @@ type EdTechCopy = {
 export const edtechContent: Record<Locale, EdTechCopy> = {
   en: {
     title: "EdTech: AR Science Lessons | Mimar Studios",
-    description: "EdTech from Mimar Studios: science lessons in augmented reality. Scan an experience with your phone and explore it in 3D.",
+    description: "EdTech from Mimar Studios: science lessons in augmented reality that students explore in 3D on a phone. Ask us for a demo.",
     home: "Home",
     xrName: "XR Digital Services",
     breadcrumbName: "EdTech",
@@ -221,8 +223,9 @@ export const edtechContent: Record<Locale, EdTechCopy> = {
     eyebrowApp: " / App",
     h1Pre: "Ed",
     h1Accent: "Tech",
-    body: "Science lessons in augmented reality. Scan an experience with your phone and explore it in 3D.",
-    cta: "Click to Scan",
+    body: "Science lessons in augmented reality that students explore in 3D on a phone. Each lesson turns something hard to see, such as a magnetic field or the inside of a galvanic cell, into a model they can look at from every side.",
+    cta: "See the lessons",
+    demoNote: "Ask us for a demo of this lesson.",
     photoAlt: "Naqi Ejaz, Mimar Studios",
     linkedin: "Naqi Ejaz on LinkedIn",
     experiencesEyebrow: "/ Experiences",
@@ -232,7 +235,7 @@ export const edtechContent: Record<Locale, EdTechCopy> = {
   },
   ar: {
     title: "التقنيات التعليمية EdTech | استوديوهات معمار",
-    description: "تقنيات التعليم من استوديوهات معمار: دروس علمية بالواقع المعزز. امسح التجربة بهاتفك واستكشفها بالأبعاد الثلاثية.",
+    description: "تقنيات التعليم من استوديوهات معمار: دروس علمية بالواقع المعزز يستكشفها الطلاب بالأبعاد الثلاثية على الهاتف. اطلب عرضاً تجريبياً.",
     home: "الرئيسية",
     xrName: "خدمات الواقع الممتد XR",
     breadcrumbName: "التقنيات التعليمية EdTech",
@@ -240,8 +243,9 @@ export const edtechContent: Record<Locale, EdTechCopy> = {
     eyebrowApp: " / التطبيقات",
     h1Pre: "التقنيات ",
     h1Accent: "التعليمية",
-    body: "دروس علمية بالواقع المعزز. امسح التجربة بهاتفك واستكشفها بالأبعاد الثلاثية.",
-    cta: "انقر للمسح",
+    body: "دروس علمية بالواقع المعزز يستكشفها الطلاب بالأبعاد الثلاثية على الهاتف. يحوّل كل درس ما يصعب رؤيته، مثل المجال المغناطيسي أو ما بداخل الخلية الجلفانية، إلى نموذج يمكن النظر إليه من كل الجهات.",
+    cta: "شاهد الدروس",
+    demoNote: "اطلب منا عرضاً تجريبياً لهذا الدرس.",
     photoAlt: "نقي إجاز، استوديوهات معمار",
     linkedin: "نقي إجاز على لينكدإن",
     experiencesEyebrow: "/ التجارب",
