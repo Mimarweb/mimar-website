@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import { BlogArticleList, BlogCategoryLinks } from "@/components/blog/BlogCatalog";
+import BlogTopicText from "@/components/blog/BlogTopicText";
 import { getLegacyCategoryList } from "@/lib/blog-store";
 import { legacyCategories, legacyCategoryPath } from "@/lib/legacy-categories";
 import { breadcrumbJsonLd, buildMetadata, itemListJsonLd, jsonLdScript } from "@/lib/seo";
@@ -67,6 +68,8 @@ export default async function LegacyCategoryPage({ params }: PageProps<"/categor
         </div>
         <BlogArticleList articles={articles} />
       </section>
+
+      <BlogTopicText path={path} />
     </div>
   );
 }
