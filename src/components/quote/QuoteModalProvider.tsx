@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import QuoteModal from "@/components/quote/QuoteModal";
-import { OPEN_QUOTE_EVENT, type OpenQuoteDetail } from "@/components/quote/open-quote";
+import { OPEN_QUOTE_EVENT, type OpenQuoteDetail, type QuotePrefill } from "@/components/quote/open-quote";
 import type { ServiceOption } from "@/components/quote/ServicesMultiSelect";
 import { trackEvent } from "@/lib/track-event";
 import type { Locale } from "@/i18n/config";
@@ -31,14 +31,16 @@ export default function QuoteModalProvider({
   const pathname = usePathname();
   // The page the pop-up was opened on: moving to another page (a link inside it) closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
+  const [prefill, setPrefill] = useState<QuotePrefill | undefined>();
   const opener = useRef<HTMLElement | null>(null);
   const pathRef = useRef(pathname);
   useEffect(() => {
     pathRef.current = pathname;
   }, [pathname]);
 
-  const show = useCallback((source: string | undefined) => {
+  const show = useCallback(({ source, prefill }: OpenQuoteDetail) => {
     opener.current = document.activeElement as HTMLElement | null;
+    setPrefill(prefill);
     setOpenOn(pathRef.current);
     trackEvent("quote_open", { source: source || "unknown", lang });
   }, [lang]);
@@ -55,7 +57,7 @@ export default function QuoteModalProvider({
     }
     function onOpen(event: Event) {
       const detail = (event as CustomEvent<OpenQuoteDetail>).detail;
-      show(detail?.source);
+      show(detail ?? {});
     }
     document.addEventListener("click", onClick, true);
     window.addEventListener(OPEN_QUOTE_EVENT, onOpen);
@@ -71,5 +73,5 @@ export default function QuoteModalProvider({
   }, []);
 
   if (openOn === null || openOn !== pathname) return null;
-  return <QuoteModal lang={lang} dict={dict} services={services} onClose={close} />;
+  return <QuoteModal lang={lang} dict={dict} services={services} prefill={prefill} onClose={close} />;
 }

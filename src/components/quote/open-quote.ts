@@ -5,8 +5,11 @@
  */
 export const OPEN_QUOTE_EVENT = "mimar:open-quote";
 
-export type OpenQuoteDetail = { source?: string };
+/** Filled in for the visitor, who can still change it. `services` are English titles from site-config. */
+export type QuotePrefill = { services: string[]; message: string };
 
-export function openQuote(source?: string) {
-  window.dispatchEvent(new CustomEvent<OpenQuoteDetail>(OPEN_QUOTE_EVENT, { detail: { source } }));
+export type OpenQuoteDetail = { source?: string; prefill?: QuotePrefill };
+
+export function openQuote(source?: string, prefill?: QuotePrefill) {
+  window.dispatchEvent(new CustomEvent<OpenQuoteDetail>(OPEN_QUOTE_EVENT, { detail: { source, prefill } }));
 }

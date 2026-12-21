@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import AssistantChat from "@/components/contact-fab/AssistantChat";
+import AssistantChat, { newChat, type ChatState } from "@/components/contact-fab/AssistantChat";
 import Link from "@/components/ui/Link";
 import { OPEN_QUOTE_EVENT } from "@/components/quote/open-quote";
 import { trackEvent } from "@/lib/track-event";
@@ -30,6 +30,8 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  // Kept here, not in the panel, so closing it or opening the quote form doesn't lose the conversation.
+  const [chat, setChat] = useState<ChatState>(newChat);
   const root = useRef<HTMLDivElement>(null);
   // What the "Email us" pill says after a click (null: its normal label).
   const [emailNote, setEmailNote] = useState<string | null>(null);
@@ -87,7 +89,10 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
 
   const visible = !isHome || pastHero || menuOpen || chatOpen;
   const pageUrl = `mim.archi${pathname}`;
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(dict.whatsappMessage.replace("{page}", pageUrl))}`;
+  const whatsappHref = (summary = "") => {
+    const message = [dict.whatsappMessage.replace("{page}", pageUrl), summary].filter(Boolean).join("\n\n");
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  };
 
   function onMainClick() {
     if (chatOpen) {
@@ -99,7 +104,7 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
   }
 
   const options: { key: string; label: string; icon: ReactNode; page?: string; href?: string; external?: boolean; onClick?: () => void }[] = [
-    { key: "whatsapp", label: dict.whatsapp, icon: <WhatsAppIcon />, href: whatsappHref, external: true },
+    { key: "whatsapp", label: dict.whatsapp, icon: <WhatsAppIcon />, href: whatsappHref(), external: true },
     { key: "book", label: dict.book, icon: <CalendarIcon />, page: localeHref(lang, "/booking") },
     { key: "email", label: emailNote ?? dict.email, icon: <MailIcon />, href: `mailto:${contact.email}`, onClick: copyEmail },
     {
@@ -124,7 +129,7 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
       aria-hidden={visible ? undefined : true}
     >
       <AnimatePresence>
-        {chatOpen && <AssistantChat lang={lang} dict={dict} onClose={() => setChatOpen(false)} />}
+        {chatOpen && <AssistantChat lang={lang} dict={dict} chat={chat} setChat={setChat} whatsappHref={whatsappHref} onClose={() => setChatOpen(false)} />}
       </AnimatePresence>
 
       <AnimatePresence>

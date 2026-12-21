@@ -49,6 +49,10 @@ The Arabic name of Mimar Studios is **استوديوهات معمار**. Use it 
 
 The home page has Arabic twins for the two new sections (`homeProcess`, `homeWhy`) and the home closing call to action (`homeContactCta`) in `src/i18n/dictionaries/ar.ts`, for the footprint cards in `GlobalFootprint.tsx` and for the five FAQs in `src/lib/ar/site-config.ar.ts` (the English and Arabic FAQ counts must stay equal). Write in-copy links as `[words](/path)` with the English path: `linkedText` adds `/ar`, and `localizedFaqs` leaves the path's digits Latin. All of this Arabic still needs a native review.
 
+## Website chat (21 Dec 2026)
+
+The chat's service groups, 21 services, follow-up questions and buttons are `[English, Arabic]` pairs in `src/lib/chat-flow.ts`; `tests/chat-flow.test.cjs` checks that both exist. The welcome line and field labels are in the dictionaries (`contactFab`). The Arabic needs a native review.
+
 ## Not translated (by design)
 - Staff portal `/admin` (English only: no Arabic interface and no Arabic fields; the Arabic text of articles is written by the AI, see below), `/api/*`.
 - Firestore jobs: `/careers/<slug>` is English only (no hreflang). `/ar/careers` shows Arabic page copy and links open roles to the English role pages.
