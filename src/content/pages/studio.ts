@@ -45,7 +45,7 @@ type StudioCopy = {
 
 export const studioContent: Record<Locale, StudioCopy> = {
   en: {
-    title: "Studio | Mimar Studios",
+    title: "Studio: Our 3D Visualization Team | Mimar Studios",
     description: "Mimar Studios is an award-winning emerging studio in 3D visualization, architectural design and interactive real estate experiences.",
     home: "Home",
     aboutName: "About Us",
@@ -114,7 +114,7 @@ export const studioContent: Record<Locale, StudioCopy> = {
     ],
   },
   ar: {
-    title: "الاستوديو | استوديوهات معمار",
+    title: "الاستوديو: فريق التصور ثلاثي الأبعاد | استوديوهات معمار",
     description: "استوديوهات معمار شركة ناشئة حائزة على جوائز في التصور ثلاثي الأبعاد والتصميم المعماري وتجارب العقارات التفاعلية.",
     home: "الرئيسية",
     aboutName: "من نحن",

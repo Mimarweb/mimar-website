@@ -77,7 +77,7 @@ export default function ThreeDVisualizationSubServiceView({ service: baseService
                 </Reveal>
               )}
               <div>
-                <Reveal><p className="eyebrow text-muted">/ {section.heading}</p></Reveal>
+                <Reveal><h2 className="eyebrow text-muted">/ {section.heading}</h2></Reveal>
                 <div className="mt-8">
                   {section.body.map((paragraph, index) => (
                     <Reveal key={paragraph} delay={0.05 + index * 0.05}>

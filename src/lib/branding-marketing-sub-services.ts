@@ -234,7 +234,7 @@ const subServices: BrandingMarketingSubService[] = [
   {
     parent: "marketing",
     slug: "seo",
-    seoTitle: "SEO Services | Mimar Studios",
+    seoTitle: "SEO Services for Real Estate Developers | Mimar Studios",
     seoDescription: "SEO services from Mimar Studios: optimize your website to improve its visibility on search engines, increase organic traffic and generate more leads.",
     title: "SEO Services",
     tagline: "Visibility and ranking in search engine results",
