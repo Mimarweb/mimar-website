@@ -101,6 +101,8 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
   // Posts written in /admin are filed under one of the four blog categories; the breadcrumb links to its page.
   const category = page.isPost ? blogCategories.find((item) => item.slug === page.categories?.[0]) : undefined;
   const hero = heroImage(page, lang);
+  // An H3 written before the first H2 would follow the H1 directly; it is output as an H2 with the H3 look.
+  const firstH2 = page.blocks.findIndex((block) => block.type === "h2");
   const sections = page.blocks.flatMap((block, index) => (block.type === "h2" ? [{ id: `section-${index}`, label: show(plainText(block.text)) }] : []));
   const words = page.blocks.reduce((total, block) => total + ("text" in block ? block.text.split(/\s+/).filter(Boolean).length : 0), 0);
   const minutes = Math.max(1, Math.round(words / 200));
@@ -257,7 +259,10 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
               );
             }
             if (block.type === "h2") return <h2 key={`${block.text}-${index}`} id={`section-${index}`} className="mb-4 mt-12 scroll-mt-28 text-[1.75rem] font-medium leading-tight tracking-[-.025em] first:mt-0 md:text-[2rem] rtl:leading-[1.4] rtl:tracking-normal">{renderText(block.text, lang)}</h2>;
-            if (block.type === "h3") return <h3 key={`${block.text}-${index}`} className="mb-3 mt-8 text-xl font-medium leading-snug tracking-tight rtl:tracking-normal">{renderText(block.text, lang)}</h3>;
+            if (block.type === "h3") {
+              const Heading = firstH2 === -1 || index < firstH2 ? "h2" : "h3";
+              return <Heading key={`${block.text}-${index}`} className="mb-3 mt-8 text-xl font-medium leading-snug tracking-tight rtl:tracking-normal">{renderText(block.text, lang)}</Heading>;
+            }
             if (block.type === "li") return <p key={`${block.text}-${index}`} className="mt-2.5 ms-5 text-[1.0625rem] leading-[1.75] text-ink/80 before:-ms-5 before:me-3 before:text-accent before:content-['•'] rtl:leading-[2]">{renderText(block.text, lang)}</p>;
             return <p key={`${block.text}-${index}`} className="mt-5 text-[1.0625rem] leading-[1.8] text-ink/80 rtl:leading-[2]">{renderText(block.text, lang)}</p>;
           })}
