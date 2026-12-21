@@ -3,6 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assistantSystemPrompt } from "@/lib/ai/assistant-prompt";
+import { chatServices } from "@/lib/chat-flow";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 /**
@@ -15,9 +16,13 @@ import { checkRateLimit } from "@/lib/rate-limit";
  * 1. Same-origin only: a request must come from a page of this site.
  * 2. Per-IP limits (8 a minute, 40 a day) and a site-wide daily cap, ASSISTANT_DAILY_LIMIT
  *    (default 300), so a flood cannot run up the Gemini bill.
- * 3. Zod caps the conversation: at most 12 turns of 1,000 characters each.
+ * 3. Zod caps the conversation: at most 40 turns (buttons tapped in the chat count as turns) of
+ *    1,000 characters each.
  * 4. The system prompt (src/lib/ai/assistant-prompt.ts) keeps it to the studio's own published facts,
  *    and the reply goes back as plain text (the chat never renders HTML).
+ *
+ * The model answers in JSON: the reply, answers the visitor can tap, and which services fit with a
+ * summary of the need, which fill in the quote form (src/lib/chat-flow.ts).
  */
 
 const ChatSchema = z.object({
@@ -25,9 +30,48 @@ const ChatSchema = z.object({
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().trim().min(1).max(1000) }))
     .min(1)
-    .max(12)
+    .max(40)
     .refine((list) => list[list.length - 1].role === "user", "The last message must be the visitor's."),
 });
+
+const SERVICE_IDS = chatServices.map((service) => service.id);
+
+const answerJsonSchema = {
+  type: "object",
+  properties: {
+    reply: { type: "string" },
+    options: { type: "array", items: { type: "string" }, maxItems: 4 },
+    services: { type: "array", items: { type: "string", enum: SERVICE_IDS } },
+    summary: { type: "string" },
+    done: { type: "boolean" },
+    contact: { type: "boolean" },
+  },
+  required: ["reply", "options", "services", "summary", "done", "contact"],
+};
+
+// Only the reply is essential: anything else that comes back malformed is dropped.
+const AnswerSchema = z.object({
+  reply: z.string().trim().min(1).transform((text) => text.slice(0, 1000)),
+  options: z
+    .array(z.string())
+    .catch([])
+    .transform((list) => [...new Set(list.map((option) => option.trim()).filter((option) => option && option.length <= 60))].slice(0, 4)),
+  services: z
+    .array(z.string())
+    .catch([])
+    .transform((list) => [...new Set(list.filter((id) => SERVICE_IDS.includes(id)))].slice(0, 5)),
+  summary: z.string().trim().catch("").transform((text) => text.slice(0, 1000)),
+  done: z.boolean().catch(false),
+  contact: z.boolean().catch(false),
+});
+
+function readAnswer(text: string) {
+  try {
+    return AnswerSchema.safeParse(JSON.parse(text)).data ?? null;
+  } catch {
+    return null;
+  }
+}
 
 const IP_MINUTE = { limit: 8, windowSec: 60 };
 const IP_DAY = { limit: 40, windowSec: 86_400 };
@@ -78,14 +122,14 @@ export async function POST(req: Request) {
     const res = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash",
       contents: messages.map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
-      config: { systemInstruction: assistantSystemPrompt(lang), temperature: 0.3, maxOutputTokens: 2048 },
+      config: { systemInstruction: assistantSystemPrompt(lang), temperature: 0.3, maxOutputTokens: 4096, responseMimeType: "application/json", responseJsonSchema: answerJsonSchema },
     });
-    const reply = (res.text ?? "").trim();
-    if (!reply) {
-      console.error("[assistant] Empty reply", res.candidates?.[0]?.finishReason ?? res.promptFeedback?.blockReason ?? "");
+    const answer = readAnswer(res.text ?? "");
+    if (!answer) {
+      console.error("[assistant] Empty or unreadable reply", res.candidates?.[0]?.finishReason ?? res.promptFeedback?.blockReason ?? "");
       return NextResponse.json({ error: "No reply." }, { status: 502 });
     }
-    return NextResponse.json({ reply: reply.slice(0, 4000) });
+    return NextResponse.json(answer);
   } catch (err) {
     // The reason only, never the visitor's messages.
     console.error("[assistant] Gemini call failed", err instanceof Error ? err.message : err);

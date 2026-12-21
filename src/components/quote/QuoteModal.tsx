@@ -7,6 +7,7 @@ import PhoneField from "@/components/PhoneField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import RecaptchaWidget, { RECAPTCHA_SITE_KEY, RecaptchaNotice, recaptchaFailed, type RecaptchaHandle } from "@/components/RecaptchaWidget";
 import ServicesMultiSelect, { type ServiceOption } from "@/components/quote/ServicesMultiSelect";
+import type { QuotePrefill } from "@/components/quote/open-quote";
 import { trackLead } from "@/lib/track";
 import { isRtl, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -32,11 +33,14 @@ export default function QuoteModal({
   lang,
   dict,
   services,
+  prefill,
   onClose,
 }: {
   lang: Locale;
   dict: Dictionary["quoteModal"];
   services: ServiceOption[];
+  /** What the visitor already told the chat; read once, when the pop-up opens. */
+  prefill?: QuotePrefill;
   onClose: () => void;
 }) {
   const rtl = isRtl(lang);
@@ -45,7 +49,7 @@ export default function QuoteModal({
   const firstField = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [chosen, setChosen] = useState<string[]>(prefill?.services ?? []);
   const captcha = useRef<RecaptchaHandle>(null);
   const [copied, setCopied] = useState(false);
   const ph = dict.placeholders;
@@ -261,7 +265,7 @@ export default function QuoteModal({
               </div>
               <label className={`${cell} col-span-2`}>
                 <span className="eyebrow text-muted">{dict.description}</span>
-                <textarea name="message" required rows={2} maxLength={5000} placeholder={ph.description} className={`${input} h-16 resize-none max-md:[@media(max-height:660px)]:h-10`} />
+                <textarea name="message" defaultValue={prefill?.message.slice(0, 5000)} required rows={2} maxLength={5000} placeholder={ph.description} className={`${input} h-16 resize-none max-md:[@media(max-height:660px)]:h-10`} />
               </label>
 
               <div className="col-span-2">
