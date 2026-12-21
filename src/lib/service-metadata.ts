@@ -62,7 +62,7 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
   },
   branding: {
     title: "Real Estate Branding Services & Brand Identity | Mimar Studios",
-    description: "Branding services for real estate developers from Mimar Studios: brand identity, brand guidelines, stationery, brochures and launch collateral, with printing.",
+    description: "Branding services for real estate developers: brand identity, brand guidelines, stationery, brochures and launch collateral, with printing.",
     keywords: ["real estate branding", "property branding", "brand identity services", "real estate brand strategy"],
   },
   marketing: {

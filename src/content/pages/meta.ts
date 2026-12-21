@@ -213,7 +213,7 @@ type EdTechCopy = {
 export const edtechContent: Record<Locale, EdTechCopy> = {
   en: {
     title: "EdTech | Mimar Studios",
-    description: "Click to Scan",
+    description: "EdTech from Mimar Studios: science lessons in augmented reality. Scan an experience with your phone and explore it in 3D.",
     home: "Home",
     xrName: "XR Digital Services",
     breadcrumbName: "EdTech",
@@ -232,7 +232,7 @@ export const edtechContent: Record<Locale, EdTechCopy> = {
   },
   ar: {
     title: "التقنيات التعليمية EdTech | استوديوهات معمار",
-    description: "انقر للمسح",
+    description: "تقنيات التعليم من استوديوهات معمار: دروس علمية بالواقع المعزز. امسح التجربة بهاتفك واستكشفها بالأبعاد الثلاثية.",
     home: "الرئيسية",
     xrName: "خدمات الواقع الممتد XR",
     breadcrumbName: "التقنيات التعليمية EdTech",

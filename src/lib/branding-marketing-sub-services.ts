@@ -135,7 +135,7 @@ const subServices: BrandingMarketingSubService[] = [
     parent: "branding",
     slug: "marketing-collateral",
     seoTitle: "Marketing Collateral Design Services | Mimar Studios",
-    seoDescription: "Marketing collateral from Mimar Studios: brochures, flyers, billboards and other digital and physical materials that communicate your brand to your audience.",
+    seoDescription: "Marketing collateral from Mimar Studios: brochures, flyers, billboards and other digital and print materials that communicate your brand.",
     title: "Marketing Collateral",
     tagline: "Materials that promote your brand effectively",
     intro: [
@@ -163,7 +163,7 @@ const subServices: BrandingMarketingSubService[] = [
     parent: "marketing",
     slug: "digital-marketing",
     seoTitle: "Digital Marketing Services | Mimar Studios",
-    seoDescription: "Digital marketing services from Mimar Studios for architects, real estate developers and interior designers: SEO, social media campaigns and engaging content.",
+    seoDescription: "Digital marketing for architects, real estate developers and interior designers: SEO, social media campaigns and engaging content.",
     title: "Digital Marketing",
     tagline: "Reach your target audience effectively",
     intro: [
@@ -187,7 +187,7 @@ const subServices: BrandingMarketingSubService[] = [
     parent: "marketing",
     slug: "social-media-marketing",
     seoTitle: "Social Media Marketing Services | Mimar Studios",
-    seoDescription: "Social media marketing from Mimar Studios: content and targeted ad campaigns on platforms like Facebook and YouTube that engage customers and generate leads.",
+    seoDescription: "Social media marketing from Mimar Studios: content and targeted ad campaigns on Facebook, YouTube and more that generate leads.",
     title: "Social Media Marketing",
     tagline: "Engage potential customers where they already spend their time",
     intro: [
