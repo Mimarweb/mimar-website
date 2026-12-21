@@ -144,7 +144,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   // Arabic mirror (ARABIC.md): every English page below has an /ar twin, so each
-  // pair is listed with hreflang alternates. Not mirrored: roles from Firestore
+  // pair is listed. The hreflang set is in each page's <head> only (buildMetadata), so it is declared once. Not mirrored: roles from Firestore
   // (English only), articles that have no Arabic version yet, and the static Pano2VR tours.
   const englishOnly = new Set<string>([
     ...jobRoutes.map((route) => route.url),
@@ -156,11 +156,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return englishRoutes.flatMap((route) => {
     if (englishOnly.has(route.url)) return [route];
-    const ar = arabicUrl(route.url);
-    const languages = { en: route.url, ar, "x-default": route.url };
-    return [
-      { ...route, alternates: { languages } },
-      { ...route, url: ar, alternates: { languages } },
-    ];
+    return [route, { ...route, url: arabicUrl(route.url) }];
   });
 }

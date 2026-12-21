@@ -87,7 +87,7 @@ type CareersCopy = {
 
 export const careersContent: Record<Locale, CareersCopy> = {
   en: {
-    title: "Careers | Mimar Studios",
+    title: "Careers in Architecture & 3D | Mimar Studios",
     description:
       "Join Mimar Studios - a multidisciplinary team of architects, visualizers and designers working on projects across 14+ countries.",
     keywords: ["Mimar Studios careers", "architecture jobs Islamabad", "3D visualization jobs"],
@@ -113,7 +113,7 @@ export const careersContent: Record<Locale, CareersCopy> = {
     cta: "Send your application",
   },
   ar: {
-    title: "الوظائف | استوديوهات معمار",
+    title: "وظائف العمارة والتصور ثلاثي الأبعاد | استوديوهات معمار",
     description:
       "انضم إلى استوديوهات معمار - فريق متعدد التخصصات من المعماريين وفناني التصور البصري والمصممين يعملون على مشاريع في أكثر من 14 دولة.",
     keywords: ["وظائف استوديوهات معمار", "وظائف عمارة في إسلام آباد", "وظائف التصور ثلاثي الأبعاد"],

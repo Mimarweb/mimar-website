@@ -91,7 +91,7 @@ export const legacyServicePages = {
   threeDOnPlan: {
     path: "/services/3d-visualization-hamza/3d-on-plan",
     parentSlug: "3d-visualization",
-    seoTitle: "3D On Plan | Mimar Studios",
+    seoTitle: "3D On Plan: 3D Floor Plans | Mimar Studios",
     seoDescription: "3D floor plans you can rotate on a phone or tablet: see the layout and potential of a residential or commercial property in three dimensions.",
     keywords: ["3D on plan", "3D floor plans", "augmented reality floor plan", "3D property modeling", "interactive floor plan app"],
     title: "3D On Plan",

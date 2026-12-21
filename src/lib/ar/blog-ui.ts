@@ -109,7 +109,7 @@ export function articleCountAr(count: number): string {
 
 /** Metadata for the Arabic blog index and archive pages. */
 export const blogMetaAr = {
-  title: "أحدث مقالات معمار",
+  title: "مدونة العمارة والرندر ثلاثي الأبعاد | استوديوهات معمار",
   description:
     "ابقَ على اطلاع بأحدث الاتجاهات والرؤى في العمارة وتقنيات الرندرة ثلاثية الأبعاد. اكتشف أحدث مقالات معمار.",
   archiveTitle: (page: number) => `أحدث مقالات معمار | صفحة ${page}`,
@@ -185,7 +185,7 @@ const legacyCategoriesAr: Record<string, LegacyCategoryText> = {
     label: "الميتافيرس",
     headingLead: "رؤى",
     headingAccent: "الميتافيرس",
-    seoTitle: "الميتافيرس | استوديوهات معمار",
+    seoTitle: "مقالات الميتافيرس | استوديوهات معمار",
     description:
       "مقالات معمار عن الميتافيرس: كيف تصبح مطوّر ميتافيرس، والتقنيات التي تقف خلفه، وشراء رموز NFT، وأسئلة شائعة عن العقارات الافتراضية.",
     intro:
@@ -196,7 +196,7 @@ const legacyCategoriesAr: Record<string, LegacyCategoryText> = {
     headingLead: "الواقع الافتراضي",
     headingAccent: "في العقارات",
     // Its own title, not the same as /ar/blog/vr-real-estate/ (27 Nov 2026 re-audit).
-    seoTitle: "مقالات الواقع الافتراضي والمعزز في العقارات | استوديوهات معمار",
+    seoTitle: "مقالات الواقع الافتراضي والمعزز للعقارات | استوديوهات معمار",
     description:
       "مقالات معمار عن الواقع الافتراضي في العقارات: أسئلة عن الواقع المعزز، والفرق بينه وبين الافتراضي، وتطبيقاته، وكيف يغيّر قطاع العقارات.",
     intro:

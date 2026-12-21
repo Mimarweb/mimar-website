@@ -23,7 +23,7 @@ type TermsCopy = {
 // treated as binding. The Arabic was written by Claude and needs a native review (ARABIC.md).
 export const termsContent: Record<Locale, TermsCopy> = {
   en: {
-    title: "Terms of Use | Mimar Studios",
+    title: "Website Terms of Use | Mimar Studios",
     description: "The terms that apply when you use the Mimar Studios website and send us an enquiry.",
     home: "Home",
     breadcrumbName: "Terms of Use",

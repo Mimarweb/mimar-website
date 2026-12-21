@@ -20,7 +20,9 @@ const path = require("node:path");
 const { cert, initializeApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 const { load } = require("../tests/load.cjs");
-const changes = require("./article-seo-2026-12-01.json");
+// --changes=<file in scripts/> picks another change list (21 Dec 2026: article-seo-2026-12-21.json).
+const changesFile = process.argv.find((arg) => arg.startsWith("--changes="))?.slice(10) ?? "article-seo-2026-12-01.json";
+const changes = require(path.join(__dirname, path.basename(changesFile)));
 
 const apply = process.argv.includes("--apply");
 const projectId = process.env.FIREBASE_PROJECT_ID?.trim();
@@ -54,8 +56,15 @@ const fieldsOf = (post) => ({
   let written = 0;
   const skipped = [];
   for (const [articlePath, fields] of Object.entries(changes)) {
-    const ref = db.collection(collection).doc(docId(articlePath));
-    const snap = await ref.get();
+    let ref = db.collection(collection).doc(docId(articlePath));
+    let snap = await ref.get();
+    if (!snap.exists) {
+      // Written in /admin, not migrated: found by address, as blog-store.ts does.
+      const live = db.collection(collection).where("status", "==", "published");
+      let found = await live.where("path", "==", articlePath).limit(1).get();
+      if (found.empty) found = await live.where("slug", "==", articlePath.replace(/^\/blog\//, "")).limit(1).get();
+      if (!found.empty) [snap, ref] = [found.docs[0], found.docs[0].ref];
+    }
     if (!snap.exists) {
       skipped.push(`${articlePath}: no document`);
       continue;
