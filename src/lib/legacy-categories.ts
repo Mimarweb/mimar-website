@@ -22,7 +22,7 @@ export const legacyCategories: LegacyCategory[] = [
     slug: "metaverse",
     seoTitle: "Metaverse Articles & Guides | Mimar Studios",
     description:
-      "Explore mimAR's metaverse articles: how to become a metaverse developer, the technologies behind the metaverse, buying NFTs and virtual real estate FAQs.",
+      "mimAR's metaverse articles: how to become a metaverse developer, the technologies behind the metaverse, buying NFTs and virtual real estate FAQs.",
     label: "Metaverse",
     headingLead: "Metaverse",
     headingAccent: "Insights",

@@ -1,5 +1,6 @@
 import Link from "@/components/ui/Link";
 import { BlogArticleList, BlogCategoryLinks } from "@/components/blog/BlogCatalog";
+import BlogTopicText from "@/components/blog/BlogTopicText";
 import { getArchive, getArchivePage, getArchivePageCount } from "@/lib/blog-store";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import { localeHref, localizeDigits, type Locale } from "@/i18n/config";
@@ -76,6 +77,8 @@ export default async function BlogArchiveView({ page, lang = "en" }: { page: num
           )}
         </nav>
       </section>
+
+      {page === 1 && <BlogTopicText path="/blog" lang={lang} />}
     </div>
   );
 }

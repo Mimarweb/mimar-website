@@ -3,6 +3,7 @@ import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
 import BlogArchiveView from "@/components/blog/BlogArchiveView";
 import { BlogArticleList, BlogCategoryLinks } from "@/components/blog/BlogCatalog";
+import BlogTopicText from "@/components/blog/BlogTopicText";
 import { buildMetadata, breadcrumbJsonLd, itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import { blogCategories } from "@/lib/legacy-seo";
 import { getArchivePage, getArchivePageCount, getBlogArticle, getBlogSlugs, getCategoryList } from "@/lib/blog-store";
@@ -109,6 +110,8 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
         </div>
         <BlogArticleList articles={articles} />
       </section>
+
+      <BlogTopicText path={"/blog/" + category.slug} />
     </div>
   );
 }

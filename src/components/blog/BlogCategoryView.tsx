@@ -1,5 +1,6 @@
 import Link from "@/components/ui/Link";
 import { BlogArticleList, BlogCategoryLinks } from "@/components/blog/BlogCatalog";
+import BlogTopicText from "@/components/blog/BlogTopicText";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import { localeHref, type Locale } from "@/i18n/config";
 import { articleCountAr, blogUi, categoryViewUi } from "@/lib/ar/blog-ui";
@@ -70,6 +71,8 @@ export default function BlogCategoryView({
         </div>
         <BlogArticleList articles={articles} lang={lang} />
       </section>
+
+      <BlogTopicText path={path} lang={lang} />
     </div>
   );
 }
