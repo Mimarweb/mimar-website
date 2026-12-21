@@ -61,6 +61,19 @@ export const legacyServicePages = {
         body: ["Our DVC commercials are perfectly suited to your social media promotional videos. Videos such as these are excellent for the purposes of establishing your brand."],
         images: [{ src: "/services/tv-commercials/real-estate-billboard-360-residences.webp", alt: "360 Residences real estate billboard advertisement by Mimar Studios", aspect: "square" }],
       },
+      {
+        heading: "How We Make a Commercial",
+        body: ["Every commercial starts with the project: who the buyers are, what makes the development different and where the video will be shown. We plan the story and the shots around that before any production begins."],
+        lists: [{ items: ["Concept and storyboard", "Live footage and images", "3D rendered scenes of the project", "Editing, sound and final delivery"] }],
+      },
+      {
+        heading: "Why Mix Live Footage with 3D",
+        body: ["A development is often advertised before it is finished, so there is little to film. 3D rendered scenes show the completed building, interiors and surroundings, while live footage adds the real location and people. Together they let buyers picture the project as it will be."],
+      },
+      {
+        heading: "What We Need from You",
+        body: ["Send us the drawings or 3D model of the project, your logo and brand guidelines, any footage or photos you already have, and the channels where the commercial will run."],
+      },
     ],
     cta: { heading: ["Let’s build", "your brand identity."], body: "Tell us about your project and we will plan the commercial around it." },
   },
@@ -84,6 +97,15 @@ export const legacyServicePages = {
         heading: "Site Findings",
         body: ["The terrain map records the shape of the site and the features that matter for planning, from pits and boulders to vegetation, access roads and vistas."],
         images: [{ src: "/services/terrain-mapping/terrain-map-site-findings.webp", alt: "Annotated terrain map showing pits, boulders, quarry dust, tree clusters and vistas" }],
+      },
+      {
+        heading: "What the Terrain Map Is Used For",
+        body: ["A 3D terrain map gives architects, planners and developers the same picture of the site before design work begins. It helps the team place buildings and roads with the real ground in mind, and see early where the land will need work."],
+        lists: [{ items: ["Site planning and master planning", "Placing roads and access points", "Reading slopes and levels", "Presenting the site to stakeholders"] }],
+      },
+      {
+        heading: "What We Need from You",
+        body: ["Tell us where the site is, roughly how large it is and what you plan to do with it. If you have a site boundary or an earlier survey, send that too, so we can plan the drone flight around the areas that matter to you."],
       },
     ],
     cta: { heading: ["Have more questions?", "Let’s talk."], body: "Our team is ready to assist you with all your questions." },
@@ -110,6 +132,15 @@ export const legacyServicePages = {
           { src: `${onPlan}/3d-floor-plan-rotating-layout.webp`, alt: "3D apartment layout viewed on a phone over its printed floor plan", video: mediaUrl(`${onPlan}/3d-floor-plan-rotating-layout.mp4`) },
         ],
       },
+      {
+        heading: "Who It Is For",
+        body: ["Not every buyer can read a floor plan. Seeing the same plan rise in 3D from the printed page makes the size of the rooms and the way they connect easier to understand, whether you are choosing a home or selling one."],
+        lists: [{ items: ["Developers and sales teams", "Architects presenting a layout", "Home buyers comparing units", "Businesses planning a commercial space"] }],
+      },
+      {
+        heading: "What We Need from You",
+        body: ["Send us the floor plan or master plan you want to show, with any labels or notes that should appear. We build the 3D model from it and adjust the labels to suit your project."],
+      },
     ],
     cta: { heading: ["Have more questions?", "Let’s talk."], body: "Our team is ready to assist you with all your questions." },
   },
@@ -135,6 +166,15 @@ export const legacyServicePages = {
           { src: `${onSite}/3d-model-on-site-tablet-view.webp`, alt: "Phone showing a 3D building model placed on an empty site", video: mediaUrl(`${onSite}/3d-model-on-site-tablet-view.mp4`) },
           { src: `${onSite}/3d-on-site-building-preview.webp`, alt: "Augmented reality preview of a finished shopfront on site", video: mediaUrl(`${onSite}/3d-on-site-building-preview.mp4`) },
         ],
+      },
+      {
+        heading: "Who It Is For",
+        body: ["Standing on an empty plot, it is hard to picture the finished building. Seeing the 3D model in place on a phone or tablet helps everyone talk about the same thing while changes are still easy to make."],
+        lists: [{ items: ["Developers showing a plot to buyers or investors", "Architects checking a design on site", "Contractors and project teams", "Owners reviewing their future building"] }],
+      },
+      {
+        heading: "What We Need from You",
+        body: ["Send us the architectural drawings or an existing 3D model, and the location of the site. We prepare the model so it can be viewed over the site on a smartphone or tablet."],
       },
     ],
     cta: { heading: ["Have more questions?", "Let’s talk."], body: "Our team is ready to assist you with all your questions." },
