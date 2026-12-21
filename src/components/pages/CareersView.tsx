@@ -45,7 +45,7 @@ export default function CareersView({ jobs, lang = "en" }: { jobs: Job[]; lang?:
         {c.values.map(([title, body], index) => (
           <Reveal key={title} delay={Math.min(index * 0.05, 0.15)}>
             <div className="motion-row grid gap-4 border-b border-line py-8 md:grid-cols-[14rem_1fr]">
-              <p className="eyebrow text-muted">{title}</p>
+              <h2 className="eyebrow text-muted">{title}</h2>
               <p className="max-w-2xl text-lg leading-relaxed">{body}</p>
             </div>
           </Reveal>

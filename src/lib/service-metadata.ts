@@ -51,7 +51,7 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
     keywords: ["dual screen navigator", "sales gallery touch screen", "interactive sales gallery", "real estate sales tool"],
   },
   "interactive-prints": {
-    title: "Interactive Prints & AR Brochures for Real Estate | Mimar Studios",
+    title: "Interactive Prints & AR Property Brochures | Mimar Studios",
     description: "Brochures, hoardings and boards that open a 3D model of the building on a phone with augmented reality. Design, printing and the AR build in one studio.",
     keywords: ["interactive prints", "AR brochure", "interactive brochure", "augmented reality real estate"],
   },
@@ -61,7 +61,7 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
     keywords: ["virtual smart home", "smart home showroom", "smart home demo", "interactive real estate"],
   },
   branding: {
-    title: "Real Estate Branding Services & Brand Identity | Mimar Studios",
+    title: "Real Estate Branding Services & Identity | Mimar Studios",
     description: "Branding services for real estate developers: brand identity, brand guidelines, stationery, brochures and launch collateral, with printing.",
     keywords: ["real estate branding", "property branding", "brand identity services", "real estate brand strategy"],
   },

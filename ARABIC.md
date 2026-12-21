@@ -33,7 +33,7 @@ English data files (`site-config.ts`, `service-details.ts`, `*-sub-services.ts`,
 4. Use logical CSS (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `border-s`, `text-start`) or `rtl:` variants instead of `ml-`/`pl-`/`left-`/`text-left`. These render identically in English. Mirror directional arrows (`←`/`→`, `↗`) with `isRtl(lang)`.
 5. No `tracking-*` reliance in Arabic: `globals.css` resets `letter-spacing` under `[dir=rtl]`. Latin tight leading (`leading-[.8]`) clips Arabic; `.page-heading`/`.section-heading` already get more line height in RTL.
 6. Structured data (`serviceJsonLd`, `articleJsonLd`, `creativeWorkJsonLd`) takes a `locale`; `inLanguage` is `ar`. Breadcrumb names are Arabic, URLs `/ar/...`.
-7. Sitemap lists every `/ar` URL with `alternates.languages`.
+7. Sitemap lists every `/ar` URL. The hreflang set is in the page `<head>` only, not repeated in the sitemap (21 Dec 2026).
 
 ## Regional home tab title (owner request, 26 Oct 2026)
 Home page only (`/` and `/ar`), browser-tab title only: the hero and every visible element are unchanged. Titles are in `src/lib/region.ts`; edit them there.

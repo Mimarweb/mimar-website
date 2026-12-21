@@ -37,7 +37,7 @@ export type ArchitecturalSubService = {
 export const architecturalSubServices: Record<string, ArchitecturalSubService> = {
   "architectural-design-services": {
     slug: "architectural-design-services",
-    seoTitle: "Residential & Commercial Architectural Design | Mimar Studios",
+    seoTitle: "Residential & Commercial Architectural Design | Mimar",
     seoDescription:
       "We design inspiring, sustainable and innovative spaces, from residential homes to commercial complexes, tailored to each client's needs.",
     title: "Residential and Commercial Architectural Design",

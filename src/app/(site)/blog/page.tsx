@@ -3,7 +3,7 @@ import BlogArchiveView from "@/components/blog/BlogArchiveView";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Latest Blogs by Mimar",
+  title: "Architecture & 3D Rendering Blog | Mimar Studios",
   description: "Stay updated with the latest trends and insights in architecture and 3D rendering technology. Explore the newest blogs by mimAR",
   path: "/blog",
 });

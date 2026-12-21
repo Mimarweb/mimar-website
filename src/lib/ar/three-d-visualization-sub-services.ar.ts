@@ -21,7 +21,7 @@ const cta = {
 
 export const threeDVisualizationSubServicesAr: Record<string, DeepPartial<ThreeDVisualizationSubService>> = {
   "3d-views": {
-    seoTitle: "خدمات الرندر الداخلي والخارجي ثلاثي الأبعاد | استوديوهات معمار",
+    seoTitle: "خدمات الرندر الداخلي والخارجي ثلاثي الأبعاد | معمار",
     seoDescription: "رندر معماري واقعي ثلاثي الأبعاد للمساحات الداخلية والخارجية من استوديوهات معمار، نهاراً وعند الغروب وليلاً، للكتيبات والمواقع والإعلانات.",
     title: "المناظير ثلاثية الأبعاد",
     tagline: "اكتشف تجارب الجولات الافتراضية الغامرة لدينا",
@@ -63,7 +63,7 @@ export const threeDVisualizationSubServicesAr: Record<string, DeepPartial<ThreeD
     cta,
   },
   cinematics: {
-    seoTitle: "جولات معمارية سينمائية وأفلام ثلاثية الأبعاد | استوديوهات معمار",
+    seoTitle: "جولات معمارية سينمائية وأفلام ثلاثية الأبعاد | معمار",
     seoDescription:
       "ارتقِ بإعلاناتك العقارية بفيديوهات سينمائية: أفلام خارجية وداخلية واقعية ثلاثية الأبعاد، إضافةً إلى المؤثرات البصرية (VFX) والصور المولّدة بالحاسوب.",
     title: "الأفلام السينمائية",

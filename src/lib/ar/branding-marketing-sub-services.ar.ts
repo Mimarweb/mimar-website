@@ -65,7 +65,7 @@ const marketingCta = {
 export const brandingMarketingSubServicesAr: Record<BrandingMarketingParent, Record<string, Overlay>> = {
   branding: {
     "branding-collateral": {
-      seoTitle: "خدمات تصميم المواد المطبوعة للهوية التجارية | استوديوهات معمار",
+      seoTitle: "خدمات تصميم المواد المطبوعة للهوية التجارية | معمار",
       seoDescription:
         "مواد الهوية التجارية من استوديوهات معمار: تصميم الشعارات ولوحات الألوان والكتالوجات وغيرها من الأصول الرقمية والمادية المصمَّمة لتعزيز هويتك التجارية.",
       title: "المواد المطبوعة للهوية التجارية",

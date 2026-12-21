@@ -91,6 +91,7 @@ export function MyBookingsView({ lang = "en" }: { lang?: Locale }) {
         <p className="section-body mt-8 max-w-xl">
           {c.body}
         </p>
+        <h2 className="sr-only">{c.actionsHeading}</h2>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href={localeHref(lang, "/booking")} className="button-pill text-ink">{c.book}</Link>
           <Link href={localeHref(lang, "/contact")} className="button-pill text-ink">{c.contact}</Link>
@@ -124,6 +125,7 @@ export function VisualizationProposalView({ lang = "en" }: { lang?: Locale }) {
       </section>
 
       <section className="container-page pb-20 md:pb-28">
+        <h2 className="sr-only">{c.iframeTitle}</h2>
         <div className="relative aspect-video w-full overflow-hidden bg-ink/5">
           <iframe
             src={`${proposalUrl}?embed`}

@@ -100,6 +100,8 @@ type MyBookingsCopy = {
   eyebrow: string;
   h1Pre: string;
   h1Accent: string;
+  /** Screen-reader heading above the buttons. */
+  actionsHeading: string;
   body: string;
   book: string;
   contact: string;
@@ -107,25 +109,27 @@ type MyBookingsCopy = {
 
 export const myBookingsContent: Record<Locale, MyBookingsCopy> = {
   en: {
-    title: "My Bookings | Mimar Studios",
+    title: "Manage My Bookings | Mimar Studios",
     description: "Manage your meeting with Mimar Studios: use the link in your booking email, book a new meeting or contact our team.",
     home: "Home",
     breadcrumbName: "My Bookings",
     eyebrow: "/ Bookings",
     h1Pre: "My ",
     h1Accent: "Bookings.",
+    actionsHeading: "Change or book a meeting",
     body: "To reschedule or cancel a meeting, use the link in your booking confirmation email. Need a new time or help with an existing booking? Book again or contact our team.",
     book: "Book a meeting",
     contact: "Contact us",
   },
   ar: {
-    title: "حجوزاتي | استوديوهات معمار",
+    title: "إدارة حجوزاتي | استوديوهات معمار",
     description: "أدر اجتماعك مع استوديوهات معمار: استخدم الرابط الوارد في بريد الحجز الإلكتروني، أو احجز اجتماعاً جديداً، أو تواصل مع فريقنا.",
     home: "الرئيسية",
     breadcrumbName: "حجوزاتي",
     eyebrow: "/ الحجوزات",
     h1Pre: "",
     h1Accent: "حجوزاتي.",
+    actionsHeading: "تعديل موعد أو حجز اجتماع",
     body: "لإعادة جدولة اجتماع أو إلغائه، استخدم الرابط الوارد في رسالة تأكيد الحجز في بريدك الإلكتروني. هل تحتاج إلى موعد جديد أو مساعدة بشأن حجز قائم؟ احجز مجدداً أو تواصل مع فريقنا.",
     book: "احجز اجتماعاً",
     contact: "تواصل معنا",

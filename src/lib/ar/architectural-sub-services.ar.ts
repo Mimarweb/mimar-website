@@ -27,7 +27,7 @@ const webToursCta = {
 
 export const architecturalSubServicesAr: Record<string, DeepPartial<ArchitecturalSubService>> = {
   "architectural-design-services": {
-    seoTitle: "التصميم المعماري للمشاريع السكنية والتجارية | استوديوهات معمار",
+    seoTitle: "التصميم المعماري للمشاريع السكنية والتجارية | معمار",
     seoDescription:
       "بصفتنا روّاداً في التصميم المعماري، نلتزم بابتكار مساحات ملهمة ومستدامة ومبتكرة، من المنازل السكنية إلى المجمّعات التجارية.",
     // Not the same H1 as the main Arabic Architectural Design page (27 Nov 2026 re-audit).
