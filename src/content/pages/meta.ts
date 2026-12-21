@@ -33,7 +33,7 @@ type MetaCopy = {
 
 export const metaContent: Record<Locale, MetaCopy> = {
   en: {
-    title: "Meta | Mimar Studios",
+    title: "Meta: Immersive 3D Visualization | Mimar Studios",
     description: "Transforming ideas into captivating 3D visualizations for architectural brilliance. Unleash your vision with mimAR's immersive 3D visualization services.",
     home: "Home",
     breadcrumbName: "XR Digital Services",
@@ -111,7 +111,7 @@ export const metaContent: Record<Locale, MetaCopy> = {
     ],
   },
   ar: {
-    title: "ميتا | استوديوهات معمار",
+    title: "ميتا: التصور ثلاثي الأبعاد الغامر | استوديوهات معمار",
     description: "نحوّل الأفكار إلى تصورات ثلاثية الأبعاد آسرة للتميز المعماري. أطلق العنان لرؤيتك مع خدمات معمار الغامرة للتصور ثلاثي الأبعاد.",
     home: "الرئيسية",
     breadcrumbName: "خدمات الواقع الممتد XR",
@@ -212,8 +212,8 @@ type EdTechCopy = {
 
 export const edtechContent: Record<Locale, EdTechCopy> = {
   en: {
-    title: "EdTech | Mimar Studios",
-    description: "Click to Scan",
+    title: "EdTech: AR Science Lessons | Mimar Studios",
+    description: "EdTech from Mimar Studios: science lessons in augmented reality. Scan an experience with your phone and explore it in 3D.",
     home: "Home",
     xrName: "XR Digital Services",
     breadcrumbName: "EdTech",
@@ -232,7 +232,7 @@ export const edtechContent: Record<Locale, EdTechCopy> = {
   },
   ar: {
     title: "التقنيات التعليمية EdTech | استوديوهات معمار",
-    description: "انقر للمسح",
+    description: "تقنيات التعليم من استوديوهات معمار: دروس علمية بالواقع المعزز. امسح التجربة بهاتفك واستكشفها بالأبعاد الثلاثية.",
     home: "الرئيسية",
     xrName: "خدمات الواقع الممتد XR",
     breadcrumbName: "التقنيات التعليمية EdTech",

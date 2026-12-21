@@ -35,8 +35,8 @@ const meetingLinks = [
 
 export const bookingContent: Record<Locale, BookingCopy> = {
   en: {
-    title: "Booking | Mimar Studios",
-    description: "Your Booking is just a click away!",
+    title: "Book a Meeting | Mimar Studios",
+    description: "Book a meeting with Mimar Studios: choose a quick call, a 30-minute session or a one-hour consultation about your real estate project.",
     home: "Home",
     breadcrumbName: "Booking",
     eyebrow: "/ Schedule a meeting",
@@ -62,8 +62,8 @@ export const bookingContent: Record<Locale, BookingCopy> = {
     contactCta: "Contact the studio",
   },
   ar: {
-    title: "الحجز | استوديوهات معمار",
-    description: "موعدك على بُعد نقرة واحدة!",
+    title: "احجز اجتماعاً | استوديوهات معمار",
+    description: "احجز اجتماعاً مع استوديوهات معمار: اختر مكالمة سريعة أو جلسة مدتها 30 دقيقة أو استشارة لمدة ساعة حول مشروعك العقاري.",
     home: "الرئيسية",
     breadcrumbName: "الحجز",
     eyebrow: "/ حدّد موعد اجتماع",

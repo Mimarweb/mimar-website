@@ -39,7 +39,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
     slug: "architectural-design-services",
     seoTitle: "Residential & Commercial Architectural Design | Mimar Studios",
     seoDescription:
-      "As leaders in architectural design, we are committed to creating inspiring, sustainable, and innovative spaces, from residential homes to commercial complexes.",
+      "We design inspiring, sustainable and innovative spaces, from residential homes to commercial complexes, tailored to each client's needs.",
     title: "Residential and Commercial Architectural Design",
     tagline: "Transforming Spaces, Shaping Futures",
     intro: [
