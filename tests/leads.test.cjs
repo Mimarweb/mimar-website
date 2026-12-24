@@ -167,6 +167,34 @@ test('computeStats summarises the pipeline', () => {
   assert.equal(stats.bySource.map(s => `${s.label}:${s.count}`).join(','), 'Not specified:3,Google:2');
 });
 
+test('dummy / spam leads are counted in their own column and left out of every other figure', () => {
+  const { computeStats, isOverdue } = load('src/lib/leads.ts', mocks(fakeDb()));
+  const now = new Date('2026-10-27T10:00:00Z');
+  const real = [row({ id: '1', value: 1000, source: 'Google' }), row({ id: '2', status: 'won', firstContactedAt: '2026-10-05T10:00:00.000Z' })];
+  const junk = row({ id: '3', status: 'junk', value: 5000, source: 'Test', jobSeeker: true, nextFollowUpAt: '2026-10-01', firstContactedAt: '2026-10-25T10:00:00.000Z' });
+  const { byStatus, ...figures } = computeStats([...real, junk], now);
+  const { byStatus: _, ...expected } = computeStats(real, now);
+  assert.equal(byStatus.junk, 1);
+  assert.deepEqual(figures, expected);
+  assert.equal(isOverdue(junk, now), false);
+});
+
+test('marking a lead as dummy / spam is not a first response, but rescuing it to contacted is', async () => {
+  const leads = load('src/lib/leads.ts', mocks(fakeDb()));
+  const id = await leads.createLead(person);
+  await leads.updateLead(id, { status: 'junk' }, 'a@mim.archi');
+  let lead = await leads.getLeadAdmin(id);
+  assert.equal(lead.status, 'junk');
+  assert.equal(lead.firstContactedAt, undefined);
+  assert.equal(lead.activities.at(-1).text, 'Status changed from New to Dummy / spam.');
+  await leads.updateLead(id, { status: 'new' }, 'a@mim.archi');
+  assert.equal((await leads.getLeadAdmin(id)).firstContactedAt, undefined);
+  await leads.updateLead(id, { status: 'junk' }, 'a@mim.archi');
+  await leads.updateLead(id, { status: 'contacted' }, 'a@mim.archi');
+  lead = await leads.getLeadAdmin(id);
+  assert.ok(lead.firstContactedAt);
+});
+
 test('computeStats copes with an empty list', () => {
   const { computeStats } = load('src/lib/leads.ts', mocks(fakeDb()));
   const stats = computeStats([]);

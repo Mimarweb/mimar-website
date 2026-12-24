@@ -128,7 +128,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
       )}
 
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
-        <Stat label="New this month" value={String(stats.newThisMonth)} hint={`${stats.total} leads in total`} />
+        <Stat label="New this month" value={String(stats.newThisMonth)} hint={`${stats.total} leads in total${stats.byStatus.junk ? `, plus ${stats.byStatus.junk} dummy / spam` : ""}`} />
         <Stat label="Open pipeline" value={formatValue(stats.pipelineValue) || "PKR 0"} hint="Estimated value of open leads" />
         <Stat
           label="Win rate"
@@ -162,7 +162,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
           href={`/admin/leads${query({ ...filters, status: undefined }, { view })}`}
           className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${!filters.status ? "border-ink bg-ink text-paper" : "border-line bg-white text-muted hover:text-ink"}`}
         >
-          All · {stats.total}
+          All · {all.length}
         </Link>
         {LEAD_STATUSES.map((status) => (
           <Link
