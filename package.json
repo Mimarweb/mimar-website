@@ -8,6 +8,7 @@
     "build:selfhost": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "page-dates": "node scripts/page-dates.mjs",
     "test": "node --test tests/"
   },
   "dependencies": {
