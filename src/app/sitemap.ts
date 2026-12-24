@@ -15,6 +15,25 @@ import { getOpenJobs } from "@/lib/jobs";
 import { localeHref } from "@/i18n/config";
 import { AUTHOR_SLUGS, authorPath } from "@/lib/authors";
 import { hmrTourUnits, legacyTourPaths } from "@/lib/tour-paths";
+import pageDates from "@/content/page-dates.json";
+
+// <lastmod> for pages that are not articles or jobs: the day their own content last changed, worked out by
+// `npm run page-dates` (scripts/page-dates.mjs, SEO_MIGRATION.md point 77). Never the build time: Google ignores
+// <lastmod> on sites where it changes without the page changing.
+const dated = (key: keyof typeof pageDates) => ({ lastModified: pageDates[key] });
+/** The later of a page's own date and its newest article (articles' `modified` is "YYYY-MM-DD HH:MM:SS", UTC). */
+const datedWithArticles = (key: keyof typeof pageDates, modified: string[]) => {
+  const newest = modified.map((value) => value.slice(0, 10)).sort().at(-1);
+  return { lastModified: newest && newest > pageDates[key] ? newest : pageDates[key] };
+};
+const tourKey = (path: string): keyof typeof pageDates => {
+  if (path.startsWith("/tours/aurumone/")) return "tour:aurumone";
+  if (path.startsWith("/tours/the360residences/")) return "tour:the360residences";
+  if (path.startsWith("/ud-courtyard-")) return "tour:ud-courtyard";
+  if (path.startsWith("/gardenialivings-")) return "tour:gardenialivings";
+  throw new Error(`No page date for the tour ${path}: add it to scripts/page-dates.mjs and tourKey in sitemap.ts.`);
+};
+const coreServices = new Set(["architectural-design", "3d-visualization", "interactive-services", "branding", "marketing"]);
 
 // Open careers pages and blog articles come from Firestore; admin edits refresh this immediately, hourly is the safety net.
 export const revalidate = 3600;
@@ -24,33 +43,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, openJobs, articles] = await Promise.all([getProjects(), getOpenJobs(), getBlogEntries()]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: siteUrl("/"), changeFrequency: "weekly", priority: 1 },
-    { url: siteUrl("/about-us"), changeFrequency: "monthly", priority: 0.8 },
-    { url: siteUrl("/about-us/studio"), changeFrequency: "monthly", priority: 0.7 },
-    { url: siteUrl("/meta"), changeFrequency: "monthly", priority: 0.7 },
-    { url: siteUrl("/projects"), changeFrequency: "weekly", priority: 0.9 },
-    { url: siteUrl("/services"), changeFrequency: "monthly", priority: 0.9 },
-    { url: siteUrl("/contact"), changeFrequency: "yearly", priority: 0.6 },
-    { url: siteUrl("/booking"), changeFrequency: "monthly", priority: 0.6 },
-    { url: siteUrl("/blog"), changeFrequency: "weekly", priority: 0.7 },
-    { url: siteUrl("/careers"), changeFrequency: "monthly", priority: 0.5 },
-    { url: siteUrl("/expos"), changeFrequency: "monthly", priority: 0.5 },
-    { url: siteUrl("/privacy-policy"), changeFrequency: "yearly", priority: 0.3 },
-    { url: siteUrl("/terms-of-use"), changeFrequency: "yearly", priority: 0.3 },
-    { url: siteUrl("/meta/app/edtech"), changeFrequency: "yearly", priority: 0.4 },
+    { url: siteUrl("/"), ...dated("home"), changeFrequency: "weekly", priority: 1 },
+    { url: siteUrl("/about-us"), ...dated("about"), changeFrequency: "monthly", priority: 0.8 },
+    { url: siteUrl("/about-us/studio"), ...dated("studio"), changeFrequency: "monthly", priority: 0.7 },
+    { url: siteUrl("/meta"), ...dated("meta"), changeFrequency: "monthly", priority: 0.7 },
+    { url: siteUrl("/projects"), ...dated("projects"), changeFrequency: "weekly", priority: 0.9 },
+    { url: siteUrl("/services"), ...dated("services"), changeFrequency: "monthly", priority: 0.9 },
+    { url: siteUrl("/contact"), ...dated("contact"), changeFrequency: "yearly", priority: 0.6 },
+    { url: siteUrl("/booking"), ...dated("booking"), changeFrequency: "monthly", priority: 0.6 },
+    { url: siteUrl("/blog"), ...datedWithArticles("blog-index", articles.map((article) => article.modified)), changeFrequency: "weekly", priority: 0.7 },
+    { url: siteUrl("/careers"), ...dated("careers"), changeFrequency: "monthly", priority: 0.5 },
+    { url: siteUrl("/expos"), ...dated("expos"), changeFrequency: "monthly", priority: 0.5 },
+    { url: siteUrl("/privacy-policy"), ...dated("privacy"), changeFrequency: "yearly", priority: 0.3 },
+    { url: siteUrl("/terms-of-use"), ...dated("terms"), changeFrequency: "yearly", priority: 0.3 },
+    { url: siteUrl("/meta/app/edtech"), ...dated("edtech"), changeFrequency: "yearly", priority: 0.4 },
     // Next.js page with an Arabic twin (not a static Pano2VR tour): the old Pandamart / Foodpanda tour URL.
-    { url: siteUrl("/tours/pandamart"), changeFrequency: "monthly", priority: 0.6 },
-    { url: siteUrl("/visualization-proposal"), changeFrequency: "yearly", priority: 0.4 },
-    { url: siteUrl("/my-bookings"), changeFrequency: "yearly", priority: 0.3 },
+    { url: siteUrl("/tours/pandamart"), ...dated("pandamart"), changeFrequency: "monthly", priority: 0.6 },
+    { url: siteUrl("/visualization-proposal"), ...dated("visualization-proposal"), changeFrequency: "yearly", priority: 0.4 },
+    { url: siteUrl("/my-bookings"), ...dated("my-bookings"), changeFrequency: "yearly", priority: 0.3 },
     // HMR 360 tours served from public/tours/hmr (see rewrites in next.config.mjs).
     ...hmrTourUnits.map((unit) => ({
       url: siteUrl(`/tours/hmr/${unit}`),
+      ...dated("tour:hmr"),
       changeFrequency: "yearly" as const,
       priority: 0.4,
     })),
-    ...legacyTourPaths.map((path) => ({ url: siteUrl(path), changeFrequency: "yearly" as const, priority: 0.4 })),
+    ...legacyTourPaths.map((path) => ({ url: siteUrl(path), ...dated(tourKey(path)), changeFrequency: "yearly" as const, priority: 0.4 })),
     ...legacyCategories.map((category) => ({
       url: siteUrl(legacyCategoryPath(category.slug)),
+      ...datedWithArticles("legacy-category", articles.filter((article) => category.articlePaths.includes(article.path)).map((article) => article.modified)),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
@@ -75,42 +96,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogCategoryRoutes: MetadataRoute.Sitemap = blogCategories.map((c) => ({
     url: siteUrl(`/blog/${c.slug}`),
+    ...datedWithArticles("blog-category", articles.filter((article) => article.categories.includes(c.slug)).map((article) => article.modified)),
     changeFrequency: "weekly",
     priority: 0.6,
   }));
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: siteUrl(`/projects/${p.slug}`),
+    ...dated("project"),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const serviceRoutes: MetadataRoute.Sitemap = [...services.map((s) => s.slug), interactiveServicesSlug].map((slug) => ({
     url: siteUrl(servicePath(slug)),
+    ...dated(coreServices.has(slug) ? (`service:${slug}` as keyof typeof pageDates) : (threeDVisualizationSubServiceSlugs as readonly string[]).includes(slug) ? "3d-sub" : "service:other"),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const architecturalSubServiceRoutes: MetadataRoute.Sitemap = architecturalSubServiceSlugs.map((slug) => ({
     url: siteUrl(architecturalSubServicePath(slug)),
+    ...dated("architectural-sub"),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
   const threeDVisualizationSubServiceRoutes: MetadataRoute.Sitemap = threeDVisualizationSubServiceSlugs.map((slug) => ({
     url: siteUrl(threeDVisualizationSubServicePath(slug)),
+    ...dated("3d-sub"),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
   const brandingMarketingSubServiceRoutes: MetadataRoute.Sitemap = brandingMarketingSubServicePaths.map((path) => ({
     url: siteUrl(path),
+    ...dated("branding-marketing-sub"),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
   const legacyServiceRoutes: MetadataRoute.Sitemap = Object.values(legacyServicePages).map((page) => ({
     url: siteUrl(page.path),
+    ...dated("legacy-service"),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
@@ -119,6 +147,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // no longer in legacySeoPages, so they are listed explicitly here.
   const regionRoutes: MetadataRoute.Sitemap = regionList.map((region) => ({
     url: siteUrl(region.path),
+    ...dated(`region:${region.path}` as keyof typeof pageDates),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -126,6 +155,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Blog author pages (src/lib/authors.ts), linked from every article's byline.
   const authorRoutes: MetadataRoute.Sitemap = AUTHOR_SLUGS.map((slug) => ({
     url: siteUrl(authorPath(slug)),
+    ...dated("author"),
     changeFrequency: "monthly",
     priority: 0.4,
   }));
