@@ -4,7 +4,7 @@
  * needs these, while src/lib/leads.ts (the Firestore store) is server-only.
  */
 
-export const LEAD_STATUSES = ["new", "contacted", "qualified", "proposal", "won", "lost"] as const;
+export const LEAD_STATUSES = ["new", "contacted", "qualified", "proposal", "won", "lost", "junk"] as const;
 export const LEAD_PRIORITIES = ["low", "normal", "high"] as const;
 export const LOGGABLE_TYPES = ["note", "call", "email", "meeting"] as const;
 export const ACTIVITY_TYPES = [...LOGGABLE_TYPES, "status", "assignment", "followup", "system"] as const;
@@ -27,6 +27,7 @@ export const STATUS_LABELS: Record<LeadStatus, string> = {
   proposal: "Proposal sent",
   won: "Won",
   lost: "Lost",
+  junk: "Dummy / spam",
 };
 
 /** How a visitor reached the site (see src/lib/visits.ts). */
@@ -48,6 +49,9 @@ export const JOB_SEEKER_TAG = "job-seeker";
 export const OPEN_STATUSES: readonly LeadStatus[] = ["new", "contacted", "qualified", "proposal"];
 export const isOpenStatus = (status: LeadStatus) => OPEN_STATUSES.includes(status);
 
+/** Test submissions, made-up names and spam: kept on the board, but left out of every figure and report. */
+export const isJunkStatus = (status: LeadStatus) => status === "junk";
+
 /** Badge colours, in the same family as statusBadgeClass in components/admin/styles.ts. */
 export const STATUS_BADGE: Record<LeadStatus, string> = {
   new: "bg-amber-50 text-amber-900",
@@ -56,6 +60,7 @@ export const STATUS_BADGE: Record<LeadStatus, string> = {
   proposal: "bg-violet-50 text-violet-900",
   won: "bg-emerald-50 text-emerald-800",
   lost: "bg-neutral-100 text-neutral-600",
+  junk: "bg-stone-200 text-stone-700",
 };
 
 export const PRIORITY_BADGE: Record<LeadPriority, string> = {

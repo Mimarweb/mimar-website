@@ -37,6 +37,7 @@ const COLUMN_TINT: Record<LeadStatus, string> = {
   proposal: "border-t-violet-400",
   won: "border-t-emerald-500",
   lost: "border-t-neutral-300",
+  junk: "border-t-stone-500",
 };
 
 export default function LeadBoard({ items }: { items: BoardItem[] }) {

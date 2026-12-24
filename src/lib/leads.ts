@@ -8,6 +8,7 @@ import {
   JOB_SEEKER_TAG,
   LEAD_STATUSES,
   STATUS_LABELS,
+  isJunkStatus,
   isOpenStatus,
   type ActivityType,
   type Channel,
@@ -254,7 +255,10 @@ export async function updateLead(id: string, patch: LeadPatch, by: string): Prom
     update.status = patch.status;
     entries.push(activity("status", `Status changed from ${STATUS_LABELS[lead.status]} to ${STATUS_LABELS[patch.status]}.`, by, now));
     // The first move out of "new" is the first response; the stats measure how long it took.
-    if (lead.status === "new" && !lead.firstContactedAt) update.firstContactedAt = now;
+    // Binning a lead as dummy / spam is not a response, and neither is taking it back out to "new".
+    const untouched = lead.status === "new" || isJunkStatus(lead.status);
+    const responded = patch.status !== "new" && !isJunkStatus(patch.status);
+    if (untouched && responded && !lead.firstContactedAt) update.firstContactedAt = now;
   }
   if (patch.priority && patch.priority !== lead.priority) {
     update.priority = patch.priority;
@@ -324,10 +328,11 @@ export async function listLeadsAdmin(): Promise<LeadRow[]> {
 /**
  * When each website lead since `sinceIso` came in and which pages its visitor opened first. Pages and
  * dates only, no contact details: the blog performance report (editors) counts leads per article with it.
+ * Dummy / spam leads are left out.
  */
 export async function listLeadJourneys(sinceIso: string): Promise<{ createdAt: string; pages: string[] }[]> {
-  const snap = await col().where("createdAt", ">=", sinceIso).select("createdAt", "visit.pages", "visit.landingPath").get();
-  return snap.docs.map((doc) => {
+  const snap = await col().where("createdAt", ">=", sinceIso).select("status", "createdAt", "visit.pages", "visit.landingPath").get();
+  return snap.docs.filter((doc) => !isJunkStatus(doc.get("status"))).map((doc) => {
     const visit = doc.get("visit") as Pick<Visit, "pages" | "landingPath"> | undefined;
     return { createdAt: String(doc.get("createdAt") ?? ""), pages: [...new Set([visit?.landingPath ?? "", ...(visit?.pages ?? []).map((page) => page.p)].filter(Boolean))] };
   });
@@ -335,13 +340,13 @@ export async function listLeadJourneys(sinceIso: string): Promise<{ createdAt: s
 
 /**
  * The questions in website enquiries since `sinceIso`, for the customer-questions blog ideas
- * (src/lib/ideas/collectors/customers.ts). Job seekers are left out. Names come back only so
+ * (src/lib/ideas/collectors/customers.ts). Job seekers and dummy / spam leads are left out. Names come back only so
  * the collector can scrub them from the text and check the AI's output; they are never stored.
  */
 export async function listLeadQuestions(sinceIso: string): Promise<{ message: string; service?: string; country?: string; names: string[] }[]> {
-  const snap = await col().where("createdAt", ">=", sinceIso).select("message", "service", "origin", "jobSeeker", "client.country", "firstName", "lastName").get();
+  const snap = await col().where("createdAt", ">=", sinceIso).select("status", "message", "service", "origin", "jobSeeker", "client.country", "firstName", "lastName").get();
   return snap.docs
-    .filter((doc) => doc.get("origin") !== "manual" && !doc.get("jobSeeker"))
+    .filter((doc) => doc.get("origin") !== "manual" && !doc.get("jobSeeker") && !isJunkStatus(doc.get("status")))
     .map((doc) => ({
       message: String(doc.get("message") ?? ""),
       service: doc.get("service") ? String(doc.get("service")) : undefined,
@@ -444,6 +449,7 @@ export function filterLeads(rows: LeadRow[], filters: LeadFilters, now = new Dat
   });
 }
 
+/** Every figure leaves out dummy / spam leads; only byStatus.junk counts them. */
 export type LeadStats = {
   total: number;
   newThisMonth: number;
@@ -475,10 +481,11 @@ function tally(values: (string | undefined)[], fallback = "Not specified") {
   return [...counts.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
 }
 
-export function computeStats(rows: LeadRow[], now = new Date()): LeadStats {
+export function computeStats(all: LeadRow[], now = new Date()): LeadStats {
   const month = now.toISOString().slice(0, 7);
   const byStatus = Object.fromEntries(LEAD_STATUSES.map((status) => [status, 0])) as Record<LeadStatus, number>;
-  for (const row of rows) byStatus[row.status] += 1;
+  for (const row of all) byStatus[row.status] += 1;
+  const rows = all.filter((row) => !isJunkStatus(row.status));
 
   const closed = byStatus.won + byStatus.lost;
   const waits = rows
