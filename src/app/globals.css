@@ -451,4 +451,15 @@ select:focus {
   .mobile-center:not(:has([data-admin-portal])) :is(input, textarea, select) {
     text-align: center;
   }
+  /* The big page titles: small enough that the longest word ("ARCHITECTURAL") stays on one line. */
+  :root:not([dir="rtl"]) .mobile-center:not(:has([data-admin-portal])) h1[class*="clamp(3rem,"] {
+    font-size: 11.4vw;
+  }
+  /* Centred lines of similar length, and no single word left on the last line. */
+  .mobile-center:not(:has([data-admin-portal])) :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  .mobile-center:not(:has([data-admin-portal])) p {
+    text-wrap: pretty;
+  }
 }
