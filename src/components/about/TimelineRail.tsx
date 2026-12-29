@@ -60,7 +60,7 @@ export default function TimelineRail({ groups }: { groups: Group[] }) {
         const on = index <= reached;
         return (
           <Reveal key={group.year} delay={Math.min(index * 0.03, 0.12)} className="relative pb-10 last:pb-0">
-            <div ref={(node) => { rows.current[index] = node; }} className="ps-10 md:grid md:grid-cols-2 md:gap-x-16 md:ps-0">
+            <div ref={(node) => { rows.current[index] = node; }} className="ps-10 max-md:pe-10 md:grid md:grid-cols-2 md:gap-x-16 md:ps-0">
               <span aria-hidden="true" className={`absolute start-3 top-3 size-3 rounded-full border-2 ring-4 ring-paper transition-colors duration-300 ltr:-translate-x-1/2 rtl:translate-x-1/2 md:start-1/2 ${on ? "border-accent bg-accent" : "border-muted/50 bg-paper"}`} />
               <p className={`text-5xl leading-none tracking-[-.04em] transition-colors duration-300 md:pt-1 ${on ? "text-accent" : "text-muted/55"} ${flip ? "md:order-2 md:text-start" : "md:order-1 md:text-end"}`}>{group.year}</p>
               <ul className={`mt-4 space-y-3 md:mt-0 ${flip ? "md:order-1 md:text-end" : "md:order-2 md:text-start"}`}>

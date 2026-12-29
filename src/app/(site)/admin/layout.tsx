@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const leadAlerts = leadBadges ? leadBadges.newCount + leadBadges.overdue : 0;
 
   return (
-    <div className="min-h-svh bg-paper text-ink">
+    <div data-admin-portal className="min-h-svh bg-paper text-ink">
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
           <Link href="/admin" className="text-sm font-medium tracking-tight">

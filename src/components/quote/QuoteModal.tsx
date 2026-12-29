@@ -177,7 +177,7 @@ export default function QuoteModal({
         // Everything is sized to fit the screen without scrolling (owner, 26 Nov 2026): two fields per
         // row and a short render strip on phones. Scrolling stays possible only as a fallback on
         // very small screens or when the browser is zoomed in.
-        className="relative flex h-full w-full max-w-5xl flex-col overflow-y-auto overscroll-contain bg-paper text-ink md:grid md:h-auto md:max-h-[calc(100svh-2rem)] md:grid-cols-[5fr_7fr]"
+        className="mobile-center relative flex h-full w-full max-w-5xl flex-col overflow-y-auto overscroll-contain bg-paper text-ink md:grid md:h-auto md:max-h-[calc(100svh-2rem)] md:grid-cols-[5fr_7fr]"
       >
         {/* Image side */}
         <aside className="relative shrink-0 overflow-hidden bg-ink text-paper md:min-h-[min(36rem,calc(100svh-2rem))]">
@@ -186,7 +186,7 @@ export default function QuoteModal({
           {/* Same recipe as the /contact hero: a black fade from the reading side, so the text stays readable. */}
           {/* On phones the text spans the whole strip, so the fade stays darker to its far end. */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent rtl:bg-gradient-to-l max-md:from-black/80 max-md:via-black/65 max-md:to-black/45" />
-          <div className="relative flex h-full flex-col justify-between gap-6 px-5 py-4 pe-16 md:p-10">
+          <div className="relative flex h-full flex-col justify-between gap-6 px-5 py-4 max-md:px-16 md:p-10">
             <div>
               <h2 id={titleId} className="text-2xl font-medium uppercase leading-[.92] tracking-[-.045em] rtl:leading-[1.25] md:text-[clamp(2rem,4.2vw,3.4rem)]">
                 {dict.heading}
