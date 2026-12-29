@@ -714,25 +714,9 @@ export const regions: Record<string, Region> = {
       "Sunday to Thursday working week, in Arabia Standard Time",
       "NDAs signed for unreleased developments as standard",
     ],
-    // Three generic quotes with generic names (owner request, 15 Dec 2026): no Saudi client has given a quote for
-    // publication yet. They are not marked up as reviews anywhere.
-    testimonials: [
-      {
-        quote: "Clear communication from the first brief to the final files. The greyscale review meant we agreed the views before any materials went in.",
-        name: "Khalid A.",
-        city: "Riyadh",
-      },
-      {
-        quote: "Quotes arrived itemised and in riyals, and the team worked our Sunday to Thursday week, so reviews were never a day behind.",
-        name: "Faisal M.",
-        city: "Jeddah",
-      },
-      {
-        quote: "The renders and the film kept the same look across the brochure and the sales centre. A professional team to work with.",
-        name: "Sara H.",
-        city: "Riyadh",
-      },
-    ],
+    // No Saudi client has given a quote for publication yet. The placeholder quotes were removed on 29 Dec 2026
+    // (owner request). While this is empty the page leaves the testimonials section out.
+    testimonials: [],
     faqs: [
       {
         question: "Do you work with developers in Riyadh and Jeddah?",

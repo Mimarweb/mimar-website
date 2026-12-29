@@ -8,9 +8,9 @@ import { studioPaths, type UaeCopy } from "@/content/pages/uae";
  * reasons, FAQs, testimonials and key facts stay in src/lib/regions.ts and src/lib/ar/regions.ar.ts.
  *
  * Saudi Arabia has one project (NANA 222), so the projects block is one wide card and the picture blocks show
- * what that one render set contains. No prices, no timings beyond the ones the page already gave. The three
- * testimonials are generic ones the owner asked for; they are not marked up as reviews. The Arabic has not had a
- * native review yet (see ARABIC.md).
+ * what that one render set contains. No prices, no timings beyond the ones the page already gave. There
+ * are no Saudi testimonials yet, so that section is left out and a quote checklist takes its place (29 Dec 2026);
+ * it repeats only what the site already says. The Arabic has not had a native review yet (see ARABIC.md).
  */
 
 const { render, films, design, explorer, branding } = studioPaths;
@@ -101,6 +101,15 @@ const en: UaeCopy = {
   why: { eyebrow: "Why Saudi developers choose Mimar Studios", heading: ["Why developers choose us.", "Things you can check."] },
   articles: { eyebrow: "From the blog", heading: ["Saudi reading.", "Guides for developers."], paths: articlePaths },
   testimonials: { eyebrow: "Testimonials", heading: ["What Saudi", "clients say."] },
+  checklist: {
+    eyebrow: "Quote checklist",
+    heading: ["What to send us", "for a quote."],
+    items: [
+      ["Drawings and materials", "Plans and elevations, as AutoCAD or Revit files if you have them, with a material direction and any reference images. Sketches are enough to start if the drawings are not finished."],
+      ["Views and where they go", "How many interior and exterior 3D renders you need, and whether you want a film or a 360 tour. Tell us if they are for a brochure, a sales centre, a listing page or a Wafi submission."],
+      ["Scale and launch date", "Where the project is, in Riyadh, Jeddah or elsewhere in the Kingdom, how large it is and when it launches. If the date is close, say so: rush work can often be delivered in two to three working days once the greyscale stage is signed off."],
+    ],
+  },
   cta: {
     heading: ["Launching in Riyadh or Jeddah?", "Let’s plan the visuals."],
     body: "Send the drawings and your launch date. We will return an itemised quote in SAR for our 3D visualization services.",
@@ -187,6 +196,15 @@ const ar: UaeCopy = {
   why: { eyebrow: "لماذا يختار المطورون في السعودية استوديوهات معمار", heading: ["لماذا يختارنا المطورون.", "أمور يمكنك التحقق منها."] },
   articles: { eyebrow: "من المدونة", heading: ["قراءات عن السعودية.", "أدلة للمطورين."], paths: articlePaths },
   testimonials: { eyebrow: "آراء العملاء", heading: ["ماذا يقول", "عملاؤنا في السعودية."] },
+  checklist: {
+    eyebrow: "قائمة طلب عرض السعر",
+    heading: ["ماذا ترسل إلينا", "للحصول على عرض سعر."],
+    items: [
+      ["المخططات والخامات", "المخططات والواجهات، بملفات أوتوكاد أو ريفيت إن توفرت، مع اتجاه الخامات وأي صور مرجعية. وإن لم تكتمل المخططات فالرسومات التخطيطية تكفي للبدء."],
+      ["اللقطات وأين ستُستخدم", "عدد الرندرات الداخلية والخارجية التي تحتاجها، وهل تريد فيلماً أو جولة 360. وأخبرنا إن كانت لكتيب أو مركز مبيعات أو صفحة إعلان أو ملف وافي."],
+      ["حجم المشروع وموعد الإطلاق", "موقع المشروع، في الرياض أو جدة أو أي مدينة أخرى في المملكة، وحجمه وموعد إطلاقه. وإن كان الموعد قريباً فأخبرنا: قد يُسلَّم العمل العاجل خلال يومين إلى ثلاثة أيام عمل بعد اعتماد المرحلة الرمادية."],
+    ],
+  },
   cta: {
     heading: ["هل تطلقون مشروعاً في الرياض أو جدة؟", "لنخطط للصور معاً."],
     body: "أرسل المخططات وموعد الإطلاق، ونرسل لك عرضاً مفصلاً بالريال السعودي لخدمات التصور ثلاثي الأبعاد.",

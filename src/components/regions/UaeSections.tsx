@@ -244,6 +244,27 @@ export function UaeWhy({ lang, copy, reasons }: { lang: Locale; copy: UaeCopy; r
   );
 }
 
+/** What to send for a price, in the three ruled columns the testimonials use. Only on a page whose copy has it. */
+export function QuoteChecklist({ lang, copy }: { lang: Locale; copy: UaeCopy }) {
+  const { checklist } = copy;
+  if (!checklist) return null;
+  return (
+    <section className={`container-page ${sectionPad}`} aria-labelledby="region-checklist-heading">
+      <SectionHeading id="region-checklist-heading" eyebrow={checklist.eyebrow} heading={checklist.heading} />
+      <div className="grid gap-x-10 gap-y-9 md:grid-cols-3">
+        {checklist.items.map(([title, text], index) => (
+          <Reveal key={title} delay={index * 0.05}>
+            <div className="border-t border-line pt-9">
+              <h3 className="text-xl leading-tight tracking-[-.02em] md:text-2xl">{title}</h3>
+              <p className="section-body mt-4">{localizeDigits(text, lang)}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** One dark band: the submission-format line beside the key facts. */
 export function UaeFacts({ copy, region, working, keyFacts }: { copy: UaeCopy; region: Region; working: string; keyFacts: string }) {
   const { facts } = copy;

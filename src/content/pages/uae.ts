@@ -49,6 +49,8 @@ export type UaeCopy = {
   why: { eyebrow: string; heading: Heading };
   articles: { eyebrow: string; heading: readonly [string, string]; paths: string[] };
   testimonials: { eyebrow: string; heading: Heading };
+  /** The Saudi page only, which has no client quotes yet: what a developer sends to get a price. */
+  checklist?: { eyebrow: string; heading: Heading; items: [string, string][] };
   cta: { heading: Heading; body: string };
 };
 
