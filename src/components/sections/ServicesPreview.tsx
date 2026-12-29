@@ -195,10 +195,10 @@ export default function ServicesPreview({
                       href={localeHref(lang, item.href)}
                       onMouseEnter={() => setActiveItem(globalIndex)}
                       onFocus={() => setActiveItem(globalIndex)}
-                      className="group flex min-h-16 flex-row items-center gap-3 py-3 text-paper sm:min-h-0 sm:flex-col sm:items-start sm:gap-1 sm:py-5 md:flex-row md:items-center md:gap-10 md:py-6"
+                      className="group flex min-h-16 flex-col items-center justify-center gap-1 py-3 text-paper sm:min-h-0 sm:py-5 md:flex-row md:justify-start md:gap-10 md:py-6"
                     >
-                      <span className="eyebrow w-10 shrink-0 text-paper/50 sm:w-16"><Num value={String(globalIndex + 1).padStart(2, "0")} locale={lang} /></span>
-                      <span className="flex-1 text-xl tracking-tight transition-opacity group-hover:opacity-70 sm:text-2xl md:text-3xl">
+                      <span className="eyebrow shrink-0 text-paper/50 md:w-16"><Num value={String(globalIndex + 1).padStart(2, "0")} locale={lang} /></span>
+                      <span className="text-xl tracking-tight md:flex-1 transition-opacity group-hover:opacity-70 sm:text-2xl md:text-3xl">
                         {copyFor(item).label}
                       </span>
                       <span className="hidden max-w-md text-base leading-[1.7] text-paper/60 sm:block">{localizeDigits(copyFor(item).desc, lang)}</span>

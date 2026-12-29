@@ -57,7 +57,7 @@ export default function ArabicRootLayout({ children }: { children: React.ReactNo
         <Analytics />
         <VisitTracker />
         <Header lang="ar" dict={dict} />
-        <main className="flex-1 isolate">{children}</main>
+        <main className="mobile-center flex-1 isolate">{children}</main>
         <Footer lang="ar" dict={dict} />
         <QuoteModalProvider lang="ar" dict={dict.quoteModal} services={quoteServices} />
         <FloatingContact lang="ar" dict={dict.contactFab} />

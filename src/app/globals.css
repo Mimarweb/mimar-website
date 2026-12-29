@@ -371,3 +371,84 @@ select:focus {
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+/*
+ * Phones (below Tailwind's md): public content is centred, in English and Arabic. `.mobile-center` is on
+ * <main>, the footer, the menu's nav and the quote pop-up; the staff portal inside <main> is left as it was. Unlayered,
+ * so it wins over the alignment utilities on the elements themselves.
+ */
+@media (max-width: 767px) {
+  .mobile-center:not(:has([data-admin-portal])) {
+    text-align: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) :is(.text-start, .text-end, .text-left, .text-right) {
+    text-align: center;
+  }
+  /* Narrow text blocks, pills and shrink-to-fit items move to the middle with their text. */
+  .mobile-center:not(:has([data-admin-portal])) :is(p, h1, h2, h3, h4, blockquote)[class*="max-w-"],
+  .mobile-center:not(:has([data-admin-portal])) ul[class*="max-w-"],
+  .mobile-center:not(:has([data-admin-portal])) :not(.flex, .grid) > :is(.button-pill, .w-fit),
+  .mobile-center:not(:has([data-admin-portal])) .flex-col > :is(.button-pill, .w-fit) {
+    margin-inline: auto;
+  }
+  .mobile-center:not(:has([data-admin-portal])) .flex-col:is(.items-start, .items-end) {
+    align-items: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) .flex-wrap {
+    justify-content: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) :is(.self-start, .self-end) {
+    align-self: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) .justify-end:not(.flex-col) {
+    justify-content: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) .object-left {
+    object-position: center;
+  }
+  /* Numbered steps: the number sits above its text instead of beside it. */
+  .mobile-center:not(:has([data-admin-portal])) [class*="grid-cols-[4rem_1fr]"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* FAQ rows: a blank the width of the "+" on the other side keeps the question in the middle. */
+  .mobile-center:not(:has([data-admin-portal])) summary.justify-between::before {
+    content: "";
+    width: 0.75rem;
+    flex: none;
+  }
+  .mobile-center:not(:has([data-admin-portal])) summary.justify-between > :first-child {
+    flex: 1;
+  }
+  /* A heading row (title, sometimes a link beside it) and the role list on About. */
+  .mobile-center:not(:has([data-admin-portal])) .flex.items-end.justify-between:not(.flex-col, .absolute) {
+    justify-content: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) button.justify-between.text-start > :first-child {
+    flex: 1;
+  }
+  .mobile-center:not(:has([data-admin-portal])) button[aria-controls^="role-body-"] {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  /* Heading rows that wrap: title and count/link stacked in the middle instead of side by side. */
+  .mobile-center:not(:has([data-admin-portal])) .flex-wrap.items-end.justify-between:not(.absolute) {
+    flex-direction: column;
+    align-items: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) .grid > .button-pill {
+    justify-self: center;
+  }
+  /* Booking cards: the number above the meeting's name. */
+  .mobile-center:not(:has([data-admin-portal])) .flex.justify-between:has(> .text-end) {
+    flex-direction: column;
+  }
+  /* Bulleted rows keep the dot beside the text, and the pair is centred. */
+  .mobile-center:not(:has([data-admin-portal])) li.flex:not(.justify-between, .flex-col),
+  .mobile-center:not(:has([data-admin-portal])) .flex.items-start:not(.justify-between, .flex-col) {
+    justify-content: center;
+  }
+  .mobile-center:not(:has([data-admin-portal])) :is(input, textarea, select) {
+    text-align: center;
+  }
+}

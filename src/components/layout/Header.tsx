@@ -183,13 +183,13 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
             transition={{ duration: 0.25, ease: "easeOut" }}
             className="max-h-[calc(100svh-3.5rem)] overflow-y-auto border-b border-line bg-paper"
           >
-            <nav className="container-page flex flex-col gap-1 py-4 sm:py-6">
+            <nav className="mobile-center container-page flex flex-col gap-1 py-4 sm:py-6">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={localeHref(lang, item.href)}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center border-b border-line py-3 text-2xl tracking-tight text-ink transition-colors hover:text-accent last:border-0"
+                  className="flex min-h-12 items-center max-md:justify-center border-b border-line py-3 text-2xl tracking-tight text-ink transition-colors hover:text-accent last:border-0"
                 >
                   {dict.nav[item.key]}
                 </Link>
@@ -198,7 +198,7 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
                 href={localeHref(lang, "/contact")}
                 data-quote="menu"
                 onClick={() => setOpen(false)}
-                className="button-pill mt-4 text-ink"
+                className="button-pill mt-4 text-ink max-md:mx-auto"
               >
                 {dict.header.getQuote}
               </Link>

@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Analytics />
         <VisitTracker />
         <SiteChrome><Header dict={dict} /></SiteChrome>
-        <main className="flex-1 isolate">{children}</main>
+        <main className="mobile-center flex-1 isolate">{children}</main>
         <SiteChrome><Footer dict={dict} /></SiteChrome>
         <SiteChrome>
           <QuoteModalProvider lang="en" dict={dict.quoteModal} services={quoteServices} />
