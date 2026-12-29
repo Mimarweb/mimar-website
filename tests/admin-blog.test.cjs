@@ -27,6 +27,16 @@ test('every library cover exists and has accurate image dimensions and descripti
   for (const url of ['https://evil.example/image.jpg', '//evil.example/image.jpg', '/services/../secret', covers.BLOG_COVERS.rendering.url + '?redirect=evil']) assert.equal(covers.libraryCover(url), undefined);
 });
 
+test('posts saved before the covers became WebP keep their old cover address and can still be saved', () => {
+  const covers = load('src/lib/blog-covers.ts');
+  const fs = require('node:fs');
+  for (const [url, name] of [['/services/branding/hero.png', 'branding'], ['/service-media/marketing-hero.png', 'marketing']]) {
+    assert.equal(covers.libraryCover(url).url, covers.BLOG_COVERS[name].url);
+    assert(fs.existsSync(path.join(__dirname, '..', 'public', url)), `${url} must stay in public: saved posts and shared links still use it`);
+  }
+  assert.equal(covers.libraryCover('constructor'), undefined);
+});
+
 test('existing AI drafts receive a library cover in the editor without replacing uploaded covers', () => {
   const values = load('src/lib/post-form-values.ts');
   const post = { id: 'draft', title: 'Architecture brief', path: '/blog/architecture-brief', categories: ['architecture'], keywords: [], geoTerms: [], blocks: [], faq: [], related: [], sources: [], origin: 'ai', status: 'draft' };

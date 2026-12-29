@@ -46,7 +46,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
       "As leaders in architectural design, we are committed to creating inspiring, sustainable, and innovative spaces.",
       "From residential homes to commercial complexes, our expertise spans a broad spectrum of projects, each tailored to the unique needs and aspirations of our clients.",
     ],
-    hero: "/services/architectural-design/architectural-design.jpg",
+    hero: "/services/architectural-design/architectural-design.webp",
     introImage: "/services/architectural-design/hero.jpg",
     featuredProjects: ["amerat-park", "faisal-hills", "faisal-town-ii", "nana-222", "amer-al-ghurair", "dha-multan-highrise"],
     process: [
@@ -60,7 +60,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
       ["Attention to Detail", "We are dedicated to precision and excellence, ensuring every project, big or small is perfect to the tiniest detail."],
       ["Bring Designs to Life", "Detailed representation of spaces and concepts that allow stakeholders to visualize the final outcome before the actual construction."],
     ],
-    benefitsImage: "/services/architectural-design/process.png",
+    benefitsImage: "/services/architectural-design/process.webp",
     cta: {
       heading: ["Dream Now, Build Later:", "Why wait?"],
       body: "With our Web Tours, your clients design and explore their future home before it even gets constructed.",
@@ -105,7 +105,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
     intro: [
       "At mimAR, our urban planning services are dedicated to creating well-organized, sustainable, and livable communities. We focus on designing urban spaces that balance growth with environmental responsibility, enhancing the quality of life for residents and fostering economic development.",
     ],
-    hero: "/services/architectural-design/urban-planning.jpg",
+    hero: "/services/architectural-design/urban-planning.webp",
     introImage: "/services/architectural-design/urban-planning/street.webp",
     process: [
       { step: "Planning", items: "Developing long-term plans that outline the vision for community growth and development." },

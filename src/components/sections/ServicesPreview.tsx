@@ -27,8 +27,8 @@ export const items = [
   { label: "Interactive Prints", href: "/services/interactive-services/interactive-prints", media: "/services/approved/interactive-prints.webp", type: "image" as const, desc: "AR-powered marketing collateral that brings brochures and print campaigns to life." },
   { label: "Property Explorer", href: "/services/interactive-services/property-explorer", media: "/services/approved/property-explorer.webp", type: "image" as const, desc: "Interactive tools to browse units, floor plans, amenities, views and live availability." },
   { label: "Virtual Smart Home", href: "/services/interactive-services/smart-home", media: "/services/approved/virtual-smart-home.webp", type: "image" as const, desc: "Interactive experiences for showcasing smart-home and connected-living features." },
-  { label: "Branding", href: "/services/branding", media: "/services/branding/hero.png", type: "image" as const, desc: "Strategic brand identities and visual systems that make projects recognizable across every touchpoint." },
-  { label: "Marketing", href: "/services/marketing", media: "/service-media/marketing-hero.png", type: "image" as const, desc: "Integrated digital marketing and web development to amplify a project's reach." },
+  { label: "Branding", href: "/services/branding", media: "/services/branding/hero.webp", type: "image" as const, desc: "Strategic brand identities and visual systems that make projects recognizable across every touchpoint." },
+  { label: "Marketing", href: "/services/marketing", media: "/service-media/marketing-hero.webp", type: "image" as const, desc: "Integrated digital marketing and web development to amplify a project's reach." },
 ];
 
 const GROUP_SIZE = 4;

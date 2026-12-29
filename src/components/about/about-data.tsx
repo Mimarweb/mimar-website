@@ -9,8 +9,8 @@ export const serviceImage: Record<string, string> = {
   "/services/architectural-design": "/projects/catalog/dha-multan-highrise/image-1.webp",
   "/services/3d-visualization": "/services/3d-rendering-2026.webp",
   "/services/interactive-services": "/services/approved/dual-screen.webp",
-  "/services/branding": "/services/branding/hero.png",
-  "/services/marketing": "/service-media/marketing-hero.png",
+  "/services/branding": "/services/branding/hero.webp",
+  "/services/marketing": "/service-media/marketing-hero.webp",
 };
 
 type YearGroup = { year: string; items: string[] };
@@ -65,7 +65,7 @@ export const teamPics: { src: string; en: string; ar: string; fit?: string }[] =
   { src: "/projects/catalog/dha-multan-highrise/image-1.webp", en: "Architectural design render of DHA Multan Highrise by Mimar Studios", ar: "رندر التصميم المعماري لبرج دي إتش إيه ملتان من استوديوهات معمار" },
   { src: "/projects/catalog/aark-residences/image-2.webp", en: "Night exterior render of Aark Residences by Mimar Studios", ar: "رندر ليلي للواجهة الخارجية لآرك ريزيدنسز من استوديوهات معمار" },
   { src: "/services/approved/vr-experiences.webp", en: "A virtual reality walkthrough of an interior", ar: "تجربة واقع افتراضي لتصميم داخلي", fit: "object-[30%_50%]" },
-  { src: "/services/branding/hero.png", en: "Brand identity and marketing material for a real estate project", ar: "هوية تجارية ومواد تسويقية لمشروع عقاري" },
+  { src: "/services/branding/hero.webp", en: "Brand identity and marketing material for a real estate project", ar: "هوية تجارية ومواد تسويقية لمشروع عقاري" },
 ];
 
 /** The Karma Trinity lobby render behind the "How we design" slider. */
