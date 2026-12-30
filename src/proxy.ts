@@ -73,6 +73,20 @@ function junkHomeQuery(url: URL) {
 }
 
 /**
+ * Project renders moved from JPG to WebP (SEO_MIGRATION.md point 27). Crawlers still ask the image
+ * optimizer for the old .jpg files; the optimizer does not follow the redirect next.config.mjs has
+ * for them and answered 500. next.config redirects cannot match /_next paths, so it is done here.
+ */
+const OLD_RENDER = /^\/projects\/catalog\/[^/]+\/[^/]+\.jpg$/;
+
+function oldRenderImage(url: URL) {
+  const source = url.searchParams.get("url");
+  if (!url.pathname.startsWith("/_next/image") || !source || !OLD_RENDER.test(source)) return null;
+  url.searchParams.set("url", source.replace(/\.jpg$/, ".webp"));
+  return NextResponse.redirect(url, 308);
+}
+
+/**
  * Jobs: (0) 410 for the junk home-page queries above, (1) the trailing slash: every page URL ends
  * in "/", like the old WordPress site, so a page path without it gets one 308 (SEO_MIGRATION.md §0.23; legacy URLs were already sent straight to
  * their final slash URL by next.config.mjs redirects(), which run first), (2) the geo landing
@@ -83,6 +97,8 @@ function junkHomeQuery(url: URL) {
 export function proxy(request: NextRequest) {
   // The path exactly as requested: request.nextUrl hides the trailing slash when trailingSlash is on.
   const url = new URL(request.url);
+  const moved = oldRenderImage(url);
+  if (moved) return moved;
   const gone = junkHomeQuery(url);
   if (gone) return gone;
   const slashed = withTrailingSlash(url.pathname);
@@ -107,5 +123,10 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Every page path, so the slash rule above can run. Skipped: files (a dot in the last segment),
   // the API, Next's assets, the proxied portal and its auth handler (src/lib/trailing-slash.ts).
-  matcher: ["/((?!api(?:/|$)|_next/|portal(?:/|$)|__/|\\.well-known/|(?:.*/)?[^/]*\\.[^/]*$).*)"],
+  // The one exception is the image optimizer asked for an old .jpg render (oldRenderImage above);
+  // the `has` condition keeps the proxy off every other image request.
+  matcher: [
+    "/((?!api(?:/|$)|_next/|portal(?:/|$)|__/|\\.well-known/|(?:.*/)?[^/]*\\.[^/]*$).*)",
+    { source: "/_next/image", has: [{ type: "query", key: "url", value: "/projects/catalog/.+\\.jpg" }] },
+  ],
 };
