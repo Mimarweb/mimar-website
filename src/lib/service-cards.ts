@@ -88,7 +88,7 @@ const cards: Omit<ServiceCard, "href">[] = [
     slug: "branding",
     description: "Strategic brand identities and visual systems that make projects recognizable across every touchpoint.",
     deliverables: ["Branding Collateral", "Corporate stationery", "Marketing collateral"],
-    media: "/services/branding/hero.png",
+    media: "/services/branding/hero.webp",
     mediaType: "image",
   },
   {
@@ -96,7 +96,7 @@ const cards: Omit<ServiceCard, "href">[] = [
     slug: "marketing",
     description: "Integrated digital marketing and web development to amplify a project's reach.",
     deliverables: ["Digital Marketing", "Social Media Marketing", "Web Development", "SEO & Online Visibility", "TV Commercials"],
-    media: "/service-media/marketing-hero.png",
+    media: "/service-media/marketing-hero.webp",
     mediaType: "image",
   },
 ];
