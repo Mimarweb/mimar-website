@@ -50,25 +50,49 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
     // the interior and exterior renders page, and the core page's tile now has that name (SEO_MIGRATION.md point 59).
     seoTitle: "3D Interior & Exterior Rendering Services | Mimar Studios",
     seoDescription: "Photorealistic 3D interior and exterior renders by Mimar Studios, by day, at dusk and at night, for brochures, websites, listings and design reviews.",
-    title: "3D Views",
-    tagline: "Explore our immersive Virtual Walkthrough experiences",
+    // H1, tagline, section headings and closing block, 30 Dec 2026 (SEO_MIGRATION.md point 79): the old ones ("3D Views", virtual
+    // walkthroughs, Web Tours) described another service, and the page had no searches in three months. The old paragraphs are kept
+    // after the new ones. The facts are the approved ones of the core page: no timings, sizes or prices.
+    title: "3D Interior & Exterior Rendering",
+    tagline: "Photorealistic interior and exterior renders for developers, architects and interior designers, made from your drawings.",
     hero: "/services/3d-rendering/exterior.webp",
     sections: [
       {
-        heading: "Exterior 3D Views",
+        heading: "Exterior 3D rendering",
         body: [
+          "Exterior renders show the finished building in its setting, by day, at dusk or at night, before construction is complete.",
+          "Developers use them for off-plan sales: brochures, sales centres, listings and launch campaigns. Architects use them in client presentations and design reviews, to show the massing, the materials and the light.",
           "Step into the future with our exceptional 3D exterior views and renders. We harness advanced techniques to bring your architectural visions to life, providing stunning depictions of exteriors that captivate and inspire.",
           "From intricate details to breathtaking landscapes, our renders offer a realistic portrayal of your project’s exterior, allowing you to visualize every aspect with precision and clarity.",
         ],
         projects: ["lake-city", "amer-al-ghurair", "karma-trinity"],
       },
       {
-        heading: "Interior 3D Views",
+        heading: "Interior 3D rendering",
         body: [
+          "Interior renders show the finishes, furniture and lighting in the room before anything is ordered.",
+          "We make them for homes, cafés and shopping malls, so the design can be agreed on an image instead of a floor plan.",
           "Utilizing state-of-the-art techniques, we create immersive representations that showcase the finest details of your architectural designs.",
           "From ambient lighting to meticulous furnishings, our renders offer a true-to-life portrayal of interior spaces, allowing you to envision the atmosphere and functionality with unparalleled clarity and realism.",
         ],
         projects: ["cafe-interior", "the-garden-residences", "abuja"],
+      },
+      {
+        heading: "How a render is made",
+        body: [
+          "You send floor plans, elevations or CAD files, the materials you have in mind and any reference images.",
+          "We build the 3D model and set up the cameras in grey, so you approve the angles and the light before detail is added. Then materials, furniture, landscape and lighting go in, and you mark up a draft image with any changes.",
+          "After post-production you receive high-resolution files for print and screen.",
+        ],
+        projects: [],
+      },
+      {
+        heading: "What a render costs",
+        body: [
+          "The price depends on the number of views, how detailed each scene is and the deadline.",
+          "Revisions within the agreed scope are included, and the scope is set with you in the quote. We agree the timeline at the same time, and urgent deadlines can be discussed.",
+        ],
+        projects: [],
       },
     ],
     benefits: [
@@ -79,8 +103,8 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
     ],
     benefitsImage: "/services/3d-rendering/process.webp",
     cta: {
-      heading: ["Dream Now, Build Later:", "Why wait?"],
-      body: "With our Web Tours, your clients design and explore their future home before it even gets constructed.",
+      heading: ["Have drawings ready?", "Get a quote for your renders."],
+      body: "Send the plans and the views you need, and we will reply with a price and a timeline.",
     },
   },
   // The old site listed Aerials only as a tile on the 3D Visualization page,
