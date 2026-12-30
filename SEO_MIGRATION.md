@@ -288,6 +288,12 @@ Last updated: 28 Sep 2026.
     - **`/blog/3d-rendering`** (and `/ar`): five new sections (what the services include, how a project works, what affects the cost, Dubai and the UAE with four projects, common questions) and a new search title and description. No old text was removed; URL and H1 are unchanged. The built-in copies are updated. The live article is a Firestore document: **not applied yet**. After approval and deploy: `node --env-file=.env.local scripts/update-article-body.cjs --apply` (without `--apply` it is a dry run). It saves the old document to `mim.archi-audit/` first.
     - The new Arabic has not had a native review. Compare both pages in Search Console about eight weeks after launch.
 
+80. **Aerials and films pages (30 Dec 2026, owner request; same treatment as point 79).** In three months the aerials page had no searches and the cinematics page five, while "3d walkthrough services" and its variants bring the site hundreds of impressions on other pages.
+    - **`/services/3d-visualization/aerials`** (and `/ar`): meta title "3D Aerial Rendering & Masterplan Views | Mimar Studios" (was "Aerials & Context"), H1 "3D Aerial Rendering", new tagline, and sections on what an aerial can show (with Nomi Downtown, Karma Trinity and Amerat Park, whose covers are aerials), how it is made and what it costs.
+    - **`/services/3d-visualization/cinematics`** (and `/ar`): H1 "3D Walkthrough Films & Animation" (was "Cinematics"), new tagline, a new first paragraph in the exterior and interior sections, and sections on how a film is made and what it costs. The meta title and description, the clips, the showreels and the names in the video markup are unchanged; the exterior and interior clips' descriptions follow the new first paragraphs.
+    - The closing block of both sold Web Tours; each now asks for its own quote. All old paragraphs are kept. URLs, pictures and layout are unchanged. The tiles and links elsewhere keep "Aerials and context" and "Cinematics and animations".
+    - Facts are the approved ones of points 58 and the country pages (films come from the same 3D model as the stills; films and aerials are priced separately). No timings, sizes or prices. The new Arabic has not had a native review.
+
 ## 1. Context
 
 | Item | Value |
