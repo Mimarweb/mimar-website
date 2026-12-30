@@ -17,7 +17,7 @@ import { linkedText } from "@/components/ui/LinkedText";
 import { LatestArticles } from "@/components/blog/ArticleExtras";
 import { ConsultationCta } from "@/components/services/shared";
 import { SectionHeading } from "@/components/services/ArchitecturalDesignSections";
-import { UaeFacts, UaeLight, UaeMarket, UaeProcess, UaeProjects, UaeWhy, UsCities } from "@/components/regions/UaeSections";
+import { QuoteChecklist, UaeFacts, UaeLight, UaeMarket, UaeProcess, UaeProjects, UaeWhy, UsCities } from "@/components/regions/UaeSections";
 import { corePageCopy } from "@/content/pages/core-copy";
 
 /**
@@ -274,6 +274,7 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
         <UaeWhy lang={lang} copy={uae} reasons={region.reasons} />
         <UaeFacts copy={uae} region={region} working={`${ui.workingHeading[0]}${region.name}${ui.workingHeading[1]}`} keyFacts={ui.keyFacts} />
         {testimonialsBlock}
+        <QuoteChecklist lang={lang} copy={uae} />
         {locationsBlock}
         {faqBlock}
         <LatestArticles lang={lang} chosen={uae.articles} />
