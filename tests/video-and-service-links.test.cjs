@@ -45,7 +45,7 @@ test('a VideoObject has what Google needs, and nothing is made up', () => {
   assert.equal(node['@type'], 'VideoObject');
   assert.equal(node.embedUrl, 'https://www.youtube.com/embed/5q_YMPbEuHg');
   assert.equal(JSON.stringify(node.thumbnailUrl), JSON.stringify(['https://i.ytimg.com/vi/5q_YMPbEuHg/hqdefault.jpg']));
-  assert.equal(node.uploadDate, '2021-11-21');
+  assert.equal(node.uploadDate, '2021-11-21T00:00:00+00:00');
   const local = videoObjectJsonLd({ name: 'Clip', description: 'A clip', uploadDate: '2026-09-30', thumbnail: '/a/b.webp', contentUrl: '/a/b.mp4' });
   assert.equal(JSON.stringify(local.thumbnailUrl), JSON.stringify(['https://mim.archi/a/b.webp']));
   assert.equal(local.contentUrl, 'https://mim.archi/a/b.mp4');
