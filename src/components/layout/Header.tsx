@@ -139,6 +139,10 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
                   src="/logos/black.png"
                   alt={lang === "ar" ? "شعار استوديوهات معمار" : "Mimar Studios logo"}
                   fill
+                  // The logo every page but the home page opens with. It was lazy-loaded, and browsers time it
+                  // as the largest element of a service page, so it loads first (4 KB).
+                  priority={!isHome}
+                  fetchPriority={isHome ? undefined : "high"}
                   sizes="144px"
                   className={`object-contain transition-opacity duration-500 ${dark ? "opacity-100" : "opacity-0"}`}
                 />
