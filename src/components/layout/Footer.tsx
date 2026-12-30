@@ -63,17 +63,21 @@ export default function Footer({ lang = "en", dict = getDictionary(lang) }: { la
   const columns = [
     {
       heading: dict.footer.officesHeading,
+      listClass: "max-md:gap-4",
       links: localizedOffices(lang).map((office) => ({
-        label: `${office.city}: ${office.lines.join(comma(lang))}`,
+        lead: office.city,
+        label: office.lines.join(comma(lang)),
         href: office.mapsUrl,
         ltr: false,
       })),
     },
     {
       heading: dict.footer.contactHeading,
+      listClass: "",
       links: [
-        { label: contact.email, href: `mailto:${contact.email}`, ltr: true },
+        { lead: "", label: contact.email, href: `mailto:${contact.email}`, ltr: true },
         ...contactPhones.map((phone) => ({
+          lead: "",
           label: `${dict.footer.countries[phone.country] ?? phone.country} ${localizeDigits(phone.number, lang)}`,
           href: telHref(phone.number),
           // Phone numbers keep their left-to-right order inside Arabic text.
@@ -83,7 +87,9 @@ export default function Footer({ lang = "en", dict = getDictionary(lang) }: { la
     },
     {
       heading: dict.footer.indexHeading,
-      links: indexLinks.map((link) => ({ label: dict.nav[link.key], href: localeHref(lang, link.href), ltr: false })),
+      // Ten short links: two per row on phones, so the footer is not one long column.
+      listClass: "max-md:grid max-md:grid-cols-2 max-md:gap-x-4",
+      links: indexLinks.map((link) => ({ lead: "", label: dict.nav[link.key], href: localeHref(lang, link.href), ltr: false })),
     },
   ];
 
@@ -97,7 +103,7 @@ export default function Footer({ lang = "en", dict = getDictionary(lang) }: { la
           {columns.map((col) => (
             <div key={col.heading}>
               <p className="eyebrow mb-3 text-muted-inverse">{col.heading}</p>
-              <ul className="flex flex-col gap-0">
+              <ul className={`flex flex-col gap-0 ${col.listClass}`}>
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -107,7 +113,13 @@ export default function Footer({ lang = "en", dict = getDictionary(lang) }: { la
                       target={link.href.startsWith("http") ? "_blank" : undefined}
                       rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     >
-                      {link.label}
+                      {link.lead ? (
+                        // Phones: the city on its own line, the address under it.
+                        <span className="max-md:text-balance">
+                          <span className="max-md:mb-1 max-md:block max-md:font-medium">{link.lead}<span className="max-md:hidden">:</span></span>{" "}
+                          {link.label}
+                        </span>
+                      ) : link.label}
                     </Link>
                   </li>
                 ))}
@@ -116,7 +128,7 @@ export default function Footer({ lang = "en", dict = getDictionary(lang) }: { la
           ))}
           <div>
             <p className="eyebrow mb-3 text-muted-inverse">{dict.footer.followHeading}</p>
-            <ul className="flex max-w-44 flex-wrap gap-2">
+            <ul className="flex max-w-44 flex-wrap gap-2 max-md:max-w-none">
               {socialLinks.map((link) => (
                 <li key={link.label}>
                   <Link

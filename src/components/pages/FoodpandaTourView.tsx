@@ -10,6 +10,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isRtl, localeHref, type Locale } from "@/i18n/config";
 import Num from "@/i18n/Num";
 import { mediaUrl } from "@/lib/media";
+import { uploadDateTime } from "@/lib/video-schema";
 
 export const FOODPANDA_TOUR_PATH = "/tours/pandamart";
 const VIDEO_DIR = "/projects/foodpanda-pandamart";
@@ -34,8 +35,7 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
       description: experience.videoDescription,
       thumbnailUrl: abs(`${VIDEO_DIR}/${video.file}-poster.jpg`),
       contentUrl: mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`),
-      embedUrl: `${pageUrl}#${experience.id}`,
-      uploadDate: foodpandaUploadDate,
+      uploadDate: uploadDateTime(foodpandaUploadDate),
       duration: video.duration,
       width: video.width,
       height: video.height,

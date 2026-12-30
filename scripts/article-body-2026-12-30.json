@@ -1,0 +1,94 @@
+{
+  "path": "/blog/3d-rendering",
+  "seoTitle": {
+    "en": ["Top 3D Rendering Services by Mimar", "3D Rendering Services: Types, Process and Cost | Mimar"],
+    "ar": ["أفضل خدمات التصيير ثلاثي الأبعاد من استوديوهات معمار", "خدمات الرندر ثلاثي الأبعاد: الأنواع والمراحل والتكلفة"]
+  },
+  "description": {
+    "en": "What 3D rendering services include, how a project runs from drawings to final images and what sets the price, with examples from Dubai.",
+    "ar": "ما الذي تشمله خدمات الرندر ثلاثي الأبعاد، وكيف يسير المشروع من المخططات إلى الصور النهائية، وما الذي يحدد السعر، مع أمثلة من مشاريع في دبي."
+  },
+  "inserts": [
+    {
+      "beforeH2": 1,
+      "en": [
+        "## What 3D Rendering Services Include",
+        "For architecture and property, 3D rendering services usually cover four kinds of work. Most projects need one or two of them, not all four.",
+        "- **Exterior renders:** the building in its setting, by day, at dusk or at night, for brochures, listings and design reviews.",
+        "- **Interior renders:** rooms and shared spaces with their finishes, furniture and lighting, before anything is ordered.",
+        "- **Aerial views:** master plans, communities and towers from above, with the roads and buildings around them.",
+        "- **Walkthrough films:** a camera moving through the project, for launch films and sales centres.",
+        "Mimar Studios makes all four: [interior and exterior renders](/services/3d-visualization/3d-views), [aerial and context views](/services/3d-visualization/aerials) and [cinematic walkthroughs](/services/3d-visualization/cinematics)."
+      ],
+      "ar": [
+        "## ما الذي تشمله خدمات الرندر ثلاثي الأبعاد",
+        "في العمارة والعقارات، تغطي خدمات الرندر (التصيير) ثلاثي الأبعاد عادةً أربعة أنواع من العمل. وتحتاج معظم المشاريع إلى نوع أو نوعين منها، لا إلى الأربعة كلها.",
+        "- **الرندر الخارجي:** المبنى في محيطه، نهاراً أو عند الغروب أو ليلاً، للكتيبات والإعلانات العقارية ومراجعات التصميم.",
+        "- **الرندر الداخلي:** الغرف والمساحات المشتركة بتشطيباتها وأثاثها وإضاءتها، قبل طلب أي شيء.",
+        "- **اللقطات الجوية:** المخططات العامة والمجتمعات السكنية والأبراج من الأعلى، مع الطرق والمباني المحيطة بها.",
+        "- **أفلام الجولات المعمارية:** كاميرا تتحرك داخل المشروع، لأفلام الإطلاق ومراكز المبيعات.",
+        "وتنفّذ استوديوهات معمار الأنواع الأربعة: [الرندر الداخلي والخارجي](/services/3d-visualization/3d-views) و[اللقطات الجوية والسياقية](/services/3d-visualization/aerials) و[الجولات المعمارية السينمائية](/services/3d-visualization/cinematics)."
+      ]
+    },
+    {
+      "beforeH2": 6,
+      "en": [
+        "## How a 3D Rendering Project Works",
+        "At Mimar Studios a render goes through four steps, and you comment on it twice before it is final.",
+        "- **Brief and drawings:** you send floor plans, elevations or CAD files, the materials you have in mind and any reference images. We agree the views and the deadline.",
+        "- **3D model and greyscale views:** we build the model and set up the cameras in grey, so the angles and the light are approved before detail is added.",
+        "- **Materials and lighting:** materials, furniture, landscape and lighting go in, and you mark up a draft image with any changes.",
+        "- **Post-production and final files:** we finish the image and deliver high-resolution files for print and screen.",
+        "## What Affects the Cost of a 3D Render",
+        "The price of a render depends on three things: the number of views, how detailed each scene is and the deadline. Films and aerials are priced separately, and revisions within the agreed scope are included in the quote.",
+        "For launch budgets, read [what drives 3D rendering costs for Dubai real estate launches](/blog/what-drives-3d-architectural-rendering-cost-dubai-real-estate-launches).",
+        "## 3D Rendering Services in Dubai and the UAE",
+        "Mimar Studios has an office in Dubai and has visualized several developments in the city:",
+        "- [Aark Residences](/projects/aark-residences): exterior renders, including the rooftop pool terrace and the Dubai skyline.",
+        "- [Divine Golf](/projects/divine-golf): dusk and night renders of low-rise apartment buildings beside a golf course.",
+        "- [Divine Residencia](/projects/divine-residencia): exterior and aerial renders.",
+        "- [Amer Al Ghurair](/projects/amer-al-ghurair): renders and a cinematic film of residential towers around a landscaped pool.",
+        "See our [3D visualization services in the UAE](/3d-visualization-services-uae) for more on how we work there."
+      ],
+      "ar": [
+        "## كيف يسير مشروع الرندر ثلاثي الأبعاد",
+        "يمر الرندر في استوديوهات معمار بأربع مراحل، وتضع ملاحظاتك عليه مرتين قبل الصورة النهائية.",
+        "- **الموجز والمخططات:** ترسل المساقط والواجهات أو ملفات CAD والخامات التي تفكر فيها وأي صور مرجعية، ونتفق على اللقطات والموعد.",
+        "- **النموذج ثلاثي الأبعاد واللقطات الرمادية:** نبني النموذج ونضبط الكاميرات بالتدرج الرمادي، لاعتماد الزوايا والإضاءة قبل إضافة التفاصيل.",
+        "- **الخامات والإضاءة:** تُضاف الخامات والأثاث وتنسيق الموقع والإضاءة، وتضع ملاحظاتك على مسودة الصورة.",
+        "- **الإخراج النهائي والملفات:** نُنهي الصورة ونسلّم ملفات عالية الدقة للطباعة والشاشات.",
+        "## ما الذي يؤثر في تكلفة الرندر ثلاثي الأبعاد",
+        "يعتمد سعر الرندر على ثلاثة أمور: عدد اللقطات ومستوى تفاصيل كل مشهد والموعد المطلوب. وتُسعَّر الأفلام واللقطات الجوية بشكل منفصل، أما التعديلات ضمن النطاق المتفق عليه فمشمولة في عرض السعر.",
+        "ولميزانيات الإطلاق، اقرأ [ما الذي يحدد تكلفة الرندر المعماري لإطلاق المشاريع العقارية في دبي](/blog/what-drives-3d-architectural-rendering-cost-dubai-real-estate-launches).",
+        "## خدمات الرندر ثلاثي الأبعاد في دبي والإمارات",
+        "لاستوديوهات معمار مكتب في دبي، وقد نفّذت التصور المعماري لعدد من المشاريع في المدينة:",
+        "- [آرك ريزيدنسز](/projects/aark-residences): رندر خارجي يشمل تراس المسبح على السطح وأفق مدينة دبي.",
+        "- [ديفاين جولف](/projects/divine-golf): رندر عند الغروب وليلاً لمبانٍ سكنية منخفضة الارتفاع بجوار ملعب غولف.",
+        "- [ديفاين ريزيدنسيا](/projects/divine-residencia): رندر خارجي ولقطات جوية.",
+        "- [عامر الغرير](/projects/amer-al-ghurair): رندر وفيلم سينمائي لأبراج سكنية حول مسبح محاط بالمساحات الخضراء.",
+        "وللمزيد عن عملنا هناك، اطّلع على [خدمات التصور ثلاثي الأبعاد في الإمارات](/3d-visualization-services-uae)."
+      ]
+    },
+    {
+      "beforeH2": 7,
+      "en": [
+        "## Common Questions About 3D Rendering Services",
+        "### What do I need to send to get started?",
+        "Floor plans and elevations or CAD files, a material direction and any reference images. Say which views you need and when.",
+        "### How long does a 3D render take?",
+        "It depends on the number of views, how detailed each scene is and how quickly comments come back at each stage. The timeline is agreed with you in the quote.",
+        "### How do I choose a 3D rendering company?",
+        "Ask to see finished projects like yours. Ask when you will approve the camera angles, and check what the quote covers: the number of views, the revisions and the files you will receive."
+      ],
+      "ar": [
+        "## أسئلة شائعة عن خدمات الرندر ثلاثي الأبعاد",
+        "### ما الذي أحتاج إلى إرساله للبدء؟",
+        "المساقط والواجهات أو ملفات CAD، وتوجه الخامات، وأي صور مرجعية. واذكر اللقطات التي تحتاجها وموعدها.",
+        "### كم يستغرق الرندر ثلاثي الأبعاد؟",
+        "يعتمد ذلك على عدد اللقطات ومستوى تفاصيل كل مشهد وسرعة وصول الملاحظات في كل مرحلة. ويُتفق معك على المدة في عرض السعر.",
+        "### كيف أختار شركة رندر ثلاثي الأبعاد؟",
+        "اطلب مشاهدة مشاريع منجزة تشبه مشروعك، واسأل متى ستعتمد زوايا الكاميرا، وتأكد مما يشمله عرض السعر: عدد اللقطات والتعديلات والملفات التي ستتسلمها."
+      ]
+    }
+  ]
+}
