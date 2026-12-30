@@ -111,19 +111,46 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
   // with no page or URL of its own, so this page is new and its copy is short.
   aerials: {
     slug: "aerials",
-    seoTitle: "Aerials & Context | Mimar Studios",
+    // Title, H1, tagline, the sections after the first and the closing block, 30 Dec 2026 (SEO_MIGRATION.md point 80): nobody searched for
+    // "Aerials & Context" in three months, and the closing block sold Web Tours. Facts as on the core page: no timings or prices.
+    seoTitle: "3D Aerial Rendering & Masterplan Views | Mimar Studios",
     seoDescription: "Aerial 3D views from Mimar Studios that show your project in its real setting, from masterplans and communities to towers in their city context.",
-    title: "Aerials & Context",
-    tagline: "See your project in its real setting",
+    title: "3D Aerial Rendering",
+    tagline: "Aerial renders that show your project in its real setting, from a single tower to a full masterplan.",
     hero: "/services/3d-rendering/aerial.webp",
     sections: [
       {
-        heading: "Aerial 3D Views",
+        heading: "Aerial 3D rendering",
         body: [
           "Aerial views show a project from above, in its real surroundings: roads, landscape, neighbouring buildings and the city around it.",
           "They suit masterplans, communities and towers, where buyers and stakeholders need to understand the scale, layout and location of a development at a glance.",
         ],
         projects: ["faisal-hills", "faisal-town-ii", "hmr"],
+      },
+      {
+        heading: "What an aerial can show",
+        body: [
+          "One aerial view can explain what a floor plan cannot: how large the project is, how it is laid out and what is around it.",
+          "The Faisal Hills aerials in Islamabad show the golf course, the lakes and the tree-lined streets of the community. The Nomi Downtown aerial in Miami shows a city block with its courtyards and green space.",
+        ],
+        projects: ["nomi-downtown", "karma-trinity", "amerat-park"],
+      },
+      {
+        heading: "How an aerial is made",
+        body: [
+          "You send the site plan, elevations or CAD files, the materials you have in mind and any reference images.",
+          "We build the 3D model and set up the cameras in grey, so you approve the angles and the light before detail is added. Then materials, landscape and lighting go in, and you mark up a draft image with any changes.",
+          "After post-production you receive high-resolution files for print and screen.",
+        ],
+        projects: [],
+      },
+      {
+        heading: "What an aerial costs",
+        body: [
+          "Aerials are priced separately from other renders. The price depends on the number of views, how detailed each scene is and the deadline.",
+          "Revisions within the agreed scope are included, and the scope is set with you in the quote.",
+        ],
+        projects: [],
       },
     ],
     benefits: [
@@ -134,8 +161,8 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
     ],
     benefitsImage: "/services/3d-rendering/process.webp",
     cta: {
-      heading: ["Dream Now, Build Later:", "Why wait?"],
-      body: "With our Web Tours, your clients design and explore their future home before it even gets constructed.",
+      heading: ["Have a site plan ready?", "Get a quote for your aerials."],
+      body: "Send the plans and the views you need, and we will reply with a price and a timeline.",
     },
   },
   cinematics: {
@@ -143,13 +170,16 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
     // New title, 10 Dec 2026 (owner request); the old one was "Cinematics - mimAR" (SEO_MIGRATION.md point 59).
     seoTitle: "Cinematic 3D Walkthroughs & Animation | Mimar Studios",
     seoDescription: "Enhance listings with cinematic videos: realistic 3D exterior and interior cinematics, plus VFX and CGI, for your architectural projects.",
-    title: "Cinematics",
-    tagline: "Enhance listings with cinematic interior-exterior videos",
+    // H1, tagline, the first paragraphs, the last two sections and the closing block, 30 Dec 2026 (SEO_MIGRATION.md point 80): people
+    // search for "3d walkthrough services", which the page did not say. The old paragraphs are kept after the new ones.
+    title: "3D Walkthrough Films & Animation",
+    tagline: "Walkthrough and fly-through films of your project, for launches, sales centres, websites and social campaigns.",
     hero: "/services/3d-visualization/cinematics/hero.webp",
     sections: [
       {
         heading: "Exterior Cinematics",
         body: [
+          "Exterior films show the project in motion and in its setting: a fly-through over the buildings, or a 3D walkthrough at street level.",
           "Step into the future with cinematic 3D exterior views and renders. Visualize your architectural visions with realistic details that captivate, inspire, and bring your projects to life.",
         ],
         // Only 2 of the old site's 3 exterior slide videos still exist - the
@@ -164,6 +194,7 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
       {
         heading: "Interior Cinematics",
         body: [
+          "Interior walkthroughs take the viewer from room to room, with the finishes, furniture and lighting in place, before the building is finished.",
           "Experience immersive cinematic representations of your architectural designs.",
           "Our services showcase fine details, from ambient lighting to meticulous furnishings, providing true-to-life portrayals of interior spaces with unparalleled clarity and realism.",
         ],
@@ -198,6 +229,22 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
         ],
         projects: [],
       },
+      {
+        heading: "How a walkthrough film is made",
+        body: [
+          "Our 3D walkthrough animation is made from the same 3D model as the still renders, so the film and the images of a project match.",
+          "To start, send floor plans, elevations or CAD files, the materials you have in mind and any reference images. Tell us where the film will be shown: a sales centre screen, a website or a social campaign.",
+        ],
+        projects: [],
+      },
+      {
+        heading: "What a film costs",
+        body: [
+          "Films are priced separately from still renders. The price depends on how much of the project the film shows, how detailed the scenes are and the deadline.",
+          "We agree the scope and the timeline with you in the quote, and urgent deadlines can be discussed.",
+        ],
+        projects: [],
+      },
     ],
     // Real client showreels, carried over from the previous flat /services/cinematics page.
     // Posters: real project cover photos where the showreel matches an
@@ -219,8 +266,8 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
     ],
     benefitsImage: "/services/3d-visualization/cinematics/hero.webp",
     cta: {
-      heading: ["Dream Now, Build Later:", "Why wait?"],
-      body: "With our Web Tours, your clients design and explore their future home before it even gets constructed.",
+      heading: ["Have a project to show?", "Get a quote for your film."],
+      body: "Send the plans and tell us where the film will be shown, and we will reply with a price and a timeline.",
     },
   },
 };

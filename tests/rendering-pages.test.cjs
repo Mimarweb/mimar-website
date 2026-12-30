@@ -2,29 +2,36 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./load.cjs');
 
-// SEO_MIGRATION.md point 79: the interior and exterior rendering page and the "3D rendering services" article.
+// SEO_MIGRATION.md points 79 and 80: the three 3D sub-pages and the "3D rendering services" article.
 const { threeDVisualizationSubServices } = load('src/lib/three-d-visualization-sub-services.ts');
 const { localizeThreeDSubService } = load('src/lib/ar/localized-sub-services.ts');
 const { parseBlocks } = load('src/lib/content-blocks.ts');
 const change = require('../scripts/article-body-2026-12-30.json');
 const built = { en: require('../src/content/legacy-seo.json'), ar: require('../src/content/legacy-seo.ar.json') };
 
-test('the rendering page speaks of renders, not of walkthroughs or web tours, and gives no figures', () => {
-  const page = threeDVisualizationSubServices['3d-views'];
-  assert.match(page.title, /Rendering/);
-  assert.doesNotMatch(JSON.stringify([page.title, page.tagline, page.cta]), /walkthrough|web tour/i);
-  assert.doesNotMatch(JSON.stringify(page.sections.map((section) => section.body)), /\d+ ?(days|hours|px|dpi|AED|USD)/i);
+test('each 3D sub-page is about its own service: no web tours, no figures', () => {
+  assert.match(threeDVisualizationSubServices['3d-views'].title, /Rendering/);
+  assert.match(threeDVisualizationSubServices.aerials.title, /Aerial Rendering/);
+  assert.match(threeDVisualizationSubServices.cinematics.title, /Walkthrough/);
+  assert.doesNotMatch(threeDVisualizationSubServices['3d-views'].tagline, /walkthrough/i);
+  for (const page of Object.values(threeDVisualizationSubServices)) {
+    assert.ok(page.seoTitle.length <= 60, page.seoTitle);
+    assert.doesNotMatch(JSON.stringify([page.title, page.tagline, page.cta]), /web tour/i);
+    assert.doesNotMatch(JSON.stringify(page.sections.map((section) => section.body)), /\d+ ?(days|hours|px|dpi|AED|USD)/i);
+  }
 });
 
-test('the Arabic page has every section, written in Arabic', () => {
-  const en = threeDVisualizationSubServices['3d-views'];
-  const ar = localizeThreeDSubService(en, 'ar');
-  assert.equal(ar.sections.length, en.sections.length);
-  ar.sections.forEach((section, index) => {
-    assert.equal(section.body.length, en.sections[index].body.length);
-    for (const text of [section.heading, ...section.body]) assert.match(text, /[\u0600-\u06FF]/);
-  });
-  assert.match(ar.cta.body, /[\u0600-\u06FF]/);
+test('the Arabic pages have every section, written in Arabic', () => {
+  for (const en of Object.values(threeDVisualizationSubServices)) {
+    const ar = localizeThreeDSubService(en, 'ar');
+    assert.ok([...ar.seoTitle].length <= 60, ar.seoTitle);
+    assert.equal(ar.sections.length, en.sections.length);
+    ar.sections.forEach((section, index) => {
+      assert.equal(section.body.length, en.sections[index].body.length, `${en.slug} ${index}`);
+      for (const text of [section.heading, ...section.body]) assert.match(text, /[\u0600-\u06FF]/);
+    });
+    for (const text of [ar.title, ar.tagline, ...ar.cta.heading, ar.cta.body]) assert.match(text, /[\u0600-\u06FF]/);
+  }
 });
 
 test('the article has the new sections in both languages, with the same links and structure', () => {
