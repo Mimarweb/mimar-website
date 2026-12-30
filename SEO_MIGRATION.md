@@ -282,6 +282,12 @@ Last updated: 28 Sep 2026.
     - **Four Arabic article titles** still said 2022 or 2024 on the live site (the English ones lost the year in point 49). The new titles are in `scripts/article-seo-2026-12-30.json`; not applied yet. After approval: `node --env-file=.env.local scripts/update-article-seo.cjs --changes=article-seo-2026-12-30.json --apply` (leave out `--apply` for a dry run).
     - **Left alone:** the home page title and copy until 15 January 2027, as the report advises.
 
+79. **Rendering page and the article that ranks for "3D rendering services" (30 Dec 2026, owner request).** From Search Console, 1 to 28 Dec:
+    - **What the numbers say.** The good positions for "3d rendering services" and "3d architectural rendering services" belong to the home page and come almost only from the United States (position 2.4 and 2.3, 278 impressions, 0 clicks), so do not count on them. `/blog/3d-rendering` is the page near page one: 883 impressions in the UAE at position 11.9, 0 clicks. `/services/3d-visualization` is at 37.5; it was rewritten on 10 Dec (point 58) and is left alone until its check in February. `/services/3d-visualization/3d-views` had no searches in three months.
+    - **`/services/3d-visualization/3d-views`** (and `/ar`): the H1 "3D Views" is now "3D Interior & Exterior Rendering"; the tagline (virtual walkthroughs) and the closing block (Web Tours) described other services and were replaced; the two sections open with new paragraphs, with the old ones kept after them; new sections "How a render is made" and "What a render costs". The facts are the approved ones of the core page (point 58): no timings, sizes or prices. URL, meta title, description, pictures and layout are unchanged.
+    - **`/blog/3d-rendering`** (and `/ar`): five new sections (what the services include, how a project works, what affects the cost, Dubai and the UAE with four projects, common questions) and a new search title and description. No old text was removed; URL and H1 are unchanged. The built-in copies are updated. The live article is a Firestore document: **not applied yet**. After approval and deploy: `node --env-file=.env.local scripts/update-article-body.cjs --apply` (without `--apply` it is a dry run). It saves the old document to `mim.archi-audit/` first.
+    - The new Arabic has not had a native review. Compare both pages in Search Console about eight weeks after launch.
+
 ## 1. Context
 
 | Item | Value |
