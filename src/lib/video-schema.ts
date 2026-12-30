@@ -22,6 +22,9 @@ export type VideoInfo = {
 
 const absolute = (value: string) => (/^https?:\/\//.test(value) ? value : new URL(value, siteConfig.url).toString());
 
+/** Google asks for a time zone in uploadDate; only the day is known, so it is midnight UTC. */
+export const uploadDateTime = (day: string) => `${day}T00:00:00+00:00`;
+
 export function videoObjectJsonLd(video: VideoInfo) {
   if (!video.contentUrl && !video.embedUrl) return undefined;
   return {
@@ -30,7 +33,7 @@ export function videoObjectJsonLd(video: VideoInfo) {
     name: video.name,
     description: video.description,
     thumbnailUrl: [absolute(video.thumbnail)],
-    uploadDate: video.uploadDate,
+    uploadDate: uploadDateTime(video.uploadDate),
     duration: video.duration,
     contentUrl: video.contentUrl ? absolute(video.contentUrl) : undefined,
     embedUrl: video.embedUrl,

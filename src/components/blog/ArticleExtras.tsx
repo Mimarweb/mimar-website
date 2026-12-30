@@ -4,6 +4,7 @@ import Reveal from "@/components/ui/Reveal";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localeHref, localizeDigits, type Locale } from "@/i18n/config";
 import { getBlogArticle, getBlogEntries } from "@/lib/blog-store";
+import { keepReadingPicks } from "@/lib/keep-reading";
 import { blogCategories } from "@/lib/legacy-seo";
 import type { SiteArticle } from "@/lib/posts";
 import { ARTICLE_COVERS, CTA_IMAGES } from "@/lib/article-images";
@@ -99,12 +100,11 @@ export async function LatestArticles({ lang = "en", chosen }: { lang?: Locale; c
   );
 }
 
-/** "Keep reading": three other articles, from the same category first, then the newest. */
+/** "Keep reading": three other articles, chosen so that every article gets links (src/lib/keep-reading.ts). */
 export async function KeepReading({ page, lang }: { page: SiteArticle; lang: Locale }) {
   const copy = getDictionary(lang).legacyArticle;
-  const entries = (await getBlogEntries()).filter((entry) => entry.path !== page.path && (lang !== "ar" || entry.titleAr !== undefined));
-  const shared = (categories: string[]) => (categories.some((slug) => page.categories?.includes(slug)) ? 1 : 0);
-  const picks = [...entries].sort((a, b) => shared(b.categories) - shared(a.categories) || b.published.localeCompare(a.published)).slice(0, 3);
+  const entries = (await getBlogEntries()).filter((entry) => lang !== "ar" || entry.titleAr !== undefined);
+  const picks = keepReadingPicks(page.path, entries);
   const articles = (await Promise.all(picks.map((entry) => getBlogArticle(entry.path, lang)))).filter((item): item is SiteArticle => item !== null);
   if (articles.length === 0) return null;
 
