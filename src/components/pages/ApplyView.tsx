@@ -1,5 +1,6 @@
 import Link from "@/components/ui/Link";
 import ApplicationForm from "@/components/ApplicationForm";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import { applyContent } from "@/content/pages/apply";
 import { arClass } from "@/lib/page-helpers";
@@ -17,16 +18,16 @@ export default async function ApplyView({ lang = "en" }: { lang?: Locale }) {
   return (
     <div>
       <section className="container-page flex min-h-[26rem] flex-col justify-end pb-16 pt-32 md:min-h-[30rem] md:pb-20">
-        <Reveal>
+        <HeroReveal>
           <p className="eyebrow mb-8 text-accent">{c.eyebrow}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </HeroReveal>
+        <HeroReveal delay={0.05}>
           <h1 className={`max-w-4xl text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.06em]${arClass(lang, "rtl:leading-[1.2]")}`}>
             {c.heading1}
             {" "}<br />
             <span className="text-accent">{c.heading2}</span>
           </h1>
-        </Reveal>
+        </HeroReveal>
       </section>
 
       <section className="container-page grid gap-14 py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-24 md:py-24">

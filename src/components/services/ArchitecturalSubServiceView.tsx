@@ -9,6 +9,7 @@ import {
   leadClass,
   subServiceJsonLd,
 } from "@/components/services/shared";
+import PhoneCrop from "@/components/ui/PhoneCrop";
 import Reveal from "@/components/ui/Reveal";
 import { isRtl, localeHref, localizeDigits, pick, type Locale } from "@/i18n/config";
 import { localizeArchitecturalSubService } from "@/lib/ar/localized-sub-services";
@@ -52,7 +53,7 @@ export default function ArchitecturalSubServiceView({ service: baseService, lang
         parentSlug={architecturalDesignSlug}
         title={service.title}
         tagline={service.tagline}
-        media={<Image src={service.hero} alt={serviceImageAlt(service.slug, service.title, lang)} fill priority unoptimized sizes="100vw" className="object-cover" />}
+        media={<PhoneCrop src={service.hero}><Image src={service.hero} alt={serviceImageAlt(service.slug, service.title, lang)} fill loading="eager" unoptimized sizes="100vw" className="object-cover" /></PhoneCrop>}
       />
 
       <section className="container-page grid gap-10 py-16 md:grid-cols-2 md:items-center md:gap-16 md:py-28">

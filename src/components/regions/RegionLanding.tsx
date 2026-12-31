@@ -5,6 +5,8 @@ import ContactCta from "@/components/sections/ContactCta";
 import FaqSection from "@/components/sections/FaqSection";
 import ServicesPreview from "@/components/sections/ServicesPreview";
 import AnimatedStatValue from "@/components/ui/AnimatedStatValue";
+import HeroReveal from "@/components/ui/HeroReveal";
+import PhoneCrop from "@/components/ui/PhoneCrop";
 import Reveal from "@/components/ui/Reveal";
 import { regionProjects, regions, type Region } from "@/lib/regions";
 import { stats } from "@/lib/site-config";
@@ -95,23 +97,25 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
   const heroSection = (
     <section data-band className="relative flex h-[100svh] min-h-[32rem] items-end overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
       {hero && (
-        <Image
-          src={hero.cover}
-          alt={uae?.projects.cards[hero.slug]?.alt ?? projectCoverAlt(hero, lang)}
-          fill
-          priority
-          unoptimized
-          quality={90}
-          sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
-          className="object-cover"
-        />
+        <PhoneCrop src={hero.cover}>
+          <Image
+            src={hero.cover}
+            alt={uae?.projects.cards[hero.slug]?.alt ?? projectCoverAlt(hero, lang)}
+            fill
+            loading="eager"
+            unoptimized
+            quality={90}
+            sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
+            className="object-cover"
+          />
+        </PhoneCrop>
       )}
       <div className="absolute inset-0 bg-black/45" />
       <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
-        <Reveal>
+        <HeroReveal>
           <p className="eyebrow mb-8 text-paper/65">/ {uae?.hero?.eyebrow ?? <>{region.city}{comma(lang)}{region.name === "USA" ? "United States" : region.name}</>}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </HeroReveal>
+        <HeroReveal delay={0.05}>
           {/* One heading size on the country pages; the UAE page takes the core service pages' size. Its Arabic
               heading is too long for that size (three lines, cut off under the header on a laptop), so it is smaller. */}
           <h1 className={uae
@@ -127,13 +131,13 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
               }`}>
             {region.h1}
           </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
+        </HeroReveal>
+        <HeroReveal delay={0.1}>
           <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{region.intro}</p>
-        </Reveal>
-        <Reveal delay={0.15}>
+        </HeroReveal>
+        <HeroReveal delay={0.15}>
           <Link href={href("/contact")} data-quote="region-hero" className="button-pill mt-10 text-paper">{dict.common.requestQuote}</Link>
-        </Reveal>
+        </HeroReveal>
       </div>
     </section>
   );

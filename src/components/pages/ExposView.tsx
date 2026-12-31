@@ -1,4 +1,5 @@
 import Link from "@/components/ui/Link";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import { jsonLdScript } from "@/lib/seo";
 import { localizedBreadcrumb } from "@/lib/page-helpers";
@@ -19,19 +20,19 @@ export default function ExposView({ lang = "en" }: { lang?: Locale }) {
       />
 
       <div className="container-page">
-        <Reveal>
+        <HeroReveal>
           <p className="eyebrow text-muted mb-6">{c.eyebrow}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </HeroReveal>
+        <HeroReveal delay={0.05}>
           <h1 className="page-heading max-w-3xl">
             {`${c.heading1} `}<span className="text-accent">{c.heading2}</span>
           </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
+        </HeroReveal>
+        <HeroReveal delay={0.1}>
           <p className="section-body mt-8 max-w-2xl">
             {c.body}
           </p>
-        </Reveal>
+        </HeroReveal>
       </div>
 
       <div className="container-page mt-16 border-t border-line">
