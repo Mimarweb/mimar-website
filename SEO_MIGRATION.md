@@ -300,6 +300,11 @@ Last updated: 28 Sep 2026.
     - **Contact:** phones show the still poster and no longer download the 2.1 MB film.
     - No page text, URL or metadata changed.
 
+82. **WhatsApp and quote bar on phones (31 Dec 2026, from the 30 Dec SEO report, U3 and U4; owner asked for it).** Below 768 px, once the visitor has scrolled past most of the first screen, a bar along the bottom offers WhatsApp and "Get a quote" (`src/components/contact-fab/PhoneContactBar.tsx`, shown by `FloatingContact`). The round contact button sits in the same row and still has booking, email and the AI agent.
+    - Never on the first screen: the home hero has no CTA (owner rule), and the other heroes have a quote button of their own. Hidden while someone types in a form or has the chat open, and not on the booking, proposal and careers pages.
+    - WhatsApp sends `contact_fab_whatsapp` with `place: "phone-bar"`; the quote button opens the pop-up with the source `phone-bar`. The existing Tag Manager trigger covers both. The words are `data-nosnippet`, like the header's.
+    - Desktop and tablets are unchanged.
+
 ## 1. Context
 
 | Item | Value |
