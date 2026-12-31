@@ -241,6 +241,9 @@ const ar: Dictionary = {
     },
   },
   contactFab: {
+    barLabel: "تواصل معنا",
+    barWhatsapp: "واتساب",
+    barQuote: "اطلب عرض سعر",
     open: "خيارات التواصل",
     close: "إغلاق خيارات التواصل",
     whatsapp: "راسلنا عبر واتساب",

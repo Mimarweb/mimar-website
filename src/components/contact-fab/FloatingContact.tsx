@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import AssistantChat, { newChat, type ChatState } from "@/components/contact-fab/AssistantChat";
+import PhoneContactBar, { hasPhoneBar } from "@/components/contact-fab/PhoneContactBar";
 import Link from "@/components/ui/Link";
 import { OPEN_QUOTE_EVENT } from "@/components/quote/open-quote";
 import { trackEvent } from "@/lib/track-event";
@@ -20,7 +21,8 @@ const WHATSAPP_NUMBER = contact.phones.pakistanMobile.replace(/\D/g, "");
  * options: WhatsApp, Book an appointment (/booking/), Email us, and the AI agent chat.
  *
  * It stays out of the way of the home page hero: there it only appears once the visitor scrolls past
- * most of the first screen (no CTA in the home hero, owner rule). It is not shown on /admin (mounted
+ * most of the first screen (no CTA in the home hero, owner rule). On phones it then shares the bottom row
+ * with the WhatsApp and quote bar (PhoneContactBar). It is not shown on /admin (mounted
  * inside SiteChrome). Each option sends an analytics event (src/lib/track-event.ts).
  */
 export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Dictionary["contactFab"] }) {
@@ -30,6 +32,7 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [typing, setTyping] = useState(false);
   // Kept here, not in the panel, so closing it or opening the quote form doesn't lose the conversation.
   const [chat, setChat] = useState<ChatState>(newChat);
   const root = useRef<HTMLDivElement>(null);
@@ -63,6 +66,18 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
     };
   }, [pathname]);
 
+  // The phone keyboard leaves little room, so the bar steps aside while someone fills in a form.
+  useEffect(() => {
+    const update = () => setTyping(!!document.activeElement?.matches("input:not([type=checkbox]):not([type=radio]), textarea, select"));
+    const onFocusOut = () => window.setTimeout(update, 0);
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
+
   // Escape or a click elsewhere closes the options; the quote pop-up opening closes everything.
   useEffect(() => {
     if (!menuOpen) return;
@@ -88,6 +103,8 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
   }, []);
 
   const visible = !isHome || pastHero || menuOpen || chatOpen;
+  const barOnPage = hasPhoneBar(pathname);
+  const barShown = barOnPage && pastHero && !chatOpen && !typing;
   const pageUrl = `mim.archi${pathname}`;
   const whatsappHref = (summary = "") => {
     const message = [dict.whatsappMessage.replace("{page}", pageUrl), summary].filter(Boolean).join("\n\n");
@@ -121,9 +138,23 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
   const open = menuOpen || chatOpen;
 
   return (
+    <>
+    {barOnPage && (
+      <PhoneContactBar
+        lang={lang}
+        dict={dict}
+        shown={barShown}
+        whatsappHref={whatsappHref()}
+        whatsappIcon={<WhatsAppIcon />}
+        // The same event as the menu's WhatsApp option, so Analytics counts both together.
+        onWhatsApp={() => trackEvent("contact_fab_whatsapp", { lang, place: "phone-bar" })}
+      />
+    )}
     <div
       ref={root}
-      className={`fixed bottom-5 end-5 z-40 flex flex-col items-end gap-3 transition-[opacity,transform] duration-300 md:bottom-7 md:end-7 ${
+      className={`fixed z-40 flex flex-col items-end gap-3 transition-[opacity,transform,bottom] duration-300 md:bottom-7 md:end-7 ${
+        barShown ? "bottom-[calc(.625rem+env(safe-area-inset-bottom))] end-4" : "bottom-5 end-5"
+      } ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
       aria-hidden={visible ? undefined : true}
@@ -212,7 +243,7 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
         aria-expanded={menuOpen}
         aria-controls={menuOpen ? "contact-fab-options" : undefined}
         tabIndex={visible ? undefined : -1}
-        className="flex size-14 items-center justify-center rounded-full bg-accent text-paper shadow-[0_8px_24px_rgba(198,78,49,.35)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className={`flex items-center justify-center rounded-full bg-accent text-paper transition-[width,height,transform] hover:scale-105 md:size-14 md:shadow-[0_8px_24px_rgba(198,78,49,.35)] ${barShown ? "size-12" : "size-14 shadow-[0_8px_24px_rgba(198,78,49,.35)]"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink`}
       >
         {open ? (
           <svg viewBox="0 0 16 16" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
@@ -223,6 +254,7 @@ export default function FloatingContact({ lang, dict }: { lang: Locale; dict: Di
         )}
       </button>
     </div>
+    </>
   );
 }
 
