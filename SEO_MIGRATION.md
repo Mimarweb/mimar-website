@@ -316,6 +316,12 @@ Last updated: 28 Sep 2026.
     - **Starting pictures:** posters are the video's own first frame, in `public/video-posters/` (first visible frame where a film opens on black or white). The two click-to-play Foodpanda films and the Pandamart card keep their chosen covers, and the cinematics slides keep their thumbnails.
     - **Pictures:** logos, the founder portrait, flipbook covers, tour cards and the architecture hero are now WebP. The old files stay: saved posts, shared links and the tours use them. Still JPG/PNG on purpose: share images, app icons, `/logo.png` in the schema, the tours' own files, and article pictures, which the image optimizer already sends as AVIF or WebP.
 
+84. **Shorter contact form (31 Dec 2026, from the 30 Dec SEO report; owner approved for a local build).** The form on `/contact` and `/ar/contact` asked for eight things and required the phone number. It now asks for name, email and message, with phone and service optional and marked so. First and last name are one field, like the quote pop-up, and "Where'd you find us?" is gone: the lead already records the visitor's channel, landing page and referrer where the visit could be matched.
+    - `/api/contact` still accepts the old fields, for contact pages cached in a browser. Leads already saved keep their source.
+    - A phone number that is typed is still checked. No page text, title or description changed.
+
+85. **Shorter services showcase on phones (31 Dec 2026, owner request).** Below 768 px `ServicesPreview` (home and region pages, both languages) was three screens of scrolling. It is now one screen: the first five services and a "Go to all services" button to `/services/`. The other six links stay in the HTML, hidden by CSS, so point 38's rule of 11 links in the server HTML still holds. Tablets and desktop are unchanged.
+
 ## 1. Context
 
 | Item | Value |

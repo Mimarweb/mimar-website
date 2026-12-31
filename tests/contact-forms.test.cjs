@@ -31,7 +31,7 @@ const quote = {
   lang: 'en',
 };
 
-const contactForm = { firstName: 'Noor', lastName: 'Khan', email: 'noor@example.com', service: 'Branding', message: 'Hello', consent: true };
+const contactForm = { formType: 'contact', name: 'Noor Khan', email: 'noor@example.com', service: 'Branding', message: 'Hello', consent: true };
 
 test('a quote request is saved with its services and company, and emailed as a quote request', async () => {
   const { leads, sent, post } = endpoint();
@@ -49,13 +49,23 @@ test('a quote request is saved with its services and company, and emailed as a q
   assert.equal(sent[1].to, 'sara@example.com');
 });
 
-test('a quote request may give a single name; the contact page form still needs both', async () => {
+test('both forms accept a single name; an old cached contact page still needs both of its names', async () => {
   const one = endpoint();
   assert.equal((await one.post({ ...quote, name: 'Sara' })).status, 200);
   assert.equal(one.leads[0].lastName, '');
-  const two = endpoint();
-  assert.equal((await two.post({ ...contactForm, lastName: '' })).status, 422);
-  assert.equal(two.leads.length, 0);
+  const contact = endpoint();
+  assert.equal((await contact.post({ ...contactForm, name: 'Noor' })).status, 200);
+  assert.equal(contact.leads[0].firstName, 'Noor');
+  const old = { ...contactForm, name: undefined, firstName: 'Noor', lastName: 'Khan', source: 'Google' };
+  const cached = endpoint();
+  assert.equal((await cached.post(old)).status, 200);
+  assert.equal(cached.leads[0].lastName, 'Khan');
+  assert.ok(cached.sent[0].text.includes('Heard about us via: Google'));
+  for (const bad of [{ ...old, lastName: '' }, { ...contactForm, name: '' }]) {
+    const two = endpoint();
+    assert.equal((await two.post(bad)).status, 422);
+    assert.equal(two.leads.length, 0);
+  }
 });
 
 test('the contact page form keeps its single service and enquiry subject', async () => {
@@ -65,6 +75,14 @@ test('the contact page form keeps its single service and enquiry subject', async
   assert.equal(leads[0].service, 'Branding');
   assert.equal(leads[0].services, undefined);
   assert.match(sent[0].subject, /^New website enquiry from Noor Khan - Branding/);
+});
+
+test('the contact form works without a phone number or a service, and the email does not ask about the removed question', async () => {
+  const { leads, sent, post } = endpoint();
+  assert.equal((await post({ ...contactForm, phone: '', service: undefined })).status, 200);
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].lastName, 'Khan');
+  assert.ok(!sent[0].text.includes('Heard about us'));
 });
 
 test('nothing is saved or sent without consent or when the bot check fails', async () => {

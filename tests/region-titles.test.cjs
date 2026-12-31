@@ -120,3 +120,12 @@ test('the services showcase puts all 11 service links in the server HTML', () =>
   assert.match(source, /\{groups\.map\(\(group, groupIndex\) =>/, 'every group is rendered, not only the active one');
   assert.doesNotMatch(source, /groups\[activeGroup\]\.map/);
 });
+
+test('on phones the services showcase is one screen with a button to all services, in both languages', () => {
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/components/sections/ServicesPreview.tsx'), 'utf8');
+  assert.match(source, /const MOBILE_COUNT = 5;/);
+  assert.match(source, /md:h-\[var\(--showcase-height\)\]/, 'the tall scroll height is for md and up only');
+  assert.match(source, /localeHref\(lang, "\/services"\)/);
+  assert.ok(load('src/i18n/dictionaries/en.ts').default.servicesPreview.cta);
+  assert.match(load('src/i18n/dictionaries/ar.ts').default.servicesPreview.cta, /[\u0600-\u06FF]/);
+});

@@ -152,6 +152,8 @@ const en = {
     ofSeparator: "of",
     previous: "Previous services",
     next: "Next services",
+    // Phones only: the button under the first five services.
+    cta: "Go to all services",
   },
   legacyArticle: {
     publishedBy: "Published by Mimar Studios",
@@ -198,23 +200,19 @@ const en = {
     ctaProjects: "See our projects",
   },
   contactForm: {
-    firstName: "First name",
-    lastName: "Last name",
+    name: "Name",
     email: "Email",
-    phone: "Phone",
-    pickService: "Pick a service",
-    whereFindUs: "Where'd you find us?",
+    phone: "Phone (optional)",
+    pickService: "Pick a service (optional)",
     message: "Message",
     select: "Select",
     send: "Send",
     sending: "Sending…",
     successMessage: "Thanks - we'll be in touch shortly.",
     genericError: "Something went wrong.",
-    sourceOptions: ["LinkedIn", "Instagram", "Facebook", "Google", "Other"],
     /** Dim example text shown inside empty fields. */
     placeholders: {
-      firstName: "Jane",
-      lastName: "Doe",
+      name: "Jane Doe",
       email: "jane@company.com",
       phone: "300 1234567",
       message: "Tell us about the project: type, location, size and timeline.",
