@@ -25,7 +25,8 @@ const navItems = [
  * and a hamburger toggle that opens a full nav overlay - not an inline nav
  * row. The start slot is "Get a quote" on every page and every screen size
  * (it used to be hidden below 420px, so phones had no quote link; audit of
- * 25 Nov 2026). It and the menu's quote button carry `data-quote`, so they
+ * 25 Nov 2026), except while the menu is open, which has its own quote
+ * button (owner request, 31 Dec 2026). It and the menu's quote button carry `data-quote`, so they
  * open the quote pop-up (QuoteModalProvider) while keeping /contact/ as a
  * plain link for crawlers and visitors without JavaScript.
  */
@@ -51,11 +52,17 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
     };
   }, [pathname]);
 
+  // Scrolling the page closes the menu (owner request, 31 Dec 2026), so the page is not locked while
+  // it is open. The few pixels of slack ignore a finger resting on the screen. Scrolling inside the
+  // menu itself, on very short screens, is not a window scroll and leaves it open.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!open) return;
+    const startY = window.scrollY;
+    const closeOnScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 8) setOpen(false);
     };
+    window.addEventListener("scroll", closeOnScroll, { passive: true });
+    return () => window.removeEventListener("scroll", closeOnScroll);
   }, [open]);
 
   useEffect(() => {
@@ -84,7 +91,7 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
             data-quote="header"
             // Below 360px the label would touch the centred logo, so Arabic drops one size and English
             // tightens its letter spacing there only (`!`: .eyebrow is outside Tailwind's layers).
-            className={`${labelClass} block ${isAr ? "max-[359px]:text-xs" : "max-[359px]:tracking-[.08em]!"} ${dark ? "text-ink" : "text-paper"}`}
+            className={`${labelClass} block ${isAr ? "max-[359px]:text-xs" : "max-[359px]:tracking-[.08em]!"} ${dark ? "text-ink" : "text-paper"} ${open ? "invisible" : ""}`}
           >
             {dict.header.getQuote}
           </Link>
