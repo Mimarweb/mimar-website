@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/Link";
+import HeroReveal from "@/components/ui/HeroReveal";
+import PhoneCrop from "@/components/ui/PhoneCrop";
 import Reveal from "@/components/ui/Reveal";
 import DriveVideo from "@/components/ui/DriveVideo";
 import { faqJsonLd, jsonLdScript, serviceJsonLd } from "@/lib/seo";
@@ -96,37 +98,39 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
             <source src={detail.hero} type="video/mp4" />
           </video>
         ) : (
-          <Image
-            src={detail.hero}
-            alt={serviceImageAlt(detail.slug, detail.title, lang)}
-            fill
-            priority
-            unoptimized
-            quality={90}
-            sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
-            className="object-cover"
-          />
+          <PhoneCrop src={detail.hero}>
+            <Image
+              src={detail.hero}
+              alt={serviceImageAlt(detail.slug, detail.title, lang)}
+              fill
+              loading="eager"
+              unoptimized
+              quality={90}
+              sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
+              className="object-cover"
+            />
+          </PhoneCrop>
         )}
         <div className="absolute inset-0 bg-black/45" />
         <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
-          <Reveal><p className="eyebrow mb-8 text-paper/65">{detail.eyebrow}</p></Reveal>
-          <Reveal delay={0.05}>
+          <HeroReveal><p className="eyebrow mb-8 text-paper/65">{detail.eyebrow}</p></HeroReveal>
+          <HeroReveal delay={0.05}>
             <h1 className={`max-w-5xl break-words text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.065em]${arClass(lang, "rtl:leading-[1.2]")}`}>{detail.heading ?? detail.title}</h1>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </HeroReveal>
+          <HeroReveal delay={0.1}>
             <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{detail.intro}</p>
-          </Reveal>
+          </HeroReveal>
           {/* Interactive sub-pages link up to the core page with the words it targets, like the 3D and architectural sub-pages (10 Dec 2026). */}
           {parent && (
-            <Reveal delay={0.12}>
+            <HeroReveal delay={0.12}>
               <p className="mt-4 max-w-xl text-sm text-paper/75">
                 {pick(lang, "Part of our ", "جزء من ")}
                 <Link href={localeHref(lang, servicePath(parent.slug))} className="underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent">{pick(lang, "interactive 3D services", "الخدمات التفاعلية للعقارات")}</Link>
                 {pick(lang, ".", " لدينا.")}
               </p>
-            </Reveal>
+            </HeroReveal>
           )}
-          <Reveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="service-hero" className="button-pill mt-10 text-paper">{dict.common.requestQuote}</Link></Reveal>
+          <HeroReveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="service-hero" className="button-pill mt-10 text-paper">{dict.common.requestQuote}</Link></HeroReveal>
         </div>
       </section>
 

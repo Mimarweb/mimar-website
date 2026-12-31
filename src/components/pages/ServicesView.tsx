@@ -4,6 +4,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import ServiceCards from "@/components/sections/ServiceCards";
 import RegionLinks from "@/components/regions/RegionLinks";
 import { ConsultationCta } from "@/components/services/shared";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import { itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import { mainServiceCards } from "@/lib/service-cards";
@@ -43,20 +44,20 @@ export default function ServicesView({ lang = "en" }: { lang?: Locale }) {
 
       <section className="pb-14 pt-28 md:pb-20 md:pt-36">
         <div className="container-page">
-          <Reveal>
+          <HeroReveal>
             <p className="eyebrow text-muted mb-6">{c.eyebrow}</p>
-          </Reveal>
-          <Reveal delay={0.05}>
+          </HeroReveal>
+          <HeroReveal delay={0.05}>
             <h1 className="index-heading">
               <span className="block">{c.heading1}</span>{" "}
               <span className="block text-accent">{c.heading2}</span>
             </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </HeroReveal>
+          <HeroReveal delay={0.1}>
             <p className="section-body mt-8 max-w-xl">
               {c.body}
             </p>
-          </Reveal>
+          </HeroReveal>
         </div>
       </section>
 

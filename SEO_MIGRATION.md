@@ -294,6 +294,12 @@ Last updated: 28 Sep 2026.
     - The closing block of both sold Web Tours; each now asks for its own quote. All old paragraphs are kept. URLs, pictures and layout are unchanged. The tiles and links elsewhere keep "Aerials and context" and "Cinematics and animations".
     - Facts are the approved ones of points 58 and the country pages (films come from the same 3D model as the stills; films and aerials are priced separately). No timings, sizes or prices. The new Arabic has not had a native review.
 
+81. **Faster page tops on phones (30 Dec 2026, from the 30 Dec SEO report; owner approved, same design).** The report put the slow phone scores (7 to 12 s) down to the top pictures. Measured on the live site, Google's "largest contentful paint" on these pages is the heading, which `Reveal` kept hidden until the scripts had loaded; the pictures only made the scripts later.
+    - **`HeroReveal`** (`src/components/ui/HeroReveal.tsx`, `.hero-reveal` in `globals.css`) plays the same entrance in plain CSS from the first paint. It wraps the text at the top of 17 page types, English and Arabic. `Reveal` stays for everything further down. Never put an `h1` in `Reveal`.
+    - **Phone pictures:** a wide picture on a tall screen shows only its middle strip. `node scripts/phone-heroes.cjs` cuts that strip at full height (so it is as sharp as before) into `public/phone-heroes/`, and `PhoneCrop` serves it to portrait phones up to 640 px wide. Other screens get the same file as before. Run the script again after changing a top picture; `tests/page-tops.test.cjs` fails until you do.
+    - **Contact:** phones show the still poster and no longer download the 2.1 MB film.
+    - No page text, URL or metadata changed.
+
 ## 1. Context
 
 | Item | Value |

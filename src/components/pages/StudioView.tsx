@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Link from "@/components/ui/Link";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import ContactCta from "@/components/sections/ContactCta";
 import RoleShowcase from "@/components/about/RoleShowcase";
@@ -105,19 +106,19 @@ export default async function StudioView({ lang = "en" }: { lang?: Locale }) {
         <div className={`absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative flex h-full items-end pb-14 pt-32 md:pb-16">
           <div className="w-full">
-            <Reveal>
+            <HeroReveal>
               <p className="eyebrow mb-8 text-paper/65">
                 <Link href={localeHref(lang, "/about-us")} className="hover:text-accent">{c.eyebrowAbout}</Link>{c.eyebrowStudio}
                 <span className="mt-3 block">{c.heroTag}</span>
               </p>
-            </Reveal>
-            <Reveal delay={0.05}>
+            </HeroReveal>
+            <HeroReveal delay={0.05}>
               <h1 className={`max-w-5xl break-words text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.065em]${arClass(lang, "rtl:leading-[1.2]")}`}>{c.heroTitle}</h1>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </HeroReveal>
+            <HeroReveal delay={0.1}>
               <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{c.heroBody}</p>
-            </Reveal>
-            <Reveal delay={0.15}><Link href="#ceo-message" className="button-pill mt-10 text-paper">{c.heroCta}</Link></Reveal>
+            </HeroReveal>
+            <HeroReveal delay={0.15}><Link href="#ceo-message" className="button-pill mt-10 text-paper">{c.heroCta}</Link></HeroReveal>
           </div>
         </div>
       </header>

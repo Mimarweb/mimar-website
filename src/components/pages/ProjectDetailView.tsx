@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/Link";
+import HeroReveal from "@/components/ui/HeroReveal";
+import PhoneCrop from "@/components/ui/PhoneCrop";
 import Reveal from "@/components/ui/Reveal";
 import { creativeWorkJsonLd, faqJsonLd, jsonLdScript } from "@/lib/seo";
 import { projects as fallbackProjects, type Project } from "@/lib/site-config";
@@ -77,21 +79,23 @@ export default function ProjectDetailView({
       />
 
       <section className="relative flex h-[100svh] min-h-[32rem] items-end overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
-        <Image
-          src={project.cover}
-          alt={projectCoverAlt(project, lang)}
-          fill
-          priority
-          quality={90}
-          sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
-          className="object-cover"
-        />
+        <PhoneCrop src={project.cover}>
+          <Image
+            src={project.cover}
+            alt={projectCoverAlt(project, lang)}
+            fill
+            loading="eager"
+            quality={90}
+            sizes="(max-width: 640px) 400vw, (max-width: 900px) 250vw, 100vw"
+            className="object-cover"
+          />
+        </PhoneCrop>
         <div className="absolute inset-0 bg-black/38" />
         <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
-          <Reveal><p className="eyebrow mb-6 text-paper/70">/ {project.location}</p></Reveal>
-          <Reveal delay={0.05}><h1 className={`max-w-6xl break-words text-[clamp(3rem,13vw,7.75rem)] font-medium uppercase leading-[.83] tracking-[-.065em]${arClass(lang, "rtl:leading-[1.2]")}`}>{project.title}</h1></Reveal>
-          <Reveal delay={0.1}><p className="mt-6 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{heroText}</p></Reveal>
-          <Reveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="project-hero" className="button-pill mt-6 text-paper">{dict.common.requestQuote}</Link></Reveal>
+          <HeroReveal><p className="eyebrow mb-6 text-paper/70">/ {project.location}</p></HeroReveal>
+          <HeroReveal delay={0.05}><h1 className={`max-w-6xl break-words text-[clamp(3rem,13vw,7.75rem)] font-medium uppercase leading-[.83] tracking-[-.065em]${arClass(lang, "rtl:leading-[1.2]")}`}>{project.title}</h1></HeroReveal>
+          <HeroReveal delay={0.1}><p className="mt-6 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{heroText}</p></HeroReveal>
+          <HeroReveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="project-hero" className="button-pill mt-6 text-paper">{dict.common.requestQuote}</Link></HeroReveal>
         </div>
       </section>
 

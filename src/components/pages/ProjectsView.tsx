@@ -1,3 +1,4 @@
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import { linkedText } from "@/components/ui/LinkedText";
 import ProjectsFilter from "@/components/ProjectsFilter";
@@ -23,18 +24,18 @@ export default function ProjectsView({ projects: source, lang = "en" }: { projec
         ])}
       />
       <div className="container-page">
-        <Reveal>
+        <HeroReveal>
           <p className="eyebrow text-muted mb-6">{c.eyebrow}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </HeroReveal>
+        <HeroReveal delay={0.05}>
           <h1 className="index-heading">
             <span className="block">{c.heading1}</span>{" "}
             <span className="block text-accent">{c.heading2}</span>
           </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
+        </HeroReveal>
+        <HeroReveal delay={0.1}>
           <p className="section-body mt-8 max-w-xl">{localizedProjectsIntro(lang)}</p>
-        </Reveal>
+        </HeroReveal>
       </div>
 
       <div className="mt-10">

@@ -357,7 +357,22 @@ select:focus {
   }
 }
 
+/* The entrance of the text at the top of a page (HeroReveal.tsx): the motion of Reveal, without waiting for scripts. */
+.hero-reveal {
+  animation: hero-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    animation: none;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

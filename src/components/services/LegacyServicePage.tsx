@@ -9,6 +9,7 @@ import {
   subServiceJsonLd,
 } from "@/components/services/shared";
 import Link from "@/components/ui/Link";
+import PhoneCrop from "@/components/ui/PhoneCrop";
 import Reveal from "@/components/ui/Reveal";
 import { localeHref, localizeDigits, pick, type Locale } from "@/i18n/config";
 import { localizeLegacyServicePage } from "@/lib/ar/localized-sub-services";
@@ -73,7 +74,9 @@ export default function LegacyServicePage({ page: basePage, lang = "en" }: { pag
               <source src={page.hero.src} type={videoType(page.hero.src)} />
             </video>
           ) : (
-            <Image src={page.hero.src} alt={serviceImageAlt("", page.title, lang)} fill priority unoptimized sizes="100vw" className="object-cover" />
+            <PhoneCrop src={page.hero.src}>
+              <Image src={page.hero.src} alt={serviceImageAlt("", page.title, lang)} fill loading="eager" unoptimized sizes="100vw" className="object-cover" />
+            </PhoneCrop>
           )
         }
       />

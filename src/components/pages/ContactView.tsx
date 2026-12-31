@@ -1,5 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 import WorkStrips from "@/components/sections/WorkStrips";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import { jsonLdScript } from "@/lib/seo";
 import { contact, contactPhones, services, telHref } from "@/lib/site-config";
@@ -45,26 +46,27 @@ export default function ContactView({ lang = "en" }: { lang?: Locale }) {
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src={mediaUrl("/projects/home-videos/abuja.mp4")} type="video/mp4" />
+          {/* Phones keep the poster: the film is 2.1 MB (SEO_MIGRATION.md point 81). */}
+          <source src={mediaUrl("/projects/home-videos/abuja.mp4")} type="video/mp4" media="(min-width: 768px)" />
         </video>
         <div className={`absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative flex h-full items-end pb-14 pt-32 md:pb-16">
           <div className="w-full">
-            <Reveal>
+            <HeroReveal>
               <p className="eyebrow mb-8 text-paper/65">{c.heroEyebrow}</p>
-            </Reveal>
-            <Reveal delay={0.05}>
+            </HeroReveal>
+            <HeroReveal delay={0.05}>
               <h1 className={`max-w-5xl break-words text-[clamp(3rem,13vw,8rem)] font-medium uppercase leading-[.82] tracking-[-.065em]${arClass(lang, "rtl:leading-[1.2]")}`}>
                 {c.heading1}
                 {" "}{c.heading2}
               </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </HeroReveal>
+            <HeroReveal delay={0.1}>
               <p className="mt-10 max-w-[30rem] text-lg leading-snug text-paper/90 md:text-xl">{c.subhead}</p>
-            </Reveal>
-            <Reveal delay={0.15}>
+            </HeroReveal>
+            <HeroReveal delay={0.15}>
               <a href="#form" className="button-pill mt-10 text-paper">{c.heroCta}</a>
-            </Reveal>
+            </HeroReveal>
           </div>
         </div>
       </section>

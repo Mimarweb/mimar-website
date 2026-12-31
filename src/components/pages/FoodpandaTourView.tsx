@@ -1,4 +1,5 @@
 import Link from "@/components/ui/Link";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import ContactCta from "@/components/sections/ContactCta";
 import FaqSection from "@/components/sections/FaqSection";
@@ -86,16 +87,16 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
         </video>
         <div className={`absolute inset-0 z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/10${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative z-20 w-full pb-16 pt-36 md:pb-24 md:pt-44">
-          <Reveal><p className="eyebrow text-paper/70">{c.eyebrow}</p></Reveal>
-          <Reveal delay={0.05}>
+          <HeroReveal><p className="eyebrow text-paper/70">{c.eyebrow}</p></HeroReveal>
+          <HeroReveal delay={0.05}>
             <h1 className={`mt-8 max-w-5xl break-words text-[clamp(2.4rem,9vw,6.5rem)] font-medium uppercase leading-[.9] tracking-[-.06em]${arClass(lang, "rtl:leading-[1.25]")}`}>
               {c.h1}
             </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </HeroReveal>
+          <HeroReveal delay={0.1}>
             <p className="mt-9 max-w-xl text-lg leading-relaxed text-paper/85 md:text-xl">{c.heroBody}</p>
-          </Reveal>
-          <Reveal delay={0.15}><Link href="#game" className="button-pill mt-10 text-paper">{c.heroCta}</Link></Reveal>
+          </HeroReveal>
+          <HeroReveal delay={0.15}><Link href="#game" className="button-pill mt-10 text-paper">{c.heroCta}</Link></HeroReveal>
         </div>
       </header>
 

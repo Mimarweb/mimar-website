@@ -2,6 +2,7 @@ import { siteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import Link from "@/components/ui/Link";
 import type { ReactNode } from "react";
+import HeroReveal from "@/components/ui/HeroReveal";
 import Reveal from "@/components/ui/Reveal";
 import { localeHref, type Locale } from "@/i18n/config";
 import { getServiceUi, localizedServiceTitle } from "@/lib/ar/service-ui";
@@ -106,19 +107,19 @@ export function SubServiceHero({
       {media}
       <div className="absolute inset-0 bg-black/45" />
       <div className="container-page relative w-full pb-14 pt-32 md:pb-16">
-        <Reveal>
+        <HeroReveal>
           <p className="eyebrow mb-8 text-paper/65">
             <Link href={localeHref(lang, servicePath(parent.slug))} className="hover:text-accent">/ {parent.title}</Link>
             {` / ${ui.services}`}
           </p>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </HeroReveal>
+        <HeroReveal delay={0.05}>
           <h1 className={h1Class(lang, legacy)}>{title}</h1>
-        </Reveal>
-        <Reveal delay={0.1}>
+        </HeroReveal>
+        <HeroReveal delay={0.1}>
           <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{tagline}</p>
-        </Reveal>
-        <Reveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="sub-service-hero" className="button-pill mt-10 text-paper">{ui.requestQuote}</Link></Reveal>
+        </HeroReveal>
+        <HeroReveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="sub-service-hero" className="button-pill mt-10 text-paper">{ui.requestQuote}</Link></HeroReveal>
       </div>
     </section>
   );

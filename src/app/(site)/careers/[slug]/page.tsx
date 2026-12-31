@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { notFound } from "next/navigation";
-import Reveal from "@/components/ui/Reveal";
+import HeroReveal from "@/components/ui/HeroReveal";
 import { blocksToHtml } from "@/lib/content-blocks";
 import { getOpenJobs, getPublicJobBySlug, isJobLive, jobApplyEmail } from "@/lib/jobs";
 import { breadcrumbJsonLd, buildMetadata, jobPostingJsonLd, jsonLdScript } from "@/lib/seo";
@@ -87,24 +87,24 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
       />
 
       <div className="container-page">
-        <Reveal>
+        <HeroReveal>
           <p className="eyebrow mb-6 text-muted">
             <Link href="/careers" className="hover:text-ink">/ Careers</Link> / {job.department}
           </p>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </HeroReveal>
+        <HeroReveal delay={0.05}>
           <h1 className="page-heading max-w-4xl">{job.title}</h1>
-        </Reveal>
-        <Reveal delay={0.1}>
+        </HeroReveal>
+        <HeroReveal delay={0.1}>
           <p className="section-body mt-8 max-w-2xl">{job.summary}</p>
-        </Reveal>
+        </HeroReveal>
         {!live && (
-          <Reveal delay={0.12}>
+          <HeroReveal delay={0.12}>
             <p role="status" className="mt-8 max-w-2xl border border-line p-5 text-lg leading-relaxed">
               This position is no longer open. See our <Link href="/careers" className="text-accent hover:underline">current openings</Link> or send your portfolio to{" "}
               <a href={`mailto:${contact.hrEmail}`} className="text-accent hover:underline">{contact.hrEmail}</a>.
             </p>
-          </Reveal>
+          </HeroReveal>
         )}
       </div>
 
