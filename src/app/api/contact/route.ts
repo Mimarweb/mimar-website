@@ -57,7 +57,7 @@ const ContactSchema = z
   .object({
     // Which form sent it. Older cached contact pages don't send it.
     formType: z.enum(["contact", "quote"]).catch("contact"),
-    // The contact page sends first and last name; the quote pop-up sends one `name`.
+    // Both forms send one `name`. Contact pages cached from before 31 Dec 2026 still send first and last name.
     firstName: z.string().trim().max(80).optional(),
     lastName: z.string().trim().max(80).optional(),
     name: z.string().trim().max(160).optional(),
@@ -94,8 +94,8 @@ const ContactSchema = z
     return { ...data, firstName: data.firstName ?? "", lastName: data.lastName ?? "" };
   })
   .refine((data) => data.firstName.length > 0, { path: ["firstName"], message: "Required" })
-  // The contact page form asks for both names; the quote pop-up has one name field.
-  .refine((data) => data.formType === "quote" || data.lastName.length > 0, { path: ["lastName"], message: "Required" });
+  // The old two-field form required both names; one `name` field may hold a single word.
+  .refine((data) => data.formType === "quote" || !!data.name || data.lastName.length > 0, { path: ["lastName"], message: "Required" });
 
 // A real visitor rarely submits twice; these only need to stop floods.
 const IP_BURST = { limit: 3, windowSec: 60 };

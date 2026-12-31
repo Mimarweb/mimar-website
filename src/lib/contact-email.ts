@@ -65,7 +65,8 @@ export function buildLeadEmail(lead: ContactLead) {
     ["Phone", singleLine(lead.phone ?? "") || NOT_GIVEN],
     ...(quote ? ([["Company", singleLine(lead.organisation ?? "") || NOT_GIVEN]] as [string, string][]) : []),
     [quote ? "Services" : "Service", service || NOT_GIVEN],
-    ...(quote ? [] : ([["Heard about us via", singleLine(lead.source ?? "") || NOT_GIVEN]] as [string, string][])),
+    // The form no longer asks this (31 Dec 2026); contact pages cached from before still can.
+    ...(!quote && lead.source ? ([["Heard about us via", singleLine(lead.source)]] as [string, string][]) : []),
   ];
 
   const kind = quote ? "quote request" : "enquiry";
