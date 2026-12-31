@@ -311,6 +311,8 @@ Last updated: 28 Sep 2026.
     - Meta: virtual reality in real estate and the two metaverse articles (virtual land, NFT), which no service page fits.
     - The questions on the service pages and the text on the 3D sub-pages can now carry `[words](/path)` links; the FAQ JSON-LD gets the plain words.
 
+84. **Shorter services showcase on phones (31 Dec 2026, owner request).** Below 768 px `ServicesPreview` (home and region pages, both languages) was three screens of scrolling. It is now one screen: the first five services and a "Go to all services" button to `/services/`. The other six links stay in the HTML, hidden by CSS, so point 38's rule of 11 links in the server HTML still holds. Tablets and desktop are unchanged.
+
 ## 1. Context
 
 | Item | Value |

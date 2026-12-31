@@ -152,6 +152,8 @@ const en = {
     ofSeparator: "of",
     previous: "Previous services",
     next: "Next services",
+    // Phones only: the button under the first five services.
+    cta: "Go to all services",
   },
   legacyArticle: {
     publishedBy: "Published by Mimar Studios",

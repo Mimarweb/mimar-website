@@ -144,6 +144,7 @@ const ar: Dictionary = {
     ofSeparator: "من",
     previous: "الخدمات السابقة",
     next: "الخدمات التالية",
+    cta: "عرض جميع الخدمات",
   },
   legacyArticle: {
     publishedBy: "نُشر بواسطة استوديوهات معمار",
