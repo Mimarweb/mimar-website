@@ -310,6 +310,11 @@ Last updated: 28 Sep 2026.
     - Branding, Branding Collateral, Stationery and Marketing Collateral: brand vs company, developer brand identity. Digital Marketing and Social Media Marketing: cross-border marketing in the Gulf.
     - Meta: virtual reality in real estate and the two metaverse articles (virtual land, NFT), which no service page fits.
     - The questions on the service pages and the text on the 3D sub-pages can now carry `[words](/path)` links; the FAQ JSON-LD gets the plain words.
+84. **WebM videos, starting pictures and the last raw JPG/PNG files (31 Dec 2026, owner request; not a design change).**
+    - **Videos:** every video offers a WebM first and its MP4 second (`src/components/ui/VideoSources.tsx`), so a browser without WebM, or a WebM missing from the media host, still plays the MP4. `src/content/video-files.json` lists each video's WebM and starting picture; add new videos there (`tests/media-host.test.cjs` fails until you do). VideoObject `contentUrl` stays the original file.
+    - **Upload first:** the new WebM files are not in git and **must be uploaded to `https://media.mim.archi` at the same paths** (hPanel, as in point 51). `exterior-1`, `exterior-2` and `video-1` were already WebM but very heavy, so their lighter copies are named `-web.webm`; the old files stay as the second source.
+    - **Starting pictures:** posters are the video's own first frame, in `public/video-posters/` (first visible frame where a film opens on black or white). The two click-to-play Foodpanda films and the Pandamart card keep their chosen covers, and the cinematics slides keep their thumbnails.
+    - **Pictures:** logos, the founder portrait, flipbook covers, tour cards and the architecture hero are now WebP. The old files stay: saved posts, shared links and the tours use them. Still JPG/PNG on purpose: share images, app icons, `/logo.png` in the schema, the tours' own files, and article pictures, which the image optimizer already sends as AVIF or WebP.
 
 ## 1. Context
 

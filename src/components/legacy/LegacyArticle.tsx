@@ -15,7 +15,8 @@ import { ARTICLE_COVERS } from "@/lib/article-images";
 import { REVIEWER, authorName, authorPath } from "@/lib/authors";
 import { articleService } from "@/lib/article-service";
 import { pageWriter } from "@/lib/blog-seo";
-import { mediaSrc } from "@/lib/media";
+import VideoSources from "@/components/ui/VideoSources";
+import { videoPoster } from "@/lib/media";
 
 // Inline `[label](/path)` links and `**bold**`. Text with neither is returned as the bare string, so
 // its markup is unchanged. Arabic digits are applied to the visible text only, after the links are
@@ -235,12 +236,12 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
                   className="mt-9 h-auto w-full rounded-xl bg-ink/5"
                   controls
                   playsInline
-                  poster={block.poster}
+                  poster={block.poster ?? videoPoster(block.src)}
                   // metadata rather than none, so a clip with no poster of its
                   // own still shows its first frame instead of a black box.
                   preload="metadata"
                 >
-                  <source src={mediaSrc(block.src)} />
+                  <VideoSources src={block.src} />
                 </video>
               );
             }

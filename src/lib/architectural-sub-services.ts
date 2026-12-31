@@ -47,7 +47,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
       "From residential homes to commercial complexes, our expertise spans a broad spectrum of projects, each tailored to the unique needs and aspirations of our clients.",
     ],
     hero: "/services/architectural-design/architectural-design.webp",
-    introImage: "/services/architectural-design/hero.jpg",
+    introImage: "/services/architectural-design/hero.webp",
     featuredProjects: ["amerat-park", "faisal-hills", "faisal-town-ii", "nana-222", "amer-al-ghurair", "dha-multan-highrise"],
     process: [
       { step: "Planning", items: ["Initial consultation", "Site analysis", "Feasibility studies"] },

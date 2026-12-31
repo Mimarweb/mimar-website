@@ -37,7 +37,7 @@ export default function TeamStats({ lang = "en", dict = getDictionary(lang) }: {
         <div className="motion-media relative mt-10 aspect-[16/9] w-full md:mt-14 md:aspect-auto md:h-[62vh]">
           <ViewportVideo
             src={mediaUrl("/home/team-that-produces.mp4")}
-            poster="/home/team-that-produces-poster.jpg"
+            poster="/home/team-that-produces-poster.webp"
             label={
               lang === "ar"
                 ? "فريق استوديوهات معمار يعمل معاً على مشاريع التصور المعماري"

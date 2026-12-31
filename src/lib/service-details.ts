@@ -71,14 +71,14 @@ const hmrTours = [
   title,
   href: `/tours/hmr/${unit}`,
   // The penthouse export's preview.jpg is a blank wall; its card uses a lounge view stitched from the tour tiles.
-  image: unit === "penthouse" ? "/tours/hmr/penthouse/penthouse-lounge.jpg" : `/tours/hmr/${unit}/preview.jpg`,
+  image: unit === "penthouse" ? "/tours/hmr/penthouse/penthouse-lounge.webp" : `/tours/hmr/${unit}/preview.webp`,
 }));
 
 export const serviceDetails: Record<string, ServiceDetail> = {
   "architectural-design": {
     slug: "architectural-design", title: "Architectural Design", heading: "Architectural Design Services", eyebrow: "Service 01 / 05",
     intro: "Mimar Studios provides architectural design services for buildings, interiors and master plans, from the first sketch to construction documents a contractor can build from.",
-    hero: "/services/architectural-design/hero.jpg",
+    hero: "/services/architectural-design/hero.webp",
     includedImage: "/services/architectural-design/architectural-design.webp",
     outputs: ["Residential and commercial design", "Interior design", "Urban planning", "Smart Topography Survey"],
     outputImages: ["/services/architectural-design/architectural-design.webp", "/services/architectural-design/interior-design.webp", "/services/architectural-design/urban-planning.webp", "/services/architectural-design/smart-topography.webp"],
@@ -212,7 +212,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     showProcessImage: false,
     process: [["Layout & 3D model", "The client provides the layout and references; we create the 3D model as the first step."], ["Render", "Panoramas are produced from the approved model."], ["Assemble", "Navigation, hotspots and interface styling are built into the experience."], ["Publish", "The tour is hosted and embedded with analytics."]],
     included: ["Linked 360 tours", "Hotspots & info cards", "Interactive material changes", "Sound changes"],
-    tours: [{ project: "Foodpanda", title: "Pandamart Game & Virtual Tour", href: "/tours/pandamart", image: "/projects/foodpanda-pandamart/pandamart-game-tour-poster.jpg", page: true }],
+    tours: [{ project: "Foodpanda", title: "Pandamart Game & Virtual Tour", href: "/tours/pandamart", image: "/projects/foodpanda-pandamart/pandamart-game-tour-poster.webp", page: true }],
     projects: ["the-garden-residences", "abuja"],
     showProjects: false,
     faqs: [

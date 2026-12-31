@@ -1,6 +1,6 @@
 /** First-party library images, never relabelled as a project in the article's target city. */
 export const BLOG_COVERS = {
-  architecture: { url: "/services/architectural-design/hero.jpg", alt: "Architectural section drawing of a stepped building on a sloping site", width: 3200, height: 880 },
+  architecture: { url: "/services/architectural-design/hero.webp", alt: "Architectural section drawing of a stepped building on a sloping site", width: 3200, height: 880 },
   rendering: { url: "/services/3D_rendering.webp", alt: "Architectural visualization of residential towers and landscaped streets at sunset", width: 2400, height: 1350 },
   interactive: { url: "/services/approved/vr-experiences.webp", alt: "A visitor uses a VR headset beside a screen showing an interactive apartment tour", width: 1672, height: 941 },
   branding: { url: "/services/branding/hero.webp", alt: "Coordinated teal brand identity across brochures, stationery and printed materials", width: 1672, height: 941 },
@@ -21,6 +21,7 @@ export function selectBlogCover(input: { title: string; category?: string }): Bl
 
 /** Addresses these covers had before the images became WebP. Saved posts still hold them, and the files are still served. */
 const EARLIER_COVER_URLS: Record<string, keyof typeof BLOG_COVERS> = {
+  "/services/architectural-design/hero.jpg": "architecture",
   "/services/branding/hero.png": "branding",
   "/service-media/marketing-hero.png": "marketing",
 };

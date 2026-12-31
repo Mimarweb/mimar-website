@@ -37,6 +37,7 @@ test('the three web video posters exist and stay under 5 MB, and the videos play
     assert.ok(fs.existsSync(full), `${video.file}-poster.jpg is missing`);
     assert.ok(fs.statSync(full).size < 5 * 1024 * 1024, `${video.file}-poster.jpg is over 5 MB`);
   }
+  for (const video of Object.values(foodpandaVideos)) assert.ok(fs.existsSync(path.join(root, 'public/projects/foodpanda-pandamart', `${video.file}-poster.webp`)), `${video.file}-poster.webp is missing`);
   const view = fs.readFileSync(path.join(root, 'src/components/pages/FoodpandaTourView.tsx'), 'utf8');
   assert.ok(view.includes('contentUrl: mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`)'));
 });

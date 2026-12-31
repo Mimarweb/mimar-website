@@ -10,7 +10,8 @@ import { siteConfig } from "@/lib/site-config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isRtl, localeHref, type Locale } from "@/i18n/config";
 import Num from "@/i18n/Num";
-import { mediaUrl } from "@/lib/media";
+import VideoSources from "@/components/ui/VideoSources";
+import { mediaUrl, videoPoster } from "@/lib/media";
 import { uploadDateTime } from "@/lib/video-schema";
 
 export const FOODPANDA_TOUR_PATH = "/tours/pandamart";
@@ -79,11 +80,11 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
           loop
           playsInline
           preload="metadata"
-          poster={`${VIDEO_DIR}/${foodpandaVideos.game.file}-poster.jpg`}
+          poster={videoPoster(mediaUrl(`${VIDEO_DIR}/${foodpandaVideos.game.file}.mp4`))}
           className="absolute inset-0 z-0 h-full w-full object-cover"
           aria-label={c.heroVideoLabel}
         >
-          <source src={mediaUrl(`${VIDEO_DIR}/${foodpandaVideos.game.file}.mp4`)} type="video/mp4" />
+          <VideoSources src={mediaUrl(`${VIDEO_DIR}/${foodpandaVideos.game.file}.mp4`)} />
         </video>
         <div className={`absolute inset-0 z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/10${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative z-20 w-full pb-16 pt-36 md:pb-24 md:pt-44">
@@ -138,13 +139,13 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
                     controls
                     playsInline
                     preload="none"
-                    poster={`${VIDEO_DIR}/${video.file}-poster.jpg`}
+                    poster={`${VIDEO_DIR}/${video.file}-poster.webp`}
                     width={video.width}
                     height={video.height}
                     aria-label={experience.videoAlt}
                     className={`w-full bg-ink object-cover ${square ? "mx-auto aspect-square max-w-xl" : "aspect-video"}`}
                   >
-                    <source src={mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`)} type="video/mp4" />
+                    <VideoSources src={mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`)} />
                   </video>
                   <figcaption className="eyebrow mt-4 text-muted">{c.watchLabel}: {experience.title}</figcaption>
                 </figure>

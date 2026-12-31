@@ -10,7 +10,8 @@ import Num from "@/i18n/Num";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { siteConfigAr } from "@/lib/ar/site-config.ar";
 import { serviceImageAlt } from "@/lib/service-alt";
-import { mediaUrl } from "@/lib/media";
+import VideoSources from "@/components/ui/VideoSources";
+import { mediaUrl, videoPoster } from "@/lib/media";
 
 // Arabic copy for each tile, keyed by the last segment of the tile's href
 // (which is the service slug); English keeps the copy written in `items`.
@@ -18,7 +19,7 @@ const arServices = siteConfigAr.services as Record<string, { title: string; desc
 
 // Exported for tests: every service tile, in order (11 links).
 export const items = [
-  { label: "Architectural Design", href: "/services/architectural-design", media: "/services/architectural-design/hero.jpg", type: "image" as const, desc: "Architectural design services for interior and exterior spaces, from concept and master planning through construction documentation." },
+  { label: "Architectural Design", href: "/services/architectural-design", media: "/services/architectural-design/hero.webp", type: "image" as const, desc: "Architectural design services for interior and exterior spaces, from concept and master planning through construction documentation." },
   { label: "3D Visualization", href: "/services/3d-visualization", media: "/services/3D_rendering.webp", type: "image" as const, desc: "Photorealistic 3D exterior and interior visualization for towers, villas and custom homes, ready for real estate launches." },
   { label: "Cinematics", href: "/services/3d-visualization/cinematics", media: mediaUrl("/services/animations.mp4"), type: "video" as const, desc: "Cinematic architectural walkthroughs, fly-throughs and 3D animations that show a project as if it were already built." },
   { label: "VR 360 Tours", href: "/services/interactive-services/vr-360-tours", media: "/services/approved/vr-experiences.webp", type: "image" as const, desc: "Immersive VR tours that let buyers walk through a unit and its amenities before it is built." },
@@ -149,11 +150,11 @@ export default function ServicesPreview({
                 loop
                 playsInline
                 preload="auto"
-                poster="/services/animations-poster.jpg"
+                poster={videoPoster(activeMedia.media)}
                 className="h-full w-full object-cover"
                 aria-hidden="true"
               >
-                <source src={activeMedia.media} type="video/mp4" />
+                <VideoSources src={activeMedia.media} />
               </video>
             ) : (
               <Image

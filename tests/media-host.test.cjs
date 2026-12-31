@@ -81,5 +81,43 @@ test('the root layouts preconnect to the media host and article videos use media
   for (const file of ['src/app/(site)/layout.tsx', 'src/app/ar/layout.tsx']) {
     assert.ok(read(file).includes('<link rel="preconnect" href={MEDIA_ORIGIN} />'), file);
   }
-  assert.ok(read('src/components/legacy/LegacyArticle.tsx').includes('<source src={mediaSrc(block.src)} />'));
+  // VideoSources runs mediaSrc on the address (next test).
+  assert.ok(read('src/components/legacy/LegacyArticle.tsx').includes('<VideoSources src={block.src} />'));
+});
+
+test('a listed video offers its WebM first, then its own file; an unlisted one only its own file', () => {
+  const { load } = require('./load.cjs');
+  const { videoSources, videoPoster, mediaUrl, MEDIA_ORIGIN } = load('src/lib/media.ts');
+  const plain = value => JSON.parse(JSON.stringify(value));
+  const both = [{ src: `${MEDIA_ORIGIN}/services/animations.webm`, type: 'video/webm' }, { src: `${MEDIA_ORIGIN}/services/animations.mp4`, type: 'video/mp4' }];
+  assert.deepEqual(plain(videoSources(mediaUrl('/services/animations.mp4'))), both);
+  assert.deepEqual(plain(videoSources('/services/animations.mp4')), both);
+  assert.deepEqual(plain(videoSources('https://firebasestorage.googleapis.com/v0/b/x/o/a.mp4?alt=media')), [{ src: 'https://firebasestorage.googleapis.com/v0/b/x/o/a.mp4?alt=media', type: 'video/mp4' }]);
+  assert.equal(videoPoster('/not/listed.mp4', '/own.webp'), '/own.webp');
+  assert.equal(videoPoster('constructor'), undefined);
+});
+
+test('every video on the site has a WebM file and a WebP starting picture', () => {
+  const files = JSON.parse(read('src/content/video-files.json'));
+  const named = walk(path.join(root, 'src'))
+    .filter(file => /\.(ts|tsx)$/.test(file) && !file.endsWith('media.ts') && !file.endsWith('content-blocks.ts'))
+    .flatMap(file => [...read(path.relative(root, file)).matchAll(/mediaUrl\("([^"]+)"\)/g)].map(match => match[1]));
+  const articles = ['src/content/legacy-seo.json', 'src/content/legacy-seo.ar.json'].flatMap(file => [...read(file).matchAll(/"(\/blog\/[^"]+\.(?:mp4|webm))"/g)].map(match => match[1]));
+  assert.ok(named.length > 15 && articles.length >= 6);
+  for (const video of [...named, ...articles]) assert.ok(video in files, `${video} is not in src/content/video-files.json`);
+  for (const [video, { webm, poster }] of Object.entries(files)) {
+    assert.ok(video.endsWith('.webm') || webm?.endsWith('.webm'), `${video} has no WebM`);
+    assert.match(poster ?? '', /\.webp$/, `${video} has no WebP starting picture`);
+    assert.ok(fs.existsSync(path.join(root, 'public', poster)), `${poster} is missing`);
+  }
+});
+
+test('no component plays a video without a poster or with a hand-written source', () => {
+  for (const file of walk(path.join(root, 'src/components')).filter(name => name.endsWith('.tsx') && !name.endsWith('VideoSources.tsx') && !name.endsWith('PhoneCrop.tsx'))) {
+    const text = read(path.relative(root, file));
+    for (const [tag] of text.matchAll(/<video\b[\s\S]*?<\/video>/g)) {
+      assert.match(tag, /poster=/, `${path.relative(root, file)}: <video> without a poster`);
+      assert.match(tag, /<VideoSources /, `${path.relative(root, file)}: use <VideoSources>`);
+    }
+  }
 });

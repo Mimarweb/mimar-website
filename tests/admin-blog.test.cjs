@@ -30,7 +30,7 @@ test('every library cover exists and has accurate image dimensions and descripti
 test('posts saved before the covers became WebP keep their old cover address and can still be saved', () => {
   const covers = load('src/lib/blog-covers.ts');
   const fs = require('node:fs');
-  for (const [url, name] of [['/services/branding/hero.png', 'branding'], ['/service-media/marketing-hero.png', 'marketing']]) {
+  for (const [url, name] of [['/services/architectural-design/hero.jpg', 'architecture'], ['/services/branding/hero.png', 'branding'], ['/service-media/marketing-hero.png', 'marketing']]) {
     assert.equal(covers.libraryCover(url).url, covers.BLOG_COVERS[name].url);
     assert(fs.existsSync(path.join(__dirname, '..', 'public', url)), `${url} must stay in public: saved posts and shared links still use it`);
   }
@@ -41,7 +41,7 @@ test('existing AI drafts receive a library cover in the editor without replacing
   const values = load('src/lib/post-form-values.ts');
   const post = { id: 'draft', title: 'Architecture brief', path: '/blog/architecture-brief', categories: ['architecture'], keywords: [], geoTerms: [], blocks: [], faq: [], related: [], sources: [], origin: 'ai', status: 'draft' };
   const initial = values.postToFormValues(post);
-  assert.equal(initial.coverUrl, '/services/architectural-design/hero.jpg'); assert(initial.coverAlt.length > 0);
+  assert.equal(initial.coverUrl, '/services/architectural-design/hero.webp'); assert(initial.coverAlt.length > 0);
   assert.equal(values.postToFormValues({ ...post, origin: 'manual' }).coverUrl, '');
   assert.equal(values.postToFormValues({ ...post, coverImage: { url: 'https://example.com/custom.webp', alt: 'Custom cover' } }).coverAlt, 'Custom cover');
 });
@@ -216,7 +216,7 @@ test('a valid generated draft saves its Arabic version, cover and categories wit
   const saved = saves[0];
   assert.equal(translated, 1); assert.equal(saved.ar.title, fakeArabic.title);
   assert.equal(saved.status, 'draft'); assert.deepEqual(JSON.parse(JSON.stringify(saved.categories)), ['architecture']); assert.equal(saved.path, '/blog/' + saved.slug);
-  assert.equal(saved.coverImage.url, '/services/architectural-design/hero.jpg');
+  assert.equal(saved.coverImage.url, '/services/architectural-design/hero.webp');
   assert(saved.coverImage.alt.length > 30); assert.equal(saved.coverImage.width, 3200);
 });
 

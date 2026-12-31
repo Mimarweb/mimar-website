@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { Locale } from "@/i18n/config";
-import { mediaUrl } from "@/lib/media";
+import VideoSources from "@/components/ui/VideoSources";
+import { mediaUrl, videoPoster } from "@/lib/media";
 
 export default function Hero({ lang = "en" }: { lang?: Locale }) {
   const reduceMotion = useReducedMotion();
@@ -47,14 +48,13 @@ export default function Hero({ lang = "en" }: { lang?: Locale }) {
             loop
             playsInline
             preload="metadata"
-            poster="/hero/fallback.webp"
+            poster={videoPoster(mediaUrl("/hero/hero-section.mp4"))}
             className="h-full w-full object-cover"
             aria-label={lang === "ar" ? "رحلة معمارية عبر أحد مشاريع استوديوهات معمار" : "Architectural journey through a Mimar Studios development"}
           >
             {/* WebM (VP9) first: same clip, about 18% smaller. The browser uses the first source it can play, so
                 browsers without WebM support fall back to the MP4. */}
-            <source src={mediaUrl("/hero/hero-section.webm")} type="video/webm" />
-            <source src={mediaUrl("/hero/hero-section.mp4")} type="video/mp4" />
+            <VideoSources src={mediaUrl("/hero/hero-section.mp4")} />
           </video>
         )}
         <div className="absolute inset-0 bg-black/30" />
