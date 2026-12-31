@@ -96,7 +96,7 @@ export default function LeadBoard({ items }: { items: BoardItem[] }) {
                     {total > 0 ? ` · ${total.toLocaleString("en-US")}` : ""}
                   </span>
                 </header>
-                <ul className="grid gap-3">
+                <ul className="grid grid-cols-1 gap-3">
                   {column.map((item) => (
                     <li
                       key={item.id}
@@ -107,7 +107,7 @@ export default function LeadBoard({ items }: { items: BoardItem[] }) {
                       }}
                       className="cursor-grab rounded-xl border border-line bg-white p-3.5 text-sm shadow-sm active:cursor-grabbing"
                     >
-                      <Link href={`/admin/leads/${item.id}`} className="font-medium hover:text-accent">
+                      <Link href={`/admin/leads/${item.id}`} className="font-medium break-words hover:text-accent">
                         {item.name}
                       </Link>
                       <p className="mt-0.5 truncate text-xs text-muted">{item.service || item.email}</p>
@@ -145,7 +145,7 @@ export default function LeadBoard({ items }: { items: BoardItem[] }) {
                           id={`move-${item.id}`}
                           value={item.status}
                           onChange={(event) => move(item.id, event.target.value as LeadStatus)}
-                          className="rounded-md border border-line bg-white px-1.5 py-1 text-xs"
+                          className="shrink-0 rounded-md border border-line bg-white px-1.5 py-1 text-xs"
                         >
                           {LEAD_STATUSES.map((option) => (
                             <option key={option} value={option}>
