@@ -12,9 +12,6 @@ import type { Dictionary } from "@/i18n/dictionaries";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-/** Values the API receives for "Where'd you find us?" - the dictionary only supplies the visible labels. */
-const SOURCE_VALUES = ["LinkedIn", "Instagram", "Facebook", "Google", "Other"];
-
 type Option = { value: string; label: string };
 
 /**
@@ -84,7 +81,6 @@ export default function ContactForm({
 }) {
   const rtl = isRtl(lang);
   const serviceChoices: Option[] = serviceOptions ?? services.map((s) => ({ value: s.title, label: s.title }));
-  const sourceChoices: Option[] = SOURCE_VALUES.map((value, index) => ({ value, label: dict.sourceOptions[index] ?? value }));
   const ph = dict.placeholders;
 
   const [status, setStatus] = useState<Status>("idle");
@@ -144,7 +140,7 @@ export default function ContactForm({
         if (rtl && messages) throw new ArabicFormError(arabicErrorFor(res.status, messages));
         throw new Error((await res.json())?.error ?? "Something went wrong.");
       }
-      trackLead({ form: "contact", lang, service: String(data.service ?? ""), source: String(data.source ?? "") });
+      trackLead({ form: "contact", lang, service: String(data.service ?? "") });
       setStatus("success");
       form.reset();
     } catch (err) {
@@ -188,16 +184,13 @@ export default function ContactForm({
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Field label={dict.firstName} name="firstName" required placeholder={ph.firstName} autoComplete="given-name" error={fieldErrors.firstName} />
-        <Field label={dict.lastName} name="lastName" required placeholder={ph.lastName} autoComplete="family-name" error={fieldErrors.lastName} />
-      </div>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <Field label={dict.name} name="name" required maxLength={160} placeholder={ph.name} autoComplete="name" error={fieldErrors.name} />
         <Field label={dict.email} name="email" type="email" required ltr={rtl} placeholder={ph.email} autoComplete="email" error={fieldErrors.email} />
-        <PhoneField lang={lang} label={dict.phone} required placeholder={ph.phone} id="contact-phone" error={fieldErrors.phone} />
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Optional, but a number that is typed must look like one (fieldError). */}
+        <PhoneField lang={lang} label={dict.phone} placeholder={ph.phone} id="contact-phone" error={fieldErrors.phone} />
         <SelectField label={dict.pickService} name="service" options={serviceChoices} placeholder={dict.select} />
-        <SelectField label={dict.whereFindUs} name="source" options={sourceChoices} placeholder={dict.select} />
       </div>
       <label className="flex flex-col gap-2">
         <span className="eyebrow text-muted">{dict.message}</span>
@@ -249,11 +242,13 @@ function Field({
   error,
   placeholder,
   autoComplete,
+  maxLength,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
+  maxLength?: number;
   /** Email and phone are typed left-to-right even on the Arabic form. */
   ltr?: boolean;
   error?: string;
@@ -268,6 +263,7 @@ function Field({
         type={type}
         name={name}
         required={required}
+        maxLength={maxLength}
         placeholder={placeholder}
         autoComplete={autoComplete}
         dir={ltr ? "ltr" : undefined}
