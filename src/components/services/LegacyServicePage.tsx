@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import VideoSources from "@/components/ui/VideoSources";
+import { videoPoster } from "@/lib/media";
 import {
   BackToService,
   ConsultationCta,
@@ -36,14 +38,10 @@ const aspectClass: Record<NonNullable<LegacyServiceImage["aspect"]>, string> = {
   portrait: "aspect-[.8]",
 };
 
-function videoType(src: string) {
-  return src.endsWith(".webm") ? "video/webm" : "video/mp4";
-}
-
 function SectionVideo({ image }: { image: LegacyServiceImage }) {
   return (
-    <video autoPlay muted loop playsInline preload="metadata" poster={image.src} title={image.alt} aria-label={image.alt} className="absolute inset-0 h-full w-full object-cover">
-      <source src={image.video} type={videoType(image.video ?? "")} />
+    <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(image.video ?? "", image.src)} title={image.alt} aria-label={image.alt} className="absolute inset-0 h-full w-full object-cover">
+      <VideoSources src={image.video ?? ""} />
     </video>
   );
 }
@@ -70,8 +68,8 @@ export default function LegacyServicePage({ page: basePage, lang = "en" }: { pag
         legacy
         media={
           page.hero.type === "video" ? (
-            <video autoPlay muted loop playsInline preload="metadata" poster={page.hero.poster} className="absolute inset-0 h-full w-full object-cover" aria-hidden="true">
-              <source src={page.hero.src} type={videoType(page.hero.src)} />
+            <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(page.hero.src, page.hero.poster)} className="absolute inset-0 h-full w-full object-cover" aria-hidden="true">
+              <VideoSources src={page.hero.src} />
             </video>
           ) : (
             <PhoneCrop src={page.hero.src}>
@@ -172,8 +170,8 @@ export default function LegacyServicePage({ page: basePage, lang = "en" }: { pag
         parentSlug={page.parentSlug}
         background={
           parent.heroType === "video" ? (
-            <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover opacity-30" aria-hidden="true">
-              <source src={parent.hero} type={videoType(parent.hero)} />
+            <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(parent.hero)} className="absolute inset-0 h-full w-full object-cover opacity-30" aria-hidden="true">
+              <VideoSources src={parent.hero} />
             </video>
           ) : undefined
         }

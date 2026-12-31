@@ -1,4 +1,5 @@
-import { mediaUrl } from "@/lib/media";
+import VideoSources from "@/components/ui/VideoSources";
+import { mediaUrl, videoPoster } from "@/lib/media";
 import Image from "next/image";
 import Link from "@/components/ui/Link";
 import HeroReveal from "@/components/ui/HeroReveal";
@@ -87,8 +88,8 @@ export default function AboutView({ lang = "en" }: { lang?: Locale }) {
     ])} />
 
     <section className="relative h-[100svh] min-h-[32rem] overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
-      <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" aria-label={c.heroAriaLabel}>
-        <source src={mediaUrl("/about/about-us-animation.mp4")} type="video/mp4" />
+      <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(mediaUrl("/about/about-us-animation.mp4"))} className="absolute inset-0 h-full w-full object-cover" aria-label={c.heroAriaLabel}>
+        <VideoSources src={mediaUrl("/about/about-us-animation.mp4")} />
       </video>
       <div className={`absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent${arClass(lang, "rtl:bg-gradient-to-l")}`} />
       <div className="container-page relative flex h-full items-end pb-14 pt-32 md:pb-16">
@@ -137,7 +138,7 @@ export default function AboutView({ lang = "en" }: { lang?: Locale }) {
 
     <section className="container-page grid gap-10 py-12 md:py-16 md:grid-cols-2 md:items-center">
       <Reveal><div className="max-w-xl"><p className="eyebrow text-muted mb-6">{label(c.founderEyebrow)}</p><h2 className={`text-[clamp(4rem,7vw,7rem)] font-medium uppercase leading-[.82] tracking-[-.06em]${arClass(lang, "rtl:leading-[1.2]")}`}>{c.founderFirst}{" "}<br /><span className="text-accent">{c.founderLast}</span></h2><blockquote className="mt-10 text-2xl leading-tight tracking-[-.03em] md:text-3xl">{c.founderQuote}</blockquote><p className="section-body mt-6 max-w-lg">{c.founderBio}</p><Link href={localeHref(lang, "/contact")} className="button-pill mt-10 text-ink">{c.founderCta}</Link></div></Reveal>
-      <Reveal delay={0.08} className="motion-media relative h-[28rem] self-end sm:h-[34rem] md:h-[36rem]"><Image src="/about/naqi-ejaz-final.png" alt={c.founderAlt} fill sizes="(max-width: 768px) 100vw, 50vw" quality={90} className="object-contain object-bottom" /></Reveal>
+      <Reveal delay={0.08} className="motion-media relative h-[28rem] self-end sm:h-[34rem] md:h-[36rem]"><Image src="/about/naqi-ejaz-final.webp" alt={c.founderAlt} fill sizes="(max-width: 768px) 100vw, 50vw" quality={90} className="object-contain object-bottom" /></Reveal>
     </section>
 
     <section className="container-page py-12 md:py-16">

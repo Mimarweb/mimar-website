@@ -49,7 +49,7 @@ export const legacyServicePages = {
     keywords: ["TV commercials", "real estate advertisements", "real estate showreels", "DVC", "video commercials"],
     title: "TV Commercials and Advertisements",
     tagline: "Let’s build your brand identity",
-    hero: { type: "video", src: mediaUrl("/services/animations.mp4"), poster: "/services/animations-poster.jpg" },
+    hero: { type: "video", src: mediaUrl("/services/animations.mp4"), poster: "/video-posters/animations.webp" },
     intro: [
       "We create TV commercials to promote our clients’ projects. Video editing experts at MIMAR seamlessly combine live footage and images with 3D rendered scenes.",
       "These video commercials use emotions, storytelling, and visuals to leave deep impressions on viewers.",

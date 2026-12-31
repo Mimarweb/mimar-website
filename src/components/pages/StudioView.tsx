@@ -9,7 +9,8 @@ import FilmFrame from "@/components/studio/FilmFrame";
 import { Pic } from "@/components/about/about-data";
 import { getInstagramPosts } from "@/lib/instagram";
 import { jsonLdScript } from "@/lib/seo";
-import { mediaUrl } from "@/lib/media";
+import VideoSources from "@/components/ui/VideoSources";
+import { mediaUrl, videoPoster } from "@/lib/media";
 import { siteConfig } from "@/lib/site-config";
 import { siteUrl } from "@/lib/site-url";
 import { arClass, localizedBreadcrumb } from "@/lib/page-helpers";
@@ -96,12 +97,12 @@ export default async function StudioView({ lang = "en" }: { lang?: Locale }) {
 
       {/* Hero: the same as /about-us. Full-screen film, side gradient, big uppercase title at the left. */}
       <header className="relative h-[100svh] min-h-[32rem] overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
-        <video autoPlay muted loop playsInline preload="metadata" poster="/about/studio/studio-hero-poster.jpg" aria-label={c.heroVideoLabel} className="absolute inset-0 h-full w-full object-cover">
+        <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(mediaUrl("/about/studio/studio-hero.mp4"))} aria-label={c.heroVideoLabel} className="absolute inset-0 h-full w-full object-cover">
           {/* Team drone film from the old site's careers page. Both cuts come from the original 4K film: Full HD
               (8.6 MB) for larger screens, 720p (4.6 MB) for phones; the browser takes the first <source> whose media
               query matches. Videos live on the media host, never in public/ (SEO_MIGRATION.md point 51). */}
-          <source src={mediaUrl("/about/studio/studio-hero-1080.mp4")} type="video/mp4" media="(min-width: 768px)" />
-          <source src={mediaUrl("/about/studio/studio-hero.mp4")} type="video/mp4" />
+          <VideoSources src={mediaUrl("/about/studio/studio-hero-1080.mp4")} media="(min-width: 768px)" />
+          <VideoSources src={mediaUrl("/about/studio/studio-hero.mp4")} />
         </video>
         <div className={`absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative flex h-full items-end pb-14 pt-32 md:pb-16">

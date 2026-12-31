@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "@/components/ui/Link";
 import Reveal from "@/components/ui/Reveal";
+import VideoSources from "@/components/ui/VideoSources";
+import { videoPoster } from "@/lib/media";
 import type { ServiceCard } from "@/lib/service-cards";
 import { localeHref, type Locale } from "@/i18n/config";
 import Num from "@/i18n/Num";
@@ -28,8 +30,8 @@ export default function ServiceCards({
             <article className="grid gap-8 border-b border-line py-12 md:grid-cols-12 md:items-center md:gap-12 md:py-16">
               <div className={`motion-media relative aspect-[16/10] overflow-hidden bg-ink/5 md:col-span-5 ${index % 2 === 1 ? "md:order-2" : ""}`}>
                 {card.mediaType === "video" ? (
-                  <video autoPlay muted loop playsInline preload="none" poster="/services/animations-poster.jpg" className="h-full w-full object-cover" aria-label={ar ? "رسوم معمارية متحركة من استوديوهات معمار" : "Architectural animation by Mimar Studios"}>
-                    <source src={card.media} type="video/mp4" />
+                  <video autoPlay muted loop playsInline preload="none" poster={videoPoster(card.media)} className="h-full w-full object-cover" aria-label={ar ? "رسوم معمارية متحركة من استوديوهات معمار" : "Architectural animation by Mimar Studios"}>
+                    <VideoSources src={card.media} />
                   </video>
                 ) : (
                   <Image src={card.media} alt={ar ? `${card.title} من استوديوهات معمار` : `${card.title} by Mimar Studios`} fill unoptimized sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />

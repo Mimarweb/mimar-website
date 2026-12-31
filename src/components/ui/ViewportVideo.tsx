@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import VideoSources from "@/components/ui/VideoSources";
 
 export default function ViewportVideo({
   src,
@@ -65,7 +66,7 @@ export default function ViewportVideo({
       aria-label={label}
       className={className}
     >
-      {shouldLoad && <source src={src} type="video/mp4" />}
+      {shouldLoad && <VideoSources src={src} />}
     </video>
   );
 }

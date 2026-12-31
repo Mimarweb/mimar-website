@@ -37,7 +37,7 @@ const marketingCollateral = brandingMarketingSubServicePath("branding", "marketi
 const prints = servicePath("interactive-prints");
 const flipbook = (code: string) => `https://online.fliphtml5.com/lutjp/${code}/`;
 const media = (folder: string, name: string) => `/service-media/branding/${folder}/${name}.webp`;
-const cover = (name: string) => `/service-media/branding/flipbook-covers/${name}.jpg`;
+const cover = (name: string) => `/service-media/branding/flipbook-covers/${name}.webp`;
 
 /** Project cards: the picture and the flipbook it opens. */
 const work = {

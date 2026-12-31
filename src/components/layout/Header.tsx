@@ -135,7 +135,7 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
                 className="absolute inset-0 block"
               >
                 <Image
-                  src="/logos/white.png"
+                  src="/logos/white.webp"
                   alt={lang === "ar" ? "شعار استوديوهات معمار" : "Mimar Studios logo"}
                   fill
                   priority={isHome}
@@ -143,7 +143,7 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
                   className={`object-contain transition-opacity duration-500 ${dark ? "opacity-0" : "opacity-100"}`}
                 />
                 <Image
-                  src="/logos/black.png"
+                  src="/logos/black.webp"
                   alt={lang === "ar" ? "شعار استوديوهات معمار" : "Mimar Studios logo"}
                   fill
                   // The logo every page but the home page opens with. It was lazy-loaded, and browsers time it

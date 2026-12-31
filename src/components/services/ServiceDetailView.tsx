@@ -1,4 +1,6 @@
 import Image from "next/image";
+import VideoSources from "@/components/ui/VideoSources";
+import { videoPoster } from "@/lib/media";
 import Link from "@/components/ui/Link";
 import HeroReveal from "@/components/ui/HeroReveal";
 import PhoneCrop from "@/components/ui/PhoneCrop";
@@ -95,8 +97,8 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
 
       <section className="relative flex h-[100svh] min-h-[32rem] items-end overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
         {detail.heroType === "video" ? (
-          <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" aria-hidden="true">
-            <source src={detail.hero} type="video/mp4" />
+          <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(detail.hero)} className="absolute inset-0 h-full w-full object-cover" aria-hidden="true">
+            <VideoSources src={detail.hero} />
           </video>
         ) : (
           <PhoneCrop src={detail.hero}>
@@ -173,7 +175,7 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
               {detail.featuredMedia.map((media, index) => (
                 <Reveal key={`${media.title}-${index}`} delay={index * 0.05}>
                   <div className="relative aspect-video overflow-hidden bg-ink text-paper">
-                    {media.type === "video" && <video controls playsInline preload="metadata" poster={media.poster} className="h-full w-full object-cover"><source src={media.src} type="video/mp4" /></video>}
+                    {media.type === "video" && <video controls playsInline preload="metadata" poster={media.poster ?? videoPoster(media.src)} className="h-full w-full object-cover"><VideoSources src={media.src} /></video>}
                     {media.type === "youtube" && <iframe src={media.src} title={media.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="h-full w-full border-0" />}
                     {media.type === "drive" && <DriveVideo src={media.src} title={media.title} />}
                     {media.type === "placeholder" && <div className="flex h-full flex-col items-center justify-center px-8 text-center"><p className="eyebrow text-paper/55">{dict.common.videoPlaceholder}</p><p className="mt-4 text-xl">{media.title}</p><p className="mt-3 max-w-md text-sm text-paper/60">{media.note}</p></div>}
@@ -374,8 +376,8 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
       {nextService && (
         <Link href={localeHref(lang, servicePath(nextService.slug))} className="group relative block min-h-[16rem] overflow-hidden bg-ink text-paper md:min-h-[20rem]">
           {nextService.heroType === "video" ? (
-            <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-[1.02]" aria-hidden="true">
-              <source src={nextService.hero} type="video/mp4" />
+            <video autoPlay muted loop playsInline preload="metadata" poster={videoPoster(nextService.hero)} className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-[1.02]" aria-hidden="true">
+              <VideoSources src={nextService.hero} />
             </video>
           ) : (
             <Image src={nextService.hero} alt={serviceImageAlt(nextService.slug, nextService.title, lang)} fill unoptimized sizes="100vw" className="object-cover opacity-30 transition-transform duration-700 group-hover:scale-[1.02]" />

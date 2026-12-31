@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { isRtl, localizeDigits, type Locale } from "@/i18n/config";
 import { mediaUi } from "@/lib/ar/media-ui";
+import VideoSources from "@/components/ui/VideoSources";
+import { videoPoster } from "@/lib/media";
 
 export type MediaSlide = {
   image: string;
@@ -106,13 +108,15 @@ export default function MediaSlider({ slides, title, altBase, lang = "en" }: { s
           </button>
           <video
             key={current.video}
-            src={current.video}
+            poster={videoPoster(current.video)}
             controls
             autoPlay
             playsInline
             onClick={(e) => e.stopPropagation()}
             className="max-h-[85vh] max-w-full"
-          />
+          >
+            <VideoSources src={current.video} />
+          </video>
         </div>
       )}
     </div>

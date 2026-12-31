@@ -110,7 +110,7 @@ export const blogCategories: BlogCategory[] = [
     seoTitle: "Architecture Articles | Mimar Studios",
     metaDescription: "In our architecture articles, we cover and meet consumer demands, help them design living spaces, and illustrate creativity.",
     description: "Our architecture articles cover design ideas, living spaces and creative approaches to the built environment.",
-    image: "/services/architectural-design/hero.jpg",
+    image: "/services/architectural-design/hero.webp",
     articlePaths: [
       "/blog/ai-architecture-rendering",
       "/blog/visualizing-architecture",

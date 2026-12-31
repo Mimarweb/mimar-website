@@ -32,12 +32,12 @@ const smartHome = servicePath("smart-home");
 
 /** Live tour cards. Static Pano2VR exports open as they are; the Pandamart page has an Arabic twin. */
 const tourLinks = {
-  hmr: { href: "/tours/hmr/penthouse", image: "/tours/hmr/penthouse/penthouse-lounge.jpg" },
-  the360: { href: "/tours/the360residences/one-bed", image: "/tours/the360residences/one-bed/preview.jpg" },
-  aurum: { href: "/tours/aurumone/2-bed-apartment", image: "/tours/aurumone/2-bed-apartment/preview.jpg" },
-  pandamart: { href: "/tours/pandamart", image: "/projects/foodpanda-pandamart/pandamart-game-tour-poster.jpg", page: true },
-  gardenia: { href: "/gardenialivings-onebed", image: "/tours/gardenialivings/onebed/preview.jpg" },
-  ud: { href: "/ud-courtyard-type-d", image: "/tours/ud-courtyard/type-d/preview.jpg" },
+  hmr: { href: "/tours/hmr/penthouse", image: "/tours/hmr/penthouse/penthouse-lounge.webp" },
+  the360: { href: "/tours/the360residences/one-bed", image: "/tours/the360residences/one-bed/preview.webp" },
+  aurum: { href: "/tours/aurumone/2-bed-apartment", image: "/tours/aurumone/2-bed-apartment/preview.webp" },
+  pandamart: { href: "/tours/pandamart", image: "/projects/foodpanda-pandamart/pandamart-game-tour-poster.webp", page: true },
+  gardenia: { href: "/gardenialivings-onebed", image: "/tours/gardenialivings/onebed/preview.webp" },
+  ud: { href: "/ud-courtyard-type-d", image: "/tours/ud-courtyard/type-d/preview.webp" },
 };
 
 const en: CoreServiceCopy = {
