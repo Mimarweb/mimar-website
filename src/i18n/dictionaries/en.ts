@@ -264,6 +264,8 @@ const en = {
     open: "Contact options",
     close: "Close contact options",
     whatsapp: "WhatsApp us",
+    /** {phone} is the Pakistan mobile, the same number as WhatsApp. */
+    call: "Call {phone}",
     whatsappMessage: "Hello Mimar Studios, I'd like to ask about a project. (Sent from {page})",
     book: "Book an appointment",
     email: "Email us",
@@ -273,7 +275,7 @@ const en = {
     assistantTitle: "Mimar AI agent",
     assistantIntro: "Tell us what you have and what you need, or pick an option below.",
     assistantNote: "Answers are written by AI and can be wrong.",
-    assistantPlaceholder: "Type what you have and need…",
+    assistantPlaceholder: "Type your message…",
     assistantSend: "Send",
     assistantThinking: "Thinking…",
     assistantError: "The AI agent is unavailable right now. Please try WhatsApp or email.",

@@ -77,7 +77,8 @@ export default function Hero({ lang = "en" }: { lang?: Locale }) {
         />
       )}
 
-      <div className={lang === "ar" ? "container-page relative z-10 flex h-full flex-col items-center justify-end gap-4 pb-14 text-center md:gap-5 md:pb-14" : "container-page relative z-10 flex h-full items-end justify-center pb-14 text-center md:pb-14"}>
+      <div className={lang === "ar" ? "container-page relative z-10 flex h-full flex-col items-center justify-end gap-4 pb-24 text-center md:gap-5 md:pb-14" : "container-page relative z-10 flex h-full items-end justify-center pb-24 text-center md:pb-14"}>
+        {/* On phones the bottom space (pb-24) keeps the text above the two corner contact buttons. */}
         {/* The H1 must carry real text, not only an image alt (SEO review 4 Nov 2026: crawlers and audit tools
             read it as empty). The "MIMAR STUDIOS" wordmark image is decorative here: in English the studio name
             it shows is repeated as screen-reader text, in Arabic it is the visible line under it. The English

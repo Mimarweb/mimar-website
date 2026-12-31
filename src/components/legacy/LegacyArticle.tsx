@@ -191,14 +191,15 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
 
       <div className="container-page mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
         <aside className="hidden lg:block">
-          <div className="sticky top-28 grid max-h-[calc(100vh-8rem)] gap-8 overflow-y-auto">
+          {/* Ends above the corner contact button; a long list scrolls and the quote box stays in view. */}
+          <div className="sticky top-28 flex max-h-[calc(100vh-13.5rem)] flex-col gap-8">
             {sections.length > 0 && (
-              <nav aria-label={copy.inThisArticle}>
+              <nav aria-label={copy.inThisArticle} className="min-h-24 overflow-y-auto [scrollbar-width:thin]">
                 <p className="eyebrow mb-4 text-muted">{copy.inThisArticle}</p>
                 {sectionList}
               </nav>
             )}
-            {quoteBox("article-sidebar")}
+            {quoteBox("article-sidebar", "shrink-0")}
           </div>
         </aside>
 

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* The corner chat (src/components/contact-fab): a floating panel where there is room for it above its
+   button, otherwise the full width of the screen. `screen-short` is a phone held sideways. */
+@custom-variant chat-float (@media (min-width: 48rem) and (min-height: 36rem));
+@custom-variant screen-short (@media (max-height: 26rem));
+
 :root {
   /* Core palette - pulled from Figma (hero node 16:3616, portfolio node 16:3638).
      Named distinctly from the @theme tokens below: giving a @theme entry the
