@@ -257,10 +257,6 @@ const en = {
   },
   /** The round contact button in the bottom corner and its AI chat. */
   contactFab: {
-    /** The bar along the bottom of a phone screen (PhoneContactBar.tsx). */
-    barLabel: "Contact us",
-    barWhatsapp: "WhatsApp",
-    barQuote: "Get a quote",
     open: "Contact options",
     close: "Close contact options",
     whatsapp: "WhatsApp us",

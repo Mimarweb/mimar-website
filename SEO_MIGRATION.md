@@ -300,7 +300,7 @@ Last updated: 28 Sep 2026.
     - **Contact:** phones show the still poster and no longer download the 2.1 MB film.
     - No page text, URL or metadata changed.
 
-82. **WhatsApp and quote bar on phones (31 Dec 2026, from the 30 Dec SEO report, U3 and U4; owner asked for it).** Below 768 px, once the visitor has scrolled past most of the first screen, a bar along the bottom offers WhatsApp and "Get a quote" (`src/components/contact-fab/PhoneContactBar.tsx`, shown by `FloatingContact`). The round contact button sits in the same row and still has booking, email and the AI agent.
+82. **WhatsApp and quote bar on phones (31 Dec 2026, from the 30 Dec SEO report, U3 and U4; owner asked for it; removed the same day at the owner's request, see point 87).** Below 768 px, once the visitor has scrolled past most of the first screen, a bar along the bottom offers WhatsApp and "Get a quote" (`src/components/contact-fab/PhoneContactBar.tsx`, shown by `FloatingContact`). The round contact button sits in the same row and still has booking, email and the AI agent.
     - Never on the first screen: the home hero has no CTA (owner rule), and the other heroes have a quote button of their own. Hidden while someone types in a form or has the chat open, and not on the booking, proposal and careers pages.
     - WhatsApp sends `contact_fab_whatsapp` with `place: "phone-bar"`; the quote button opens the pop-up with the source `phone-bar`. The existing Tag Manager trigger covers both. The words are `data-nosnippet`, like the header's.
     - Desktop and tablets are unchanged.
@@ -318,8 +318,10 @@ Last updated: 28 Sep 2026.
 85. **Shorter services showcase on phones (31 Dec 2026, owner request).** Below 768 px `ServicesPreview` (home and region pages, both languages) was three screens of scrolling. It is now one screen: the first five services and a "Go to all services" button to `/services/`. The other six links stay in the HTML, hidden by CSS, so point 38's rule of 11 links in the server HTML still holds. Tablets and desktop are unchanged.
 
 86. **Corner contact buttons split in two (31 Dec 2026, owner request; replaces the single corner button of points 43 and 82).** Start side: contact options (WhatsApp, Call on the Pakistan mobile, Book an appointment, Email us). End side: the AI agent chat, with a brand-colour header, its opening options above the text field, and the full screen width on phones. Mirrored in Arabic.
-    - Both show from the first screen on every page, the home page hero included (owner decision; its text sits 40px higher on phones to clear them). The phone bar of point 82 still waits for the first screen to pass and now sits between the two buttons.
+    - Both show from the first screen on every page, the home page hero included (owner decision; its text sits 40px higher on phones to clear them).
     - To keep the buttons off existing links, the footer has more space at the bottom and the article sidebar ends above the button (its list scrolls when long). No page copy, title, meta or URL changed.
+
+87. **Phone bar removed (31 Dec 2026, owner request).** The WhatsApp and "Get a quote" bar of point 82 is gone: on phones only the two round corner buttons of point 86 show, unchanged from the top of the page to the bottom. WhatsApp is in the contact button's menu and "Get a quote" is in the header. The `phone-bar` source no longer appears in new Analytics events or leads.
 
 ## 1. Context
 
