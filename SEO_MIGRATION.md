@@ -317,6 +317,10 @@ Last updated: 28 Sep 2026.
 
 85. **Shorter services showcase on phones (31 Dec 2026, owner request).** Below 768 px `ServicesPreview` (home and region pages, both languages) was three screens of scrolling. It is now one screen: the first five services and a "Go to all services" button to `/services/`. The other six links stay in the HTML, hidden by CSS, so point 38's rule of 11 links in the server HTML still holds. Tablets and desktop are unchanged.
 
+86. **Corner contact buttons split in two (31 Dec 2026, owner request; replaces the single corner button of points 43 and 82).** Start side: contact options (WhatsApp, Call on the Pakistan mobile, Book an appointment, Email us). End side: the AI agent chat, with a brand-colour header, its opening options above the text field, and the full screen width on phones. Mirrored in Arabic.
+    - Both show from the first screen on every page, the home page hero included (owner decision; its text sits 40px higher on phones to clear them). The phone bar of point 82 still waits for the first screen to pass and now sits between the two buttons.
+    - To keep the buttons off existing links, the footer has more space at the bottom and the article sidebar ends above the button (its list scrolls when long). No page copy, title, meta or URL changed.
+
 ## 1. Context
 
 | Item | Value |

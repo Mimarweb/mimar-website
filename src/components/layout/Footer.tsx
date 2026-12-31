@@ -174,7 +174,8 @@ export default function Footer({ lang = "en", dict = getDictionary(lang) }: { la
             ))}
           </ul>
         </nav>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4">
+        {/* The bottom space keeps the corner contact buttons off the legal links (FloatingContact adds its own on phones). */}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-4 md:pb-16">
           <p className="eyebrow text-muted-inverse">
             {dict.footer.rightsReserved} {localizeDigits(new Date().getFullYear(), lang)}
           </p>

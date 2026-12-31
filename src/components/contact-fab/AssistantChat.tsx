@@ -88,13 +88,14 @@ function withAnswer(chat: ChatState, answer: AgentAnswer & { reply: string }): C
 }
 
 /**
- * The chat panel above the corner button. Two ways through it, which mix freely:
+ * The chat panel above its corner button (full width at the bottom of the screen on a phone). Two ways through it, which mix freely:
  * - Buttons: service group, service, two follow-up questions, summary. All fixed text from
  *   src/lib/chat-flow.ts, so they are instant and never reach the AI.
  * - Typing: /api/assistant (Gemini, the same key as the blog) answers, works out which service fits
  *   and asks for what is missing.
  * Either way the quote form and WhatsApp open with what the visitor said already filled in, and the
- * team can be reached from every step.
+ * team can be reached from every step. The opening options sit above the text field; later ones sit
+ * under the message they answer.
  *
  * The conversation lives in FloatingContact, so closing the panel or opening the quote form keeps it;
  * leaving or reloading the site ends it. Nothing is stored. Replies are plain text, never HTML.
@@ -254,7 +255,6 @@ export default function AssistantChat({
             >
               {t(chatUi.helpMeChoose)}
             </Option>
-            <Option onClick={talkToTeam}>{t(chatUi.talk)}</Option>
           </>
         );
       case "group":
@@ -387,18 +387,18 @@ export default function AssistantChat({
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}
-      className="flex h-[min(34rem,calc(100svh-7.5rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden border border-line bg-paper text-ink outline-none shadow-[0_16px_48px_rgba(14,15,18,.18)]"
+      className="fixed inset-x-3 bottom-3 z-40 flex h-[min(38rem,calc(100svh-6rem))] screen-short:h-[calc(100svh-4.5rem)] flex-col overflow-hidden rounded-3xl bg-paper text-ink outline-none shadow-[0_16px_48px_rgba(14,15,18,.24)] chat-float:inset-x-auto chat-float:bottom-24 chat-float:end-7 chat-float:h-[min(38rem,calc(100svh-11.25rem))] chat-float:w-[25rem]"
     >
-      <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+      <header className="flex shrink-0 items-center justify-between gap-3 bg-accent py-3 screen-short:py-1 pe-3 ps-5 text-paper">
         <div>
-          <p className="text-sm font-medium">{dict.assistantTitle}</p>
-          <p className="text-[11px] text-muted">{dict.assistantNote}</p>
+          <p className="text-base font-medium">{dict.assistantTitle}</p>
+          <p className="text-xs">{dict.assistantNote}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label={dict.assistantClose}
-          className="flex size-9 items-center justify-center text-ink transition-colors hover:text-accent"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-paper/15 focus-visible:outline-2 focus-visible:outline-paper"
         >
           <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
             <path d="M2 2 14 14M14 2 2 14" />
@@ -406,12 +406,12 @@ export default function AssistantChat({
         </button>
       </header>
 
-      <div ref={list} className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
+      <div ref={list} className="flex min-h-20 screen-short:min-h-14 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-ink/[.05] px-4 py-4" aria-live="polite">
         <Bubble role="assistant" text={dict.assistantIntro} />
         {turns.map((turn, index) => (
           <Bubble key={index} role={turn.role} text={turn.text} />
         ))}
-        {!busy && <div className="flex flex-wrap gap-2">{options()}</div>}
+        {!busy && step.kind !== "start" && <div className="flex flex-wrap gap-2">{options()}</div>}
         {busy && <p className="text-xs text-muted">{dict.assistantThinking}</p>}
         {error && (
           <p role="alert" className="text-xs text-red-600">
@@ -420,8 +420,15 @@ export default function AssistantChat({
         )}
       </div>
 
-      <div className="border-t border-line px-4 pb-4 pt-3">
-        <div className="mb-2 flex flex-wrap items-center gap-x-4">
+      {step.kind === "start" && (
+        // Kept in place while an answer is on its way, so the text field doesn't jump.
+        <div inert={busy} className={`flex min-h-12 flex-wrap gap-2 overflow-y-auto px-4 pt-3 transition-opacity ${busy ? "opacity-40" : ""}`}>
+          {options()}
+        </div>
+      )}
+
+      <div className="shrink-0 px-4 pb-4 pt-2 screen-short:pb-2 screen-short:pt-0">
+        <div className="mb-2 screen-short:mb-0 flex flex-wrap items-center gap-x-4">
           <FooterButton onClick={getQuote}>
             {dict.assistantQuote} {rtl ? "←" : "→"}
           </FooterButton>
@@ -432,7 +439,8 @@ export default function AssistantChat({
             </FooterButton>
           )}
         </div>
-        <form onSubmit={onSubmit} className="flex items-end gap-2">
+        <form onSubmit={onSubmit} className="flex items-center gap-2">
+          {/* 16px text on phones: iOS zooms the page in on any smaller field. */}
           <textarea
             ref={field}
             value={draft}
@@ -447,14 +455,17 @@ export default function AssistantChat({
             disabled={full}
             placeholder={full ? dict.assistantLimit : dict.assistantPlaceholder}
             aria-label={dict.assistantPlaceholder}
-            className="max-h-28 min-h-10 flex-1 resize-none border-b border-line bg-transparent py-2 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
+            className="h-12 min-w-0 flex-1 resize-none rounded-3xl border border-line bg-transparent px-5 py-[.7rem] text-base leading-normal outline-none transition-colors scrollbar-none placeholder:text-muted md:text-sm md:leading-[1.6]"
           />
           <button
             type="submit"
             disabled={busy || full || !draft.trim()}
-            className="h-10 shrink-0 rounded-full bg-ink px-4 text-xs font-medium uppercase tracking-wide text-paper transition-opacity disabled:opacity-40 rtl:tracking-normal"
+            aria-label={dict.assistantSend}
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-paper transition-[opacity,background-color] hover:bg-ink disabled:opacity-40 disabled:hover:bg-accent"
           >
-            {dict.assistantSend}
+            <svg viewBox="0 0 24 24" className="size-5 rtl:-scale-x-100" fill="currentColor" aria-hidden>
+              <path d="M3.6 4.3 21 12 3.6 19.7l2.6-6.4L14 12l-7.8-1.3z" />
+            </svg>
           </button>
         </form>
       </div>
@@ -468,8 +479,8 @@ function Bubble({ role, text }: ChatTurn) {
     <p
       dir="auto"
       data-mine={mine || undefined}
-      className={`max-w-[85%] whitespace-pre-wrap break-words px-3.5 py-2.5 text-sm leading-relaxed ${
-        mine ? "self-end bg-ink text-paper" : "self-start bg-ink/[.05] text-ink"
+      className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+        mine ? "self-end rounded-ee-sm bg-ink text-paper" : "self-start rounded-es-sm bg-paper text-ink"
       }`}
     >
       {text}
