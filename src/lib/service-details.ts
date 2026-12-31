@@ -190,9 +190,9 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     showProjects: false,
     faqs: [
       ["What is a VR 360 tour?", "A VR 360 tour lets a buyer look around a property that may not be built yet. We model the rooms in 3D, and the visitor explores them at real scale in a headset or as 360° views on a screen. The HMR tours on this page are live examples you can open now."],
-      ["Do we need to buy headsets?", "Headsets can be supplied or configured on demand, and we can also work with existing compatible hardware."], ["Is VR worth it for a small scheme?", "A focused set of key spaces can be more useful than a full building."], ["Can several people join at once?", "Multi-user review sessions are available where the brief needs them."],
+      ["Do we need to buy headsets?", "Headsets can be supplied or configured on demand, and we can also work with existing compatible hardware."], ["Is VR worth it for a small scheme?", "A focused set of key spaces can be more useful than a full building. Our article on [virtual reality in real estate](/vr-real-estate/virtual-reality-in-real-estate) shows what buyers and developers use it for."], ["Can several people join at once?", "Multi-user review sessions are available where the brief needs them."],
       ["What do you need from us to start?", "Floor plans, elevations or a 3D model if you have one, and references for the finishes and furniture. We then agree which rooms to build, the route between them and any interactions, such as changing a material."],
-      ["What is the difference between a VR tour and a web tour?", "A VR tour is built for headsets and works best in a sales suite or a design review. A web tour opens from a link in a phone or computer browser. Many projects use both, made from the same 3D model."],
+      ["What is the difference between a VR tour and a web tour?", "A VR tour is built for headsets and works best in a sales suite or a design review. A web tour opens from a link in a phone or computer browser. Many projects use both, made from the same 3D model. If you are also considering film, read [how to choose between 360 video and an interactive tour](/blog/choose-between-360-video-interactive-virtual-tour-real-estate-format)."],
     ],
     next: "web-tours",
   },
@@ -216,10 +216,10 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     projects: ["the-garden-residences", "abuja"],
     showProjects: false,
     faqs: [
-      ["What is a web tour?", "A web tour is a set of linked 360° views that opens in a browser from a link, with no app to install. Visitors move from room to room, tap hotspots for details and switch finishes where the project needs it. You can send the link by message or email, or place it on the project website."],
+      ["What is a web tour?", "A web tour is a set of linked 360° views that opens in a browser from a link, with no app to install. Visitors move from room to room, tap hotspots for details and switch finishes where the project needs it. You can send the link by message or email, or place it on the project website. To see when still images are enough, read [360 virtual tours vs static renders](/blog/360-virtual-tours-vs-static-renders-which-engages-real-estate-buyers)."],
       ["Can it be embedded in our CMS?", "Yes. It embeds like a video and works with common CMS platforms."], ["Does it work on older phones?", "It progressively adapts image quality to the device and connection."], ["Can we update it later?", "Yes. The experience can be updated after launch."],
       ["What do you need from us to start?", "The layout, and references for materials and furniture. We build the 3D model first and you approve it. Then we render the panoramas and add the navigation, hotspots and your interface styling."],
-      ["Can we see how people use the tour?", "Yes. The tour is published with analytics, so you can follow how visitors use it after launch and decide what to update."],
+      ["Can we see how people use the tour?", "Yes. The tour is published with analytics, so you can follow how visitors use it after launch and decide what to update. Our guide to [360 video and interactive tours](/blog/choose-between-360-video-interactive-virtual-tour-real-estate-format) covers which format suits a sales gallery and which suits a remote campaign."],
     ],
     next: "dual-screen-navigator",
   },
@@ -305,7 +305,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     faqs: [
       ["What is a virtual smart home?", "It is an interactive 3D version of the home where buyers can try the automation before the property is built. They dim the lights, close the blinds, change the climate settings and run scenes, and the room responds as they watch."],
       ["What equipment do we need?", "We provide recommendations; normally the setup uses compatible headsets and computer systems."], ["Can it match our automation brand?", "Yes. Controls and terminology can match the specified ecosystem."], ["Can we add custom interactions and panels?", "Yes. Interactions and control panels can be customized according to the requirement."],
-      ["Where can buyers use it?", "On a kiosk in your showroom, on a tablet or in a headset. We install the build and test it on the system you plan to use."],
+      ["Where can buyers use it?", "On a kiosk in your showroom, on a tablet or in a headset. We install the build and test it on the system you plan to use. For more ways to use a headset in property sales, read about [virtual reality in real estate](/vr-real-estate/virtual-reality-in-real-estate)."],
     ],
     next: "branding",
   },
@@ -335,7 +335,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     projects: [],
     faqs: [
       ["What is real estate branding?", "Real estate branding is the name, logo, visual identity and message that make a developer or a project recognisable to buyers. Our branding services for real estate cover brand strategy and a naming direction, the logo and visual identity, brand guidelines, corporate stationery, and marketing collateral such as brochures, hoardings, billboards, invitations and other promotional materials. We can also manage the printing."],
-      ["Can you create a brand identity from scratch?", "Yes. We can develop the strategy, naming direction, visual identity and full brand guidelines for a company or for a single project, as we did for the brand manuals of Olivia Residences and Aark Residences."],
+      ["Can you create a brand identity from scratch?", "Yes. We can develop the strategy, naming direction, visual identity and full brand guidelines for a company or for a single project, as we did for the brand manuals of Olivia Residences and Aark Residences. Our article on brand vs company explains how the two differ."],
       ["Can you refresh an existing property brand?", "Yes. We can keep what people already recognise and improve the identity so it stays cohesive across digital and printed applications."],
       ["Can you arrange printing as well?", "Yes. We manage printing and production for approved stationery, brochures, packaging and other brand collateral."],
       ["How much do real estate branding services cost?", "It depends on the scope: a logo and stationery, a full brand identity with a brand manual, or a launch set with brochures and hoardings. Tell us what the project needs and we will reply with a quote."],

@@ -30,6 +30,7 @@ import { threeDVisualizationSubServicePath } from "@/lib/three-d-visualization-s
  */
 
 const brandTrustArticle = "/blog/real-estate-developer-brand-identity-building-buyer-trust-for-off-plan-launches";
+const brandVsCompanyArticle = "/blog/brand-vs-company";
 const collateral = brandingMarketingSubServicePath("branding", "branding-collateral");
 const stationery = brandingMarketingSubServicePath("branding", "stationery");
 const marketingCollateral = brandingMarketingSubServicePath("branding", "marketing-collateral");
@@ -122,7 +123,10 @@ const en: CoreServiceCopy = {
       { text: "corporate stationery", href: stationery },
       { text: "marketing collateral", href: marketingCollateral },
     ],
-    1: [{ text: "Aark Residences", href: "/projects/aark-residences" }],
+    1: [
+      { text: "Aark Residences", href: "/projects/aark-residences" },
+      { text: "brand vs company", href: brandVsCompanyArticle },
+    ],
   },
 };
 
@@ -196,7 +200,10 @@ const ar: CoreServiceCopy = {
       { text: "القرطاسية المؤسسية", href: stationery },
       { text: "المواد التسويقية", href: marketingCollateral },
     ],
-    1: [{ text: "آرك ريزيدنسز", href: "/projects/aark-residences" }],
+    1: [
+      { text: "آرك ريزيدنسز", href: "/projects/aark-residences" },
+      { text: "العلامة التجارية مقابل الشركة", href: brandVsCompanyArticle },
+    ],
   },
 };
 

@@ -305,6 +305,12 @@ Last updated: 28 Sep 2026.
     - WhatsApp sends `contact_fab_whatsapp` with `place: "phone-bar"`; the quote button opens the pop-up with the source `phone-bar`. The existing Tag Manager trigger covers both. The words are `data-nosnippet`, like the header's.
     - Desktop and tablets are unchanged.
 
+83. **Links to the 12 articles Google has not indexed (31 Dec 2026, from the 30 Dec SEO report; owner approved for a local build).** The report lists seven English and five Arabic articles (eight topics) that almost no service page linked to. One sentence with a link was added to existing answers and text, in both languages; nothing was removed and no title, description or heading changed.
+    - VR 360 Tours, Web Tours, Virtual Smart Home and 3D Views: 360 video or interactive tour, 360 tours vs static renders, virtual reality in real estate.
+    - Branding, Branding Collateral, Stationery and Marketing Collateral: brand vs company, developer brand identity. Digital Marketing and Social Media Marketing: cross-border marketing in the Gulf.
+    - Meta: virtual reality in real estate and the two metaverse articles (virtual land, NFT), which no service page fits.
+    - The questions on the service pages and the text on the 3D sub-pages can now carry `[words](/path)` links; the FAQ JSON-LD gets the plain words.
+
 ## 1. Context
 
 | Item | Value |

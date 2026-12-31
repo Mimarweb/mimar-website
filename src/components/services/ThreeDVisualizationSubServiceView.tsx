@@ -10,6 +10,7 @@ import {
   subServiceJsonLd,
 } from "@/components/services/shared";
 import DriveVideo from "@/components/ui/DriveVideo";
+import { linkedText } from "@/components/ui/LinkedText";
 import MediaSlider from "@/components/ui/MediaSlider";
 import RegionLinks from "@/components/regions/RegionLinks";
 import PhoneCrop from "@/components/ui/PhoneCrop";
@@ -82,7 +83,7 @@ export default function ThreeDVisualizationSubServiceView({ service: baseService
                 <div className="mt-8">
                   {section.body.map((paragraph, index) => (
                     <Reveal key={paragraph} delay={0.05 + index * 0.05}>
-                      <p className={index === 0 ? leadClass(lang, { gap: false }) : "section-body mt-6 text-lg"}>{paragraph}</p>
+                      <p className={index === 0 ? leadClass(lang, { gap: false }) : "section-body mt-6 text-lg"}>{linkedText(paragraph, lang)}</p>
                     </Reveal>
                   ))}
                   {/* Link up to the core page with the words it targets, as on the architectural sub-pages (10 Dec 2026). */}

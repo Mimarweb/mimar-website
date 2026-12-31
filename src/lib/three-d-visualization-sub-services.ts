@@ -83,6 +83,7 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
           "You send floor plans, elevations or CAD files, the materials you have in mind and any reference images.",
           "We build the 3D model and set up the cameras in grey, so you approve the angles and the light before detail is added. Then materials, furniture, landscape and lighting go in, and you mark up a draft image with any changes.",
           "After post-production you receive high-resolution files for print and screen.",
+          "Not sure whether still images are enough for your launch? Read [360 virtual tours vs static renders](/blog/360-virtual-tours-vs-static-renders-which-engages-real-estate-buyers).",
         ],
         projects: [],
       },

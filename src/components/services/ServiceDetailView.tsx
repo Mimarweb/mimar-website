@@ -4,6 +4,7 @@ import HeroReveal from "@/components/ui/HeroReveal";
 import PhoneCrop from "@/components/ui/PhoneCrop";
 import Reveal from "@/components/ui/Reveal";
 import DriveVideo from "@/components/ui/DriveVideo";
+import { linkedText } from "@/components/ui/LinkedText";
 import { faqJsonLd, jsonLdScript, serviceJsonLd } from "@/lib/seo";
 import { getServiceCards } from "@/lib/service-cards";
 import { interactiveServicesSlug, interactiveSubServiceSlugs, serviceDetails, servicePath, type ServiceDetail } from "@/lib/service-details";
@@ -361,7 +362,7 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
                 <span className="text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="section-body max-w-2xl pt-5">
-                {rich?.faqLinks[index] ? <LinkedAnswer lang={lang} text={answer} links={rich.faqLinks[index]} /> : answer}
+                {rich?.faqLinks[index] ? <LinkedAnswer lang={lang} text={answer} links={rich.faqLinks[index]} /> : linkedText(answer, lang)}
               </p>
             </details>
           ))}
