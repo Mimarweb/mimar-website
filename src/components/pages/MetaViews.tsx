@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/ui/Link";
+import { linkedText } from "@/components/ui/LinkedText";
 import ContactCta from "@/components/sections/ContactCta";
 import { jsonLdScript } from "@/lib/seo";
 import { arClass, externalArrow, localizedBreadcrumb } from "@/lib/page-helpers";
@@ -79,7 +80,7 @@ export function MetaView({ lang = "en" }: { lang?: Locale }) {
         <p className="eyebrow text-muted">{c.portfolioEyebrow}</p>
         <div className="mt-7 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:items-end md:gap-16">
           <h2 className="section-heading max-w-2xl">{c.portfolioPre}<span className="text-accent">{c.portfolioAccent}</span></h2>
-          <p className="section-body max-w-xl">{c.portfolioBody}</p>
+          <p className="section-body max-w-xl">{linkedText(c.portfolioBody, lang)}</p>
         </div>
         <ul className="mt-12 flex flex-wrap gap-3" aria-label={c.portfolioAreasLabel}>
           {c.portfolioAreas.map((area) => <li key={area} className="eyebrow rounded-full border border-line px-5 py-4">{localizeDigits(area, lang)}</li>)}
