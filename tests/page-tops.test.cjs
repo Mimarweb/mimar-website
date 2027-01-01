@@ -32,6 +32,19 @@ test('every full-screen top picture has an up-to-date phone version', () => {
   for (const file of files) assert.ok(fs.statSync(`public${file}`).size < 250 * 1024, `${file} is over 250 KB`);
 });
 
+test('every project render has an up-to-date phone copy, and the galleries use it', () => {
+  const result = spawnSync(process.execPath, ['scripts/phone-renders.cjs', '--check'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const map = JSON.parse(fs.readFileSync('src/content/phone-renders.json', 'utf8'));
+  assert.ok(Object.keys(map).length > 80);
+  for (const [src, file] of Object.entries(map)) {
+    assert.ok(fs.statSync(`public${file}`).size < 250 * 1024, `${file} is over 250 KB`);
+    assert.ok(fs.statSync(`public${file}`).size < fs.statSync(`public${src}`).size, `${file} is not smaller than the original`);
+  }
+  // Both gallery layouts on a project page: with a story and without.
+  assert.equal(fs.readFileSync('src/components/pages/ProjectDetailView.tsx', 'utf8').match(/<PhoneRender src=\{image\}>/g)?.length, 2);
+});
+
 test('a picture with a phone version is not also preloaded in full', () => {
   const users = execFileSync('git', ['grep', '-l', '<PhoneCrop', '--', 'src/components'], { encoding: 'utf8' }).trim().split('\n');
   assert.ok(users.length >= 6);

@@ -328,6 +328,10 @@ Last updated: 28 Sep 2026.
 
 87. **Phone bar removed (31 Dec 2026, owner request).** The WhatsApp and "Get a quote" bar of point 82 is gone: on phones only the two round corner buttons of point 86 show, unchanged from the top of the page to the bottom. WhatsApp is in the contact button's menu and "Get a quote" is in the header. The `phone-bar` source no longer appears in new Analytics events or leads.
 
+88. **Lighter project renders (1 Jan 2027, owner request; not a design change).** The 89 renders over 150 KB in `public/projects/catalog` were saved again as WebP quality 80 instead of 90 (39.1 MB -> 23.8 MB; same names, same pixel sizes), from the original JPGs in git (the parent of commit 8fa26231), so nothing was compressed twice. No visible difference at 200% on the worst-scoring spots. Quality 75 was tried and starts to soften foliage. Page URLs, alt text, captions and JSON-LD are unchanged. The phone pictures were cut again with `node scripts/phone-heroes.cjs`. Save new renders at quality 80.
+
+89. **Phone copies of the project renders (1 Jan 2027, owner request; not a design change).** Phones downloaded the full 2000 px renders in the project galleries. `node scripts/phone-renders.cjs` now makes a 1080 px AVIF copy of each of the 93 renders (`public/phone-renders`, listed in `src/content/phone-renders.json`), and `PhoneRender` serves it to screens up to 640 px wide. Every other screen, the click-to-enlarge viewer, the page source `src`, JSON-LD and share images keep the original file. Used in the project galleries; not where a phone shows a tall crop (the country pages), because a 1080 px copy would be softer there. Run the script again after adding or changing a render; a test fails if it was not.
+
 ## 1. Context
 
 | Item | Value |
