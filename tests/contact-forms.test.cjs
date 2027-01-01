@@ -7,9 +7,11 @@ const { load } = require('./load.cjs');
 function endpoint({ human = { ok: true } } = {}) {
   const leads = [];
   const sent = [];
+  const checks = [];
   const route = load('src/app/api/contact/route.ts', {
-    'next/server': { NextResponse: { json: (body, init = {}) => ({ status: init.status ?? 200, body }) } },
+    'next/server': { after: task => void checks.push(task), NextResponse: { json: (body, init = {}) => ({ status: init.status ?? 200, body }) } },
     '@/lib/firebase/admin': { isFirebaseConfigured: true },
+    '@/lib/ai/lead-spam': { filterLead: async (id, enquiry) => ({ id, enquiry }) },
     '@/lib/leads': { createLead: async lead => { leads.push(lead); return 'lead1'; }, setMailStatus: async () => {} },
     '@/lib/visits': { describeRequest: () => ({}), findVisitForRequest: async () => null },
     '@/lib/mailer': { getMailer: () => ({ name: 'smtp', defaultFrom: 'site@mim.archi', send: async m => void sent.push(m) }) },
@@ -17,7 +19,7 @@ function endpoint({ human = { ok: true } } = {}) {
     '@/lib/recaptcha': { checkHuman: async () => human },
   });
   const post = body => route.POST({ headers: { get: () => null }, json: async () => body });
-  return { leads, sent, post };
+  return { leads, sent, checks, post };
 }
 
 const quote = {
@@ -95,4 +97,14 @@ test('nothing is saved or sent without consent or when the bot check fails', asy
     assert.equal(run.leads.length, 0);
     assert.equal(run.sent.length, 0);
   }
+});
+
+test('a saved enquiry is queued for the AI spam check, without its phone number being needed', async () => {
+  const { checks, sent, post } = endpoint();
+  await post({ ...quote, phone: '+923001234567' });
+  assert.equal(checks.length, 1);
+  assert.equal(sent.length, 2, 'the emails do not wait for the check');
+  const { id, enquiry } = await checks[0]();
+  assert.equal(id, 'lead1');
+  assert.equal(enquiry.organisation, 'Harbi Developments');
 });

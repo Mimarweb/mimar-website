@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { checkSpamAction } from "@/app/(site)/admin/leads/actions";
 import Breakdown from "@/components/admin/Breakdown";
 import LeadBoard, { type BoardItem } from "@/components/admin/LeadBoard";
+import SpamCheckButton from "@/components/admin/SpamCheckButton";
 import { cardClass, fieldClass, primaryButtonClass, secondaryButtonClass } from "@/components/admin/styles";
 import { requireRole } from "@/lib/admin/auth";
+import { isSpamCheckOn } from "@/lib/ai/lead-spam";
 import { listStaffEmails } from "@/lib/admin/staff";
 import { isFirebaseConfigured } from "@/lib/firebase/admin";
 import {
@@ -18,8 +21,12 @@ import {
   formatDay,
   formatValue,
   fullName,
+  isPossibleSpam,
 } from "@/lib/lead-constants";
-import { computeStats, filterLeads, isDueToday, isOverdue, listLeadsAdmin, type LeadFilters, type LeadRow } from "@/lib/leads";
+import { computeStats, filterLeads, isDueToday, isOverdue, listLeadsAdmin, needsSpamCheck, type LeadFilters, type LeadRow } from "@/lib/leads";
+
+/** The "Check leads for spam" action waits for the AI. */
+export const maxDuration = 120;
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -71,6 +78,17 @@ function formatHours(hours: number | null) {
   return `${Math.round(hours / 24)} days`;
 }
 
+/** "2-1-5-0" from checkSpamAction: moved, flagged, clear, failed. */
+function spamNote(value: string | undefined) {
+  const match = value?.match(/^(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})$/);
+  if (!match) return null;
+  const [moved, flagged, clear, failed] = match.slice(1).map(Number);
+  return [
+    `Spam check done: ${moved} moved to ${STATUS_LABELS.junk}, ${flagged} marked as possible spam, ${clear} look genuine.`,
+    failed ? `${failed} could not be checked. Try again later.` : "",
+  ].join(" ").trim();
+}
+
 export default async function AdminLeadsPage({ searchParams }: { searchParams: Promise<Params> }) {
   await requireRole("leads");
   const params = await searchParams;
@@ -79,6 +97,8 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
 
   const all: LeadRow[] = isFirebaseConfigured ? await listLeadsAdmin() : [];
   const staff = isFirebaseConfigured ? await listStaffEmails() : [];
+  const unchecked = isSpamCheckOn() ? all.filter(needsSpamCheck).length : 0;
+  const spamResult = spamNote(one(params.spam));
   const now = new Date();
   const stats = computeStats(all, now);
   const rows = filterLeads(all, filters, now);
@@ -102,6 +122,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
     followUp: isOverdue(row, now) ? "overdue" : isDueToday(row, now) ? "today" : null,
     status: row.status,
     jobSeeker: row.jobSeeker,
+    possibleSpam: isPossibleSpam(row),
   }));
 
   return (
@@ -112,6 +133,11 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
           <h1 className="mt-2 text-3xl font-medium tracking-tight">Enquiries &amp; follow-ups</h1>
         </div>
         <div className="flex flex-wrap gap-3">
+          {unchecked > 0 && (
+            <form action={checkSpamAction}>
+              <SpamCheckButton count={unchecked} />
+            </form>
+          )}
           <a href={`/admin/leads/export${query(filters)}`} className={secondaryButtonClass}>
             Export CSV
           </a>
@@ -120,6 +146,12 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
           </Link>
         </div>
       </div>
+
+      {spamResult && (
+        <p role="status" className="mt-6 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
+          {spamResult}
+        </p>
+      )}
 
       {!isFirebaseConfigured && (
         <p role="alert" className="mt-6 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
@@ -317,6 +349,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
                   <span className={`rounded-full px-3 py-1 ${STATUS_BADGE[row.status]}`}>{STATUS_LABELS[row.status]}</span>
+                  {isPossibleSpam(row) && <span className="rounded-full bg-stone-200 px-3 py-1 text-stone-700">Possible spam</span>}
                   {row.jobSeeker && <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-900">Job seeker?</span>}
                   {row.priority !== "normal" && <span className={`rounded-full px-3 py-1 ${PRIORITY_BADGE[row.priority]}`}>{row.priority}</span>}
                   {row.nextFollowUpAt && (

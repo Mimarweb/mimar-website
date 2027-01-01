@@ -28,6 +28,7 @@ export type BoardItem = {
   followUp: "overdue" | "today" | null;
   status: LeadStatus;
   jobSeeker?: boolean;
+  possibleSpam?: boolean;
 };
 
 const COLUMN_TINT: Record<LeadStatus, string> = {
@@ -112,6 +113,7 @@ export default function LeadBoard({ items }: { items: BoardItem[] }) {
                       </Link>
                       <p className="mt-0.5 truncate text-xs text-muted">{item.service || item.email}</p>
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+                        {item.possibleSpam && item.status === "new" && <span className="rounded-full bg-stone-200 px-2 py-0.5 text-stone-700">possible spam</span>}
                         {item.jobSeeker && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-900">job seeker?</span>}
                         {item.priority !== "normal" && (
                           <span className={`rounded-full px-2 py-0.5 ${PRIORITY_BADGE[item.priority]}`}>{item.priority}</span>
