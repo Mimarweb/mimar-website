@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { setJobStatusAction } from "@/app/(site)/admin/jobs/actions";
+import ApplicationList from "@/components/admin/ApplicationList";
 import { primaryButtonClass, statusBadgeClass } from "@/components/admin/styles";
 import { requireRole } from "@/lib/admin/auth";
+import { listApplicationsAdmin } from "@/lib/applications";
 import { isFirebaseConfigured } from "@/lib/firebase/admin";
 import { isJobLive, listJobsAdmin, type Job } from "@/lib/jobs";
 
@@ -17,9 +19,12 @@ function StatusButton({ job, status, label }: { job: Job; status: string; label:
   );
 }
 
+/** The rest are one click away on /admin/applications. */
+const LATEST = 20;
+
 export default async function AdminJobsPage() {
   await requireRole("jobs");
-  const jobs = isFirebaseConfigured ? await listJobsAdmin() : [];
+  const [jobs, applications] = isFirebaseConfigured ? await Promise.all([listJobsAdmin(), listApplicationsAdmin()]) : [[], []];
 
   return (
     <div>
@@ -77,6 +82,27 @@ export default async function AdminJobsPage() {
           })}
         </ul>
       )}
+
+      <section aria-labelledby="applicants" className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="applicants" className="text-xl font-medium tracking-tight">
+              Applicants
+            </h2>
+            <p className="mt-1 text-sm text-muted">Everyone who sent the form on /careers/apply, newest first.</p>
+          </div>
+          {applications.length > 0 && (
+            <Link href="/admin/applications" className="text-xs uppercase tracking-[0.14em] hover:text-accent">
+              Search and filter all {applications.length}
+            </Link>
+          )}
+        </div>
+        {applications.length === 0 ? (
+          <p className="mt-6 rounded-2xl border border-dashed border-line p-10 text-center text-sm text-muted">No applications yet.</p>
+        ) : (
+          <ApplicationList rows={applications.slice(0, LATEST)} />
+        )}
+      </section>
     </div>
   );
 }
