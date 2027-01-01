@@ -64,6 +64,7 @@ A Firebase account without a `role` claim cannot sign in to `/admin`, even if it
 - The careers page's button leads to its own form at `/careers/apply` (Arabic: `/ar/careers/apply`), separate from the client enquiry form, so job seekers never reach the sales pipeline or the project inbox. The contact page also lists `hr@mim.archi` for careers.
 - Applicants pick an open role (or "General application"), give a link to their CV or portfolio (no files are uploaded) and write a short note. The page is `noindex` and not in the sitemap.
 - Each application is **saved first** (`siteApplications` collection), then emailed to `hr@mim.archi` (set `CAREERS_TO_EMAIL` to send it elsewhere, e.g. staging), and the applicant gets a short confirmation. If the email fails or no mailer is configured the application is still saved and flagged "HR email not sent" in the list.
+- The 20 newest applicants are also listed on the Jobs page (`/admin/jobs`), under the postings.
 - `/admin/applications`: filter by status (New, Reviewing, Shortlisted, Not progressing, Hired) and search. Each application has a status and a private note. Anyone who can manage jobs (`hr`, `admin`) can use it; editors cannot.
 - Protection is the same as the contact form: per-IP and per-email limits, a hidden honeypot, field caps, and the link must be http(s).
 - A job can't use the address `/careers/apply` (it is reserved). Job pages that use "email" apply still show the careers address; roles saved with the old studio default show `hr@mim.archi` too.
