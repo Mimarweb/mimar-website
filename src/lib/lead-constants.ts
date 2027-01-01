@@ -10,6 +10,8 @@ export const LOGGABLE_TYPES = ["note", "call", "email", "meeting"] as const;
 export const ACTIVITY_TYPES = [...LOGGABLE_TYPES, "status", "assignment", "followup", "system"] as const;
 export const MAIL_STATUSES = ["sent", "failed", "skipped"] as const;
 export const LEAD_ORIGINS = ["website", "manual"] as const;
+/** What the AI spam filter (src/lib/ai/lead-spam.ts) can say about a website lead. */
+export const SPAM_VERDICTS = ["spam", "unsure", "genuine"] as const;
 export const LEAD_LANGS = ["en", "ar"] as const;
 
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
@@ -18,6 +20,8 @@ export type LoggableType = (typeof LOGGABLE_TYPES)[number];
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 export type MailStatus = (typeof MAIL_STATUSES)[number];
 export type LeadOrigin = (typeof LEAD_ORIGINS)[number];
+export type SpamVerdict = (typeof SPAM_VERDICTS)[number];
+export type SpamCheck = { verdict: SpamVerdict; reason: string; at: string };
 export type LeadLang = (typeof LEAD_LANGS)[number];
 
 export const STATUS_LABELS: Record<LeadStatus, string> = {
@@ -51,6 +55,10 @@ export const isOpenStatus = (status: LeadStatus) => OPEN_STATUSES.includes(statu
 
 /** Test submissions, made-up names and spam: kept on the board, but left out of every figure and report. */
 export const isJunkStatus = (status: LeadStatus) => status === "junk";
+
+/** The AI doubts this lead and nobody has acted on it yet. */
+export const isPossibleSpam = (lead: { status: LeadStatus; spamCheck?: SpamCheck }) =>
+  lead.status === "new" && Boolean(lead.spamCheck) && lead.spamCheck!.verdict !== "genuine";
 
 /** Badge colours, in the same family as statusBadgeClass in components/admin/styles.ts. */
 export const STATUS_BADGE: Record<LeadStatus, string> = {

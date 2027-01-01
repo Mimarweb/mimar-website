@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { AdminAuthError, assertAccess } from "@/lib/admin/auth";
+import { filterUncheckedLeads } from "@/lib/ai/lead-spam";
 import { LEAD_LANGS, LEAD_PRIORITIES, LEAD_STATUSES, LOGGABLE_TYPES } from "@/lib/lead-constants";
 import { addActivity, createLead, deleteLead, updateLead } from "@/lib/leads";
 
@@ -136,6 +137,14 @@ export async function addActivityAction(formData: FormData) {
   if (nextFollowUpAt) await updateLead(id, { nextFollowUpAt }, session.email);
   refresh(id);
   redirect(`/admin/leads/${id}?saved=1#timeline`);
+}
+
+/** Runs the AI spam filter over leads it has not read yet: older ones, or ones it failed on. */
+export async function checkSpamAction() {
+  await guard();
+  const { moved, flagged, clear, failed } = await filterUncheckedLeads();
+  refresh();
+  redirect(`/admin/leads?spam=${[moved, flagged, clear, failed].join("-")}`);
 }
 
 export async function deleteLeadAction(formData: FormData) {

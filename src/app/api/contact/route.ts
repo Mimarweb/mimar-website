@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
+import { filterLead } from "@/lib/ai/lead-spam";
 import { buildConfirmationEmail, buildLeadEmail } from "@/lib/contact-email";
 import { isFirebaseConfigured } from "@/lib/firebase/admin";
 import type { MailStatus } from "@/lib/lead-constants";
@@ -27,6 +28,9 @@ import { contact, services } from "@/lib/site-config";
  * Storage: each valid submission is first saved as a lead in Firestore (shown
  * in /admin/leads), so an email that lands in spam - or fails to send - never
  * loses the enquiry. A failed save never blocks the email.
+ *
+ * Spam: once the visitor has their answer, an AI check (src/lib/ai/lead-spam.ts) moves clear
+ * spam to "Dummy / spam" in /admin/leads. It never holds up or stops an email.
  *
  * Delivery: each valid submission is emailed to the studio inbox
  * (contact.email, info@mim.archi), with the visitor's address as Reply-To, and
@@ -187,6 +191,10 @@ export async function POST(req: Request) {
       // Log the reason only - never the visitor's details. The email below still goes out.
       console.error("[contact] Could not save the lead", err instanceof Error ? err.message : err);
     }
+  }
+  if (leadId) {
+    const id = leadId;
+    after(() => filterLead(id, { ...enquiry, organisation: isQuote ? enquiry.organisation : undefined }));
   }
   const markMail = async (status: MailStatus) => {
     if (!leadId) return;

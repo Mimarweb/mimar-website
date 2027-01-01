@@ -18,6 +18,7 @@ import {
   type LeadStatus,
   type LoggableType,
   type MailStatus,
+  type SpamCheck,
 } from "@/lib/lead-constants";
 
 /**
@@ -81,6 +82,8 @@ export type Lead = {
   /** Set when the message or the visit looks like a job seeker (see classifyLead). Never changes the status. */
   jobSeeker?: boolean;
   jobSeekerReasons?: string[];
+  /** The AI spam filter's verdict (src/lib/ai/lead-spam.ts). Absent until it has read the lead. */
+  spamCheck?: SpamCheck;
   /** What the server learned from the submitting request itself: IP, geography, language, device. Website leads only. */
   client?: RequestInfo;
   /** The visitor's journey that day, copied from src/lib/visits.ts at submission. Absent when nothing was tracked. */
@@ -100,10 +103,10 @@ export type LeadFormType = "contact" | "quote";
 const COLLECTION = process.env.SITE_LEADS_COLLECTION?.trim() || "siteLeads";
 
 const ROW_FIELDS = [
-  "firstName", "lastName", "email", "emailLower", "phone", "service", "source", "message", "lang", "origin", "formType",
+  "firstName", "lastName", "email", "emailLower", "phone", "service", "source", "message", "organisation", "lang", "origin", "formType",
   "mailStatus", "status", "priority", "assignee", "tags", "value", "currency", "nextFollowUpAt",
   "firstContactedAt", "lastContactedAt", "lostReason", "createdAt", "updatedAt", "updatedBy",
-  "jobSeeker", "jobSeekerReasons", "client.country", "client.city", "visit.channel", "visit.landingPath",
+  "jobSeeker", "jobSeekerReasons", "spamCheck", "client.country", "client.city", "visit.channel", "visit.landingPath",
   "visit.referrer", "visit.utm",
 ] as const;
 
@@ -224,6 +227,37 @@ export async function setMailStatus(id: string, mailStatus: MailStatus) {
   await col().doc(id).update({ mailStatus });
 }
 
+/**
+ * Saves the AI spam filter's verdict. A "spam" lead moves to Dummy / spam, but only while it is untouched:
+ * still new, with no owner and nothing logged by staff. Returns whether it moved.
+ */
+export async function recordSpamCheck(id: string, check: Omit<SpamCheck, "at">): Promise<boolean> {
+  const ref = col().doc(id);
+  const doc = await ref.get();
+  if (!doc.exists) return false;
+  const lead = leadFromDoc(id, doc.data()!);
+
+  const now = new Date().toISOString();
+  const update: Record<string, unknown> = { spamCheck: { ...check, at: now } };
+  const untouched = lead.status === "new" && !lead.assignee && !lead.activities.some((entry) => entry.by.includes("@"));
+  const move = check.verdict === "spam" && untouched;
+  if (move) {
+    update.status = "junk";
+    update.updatedAt = now;
+    update.activities = FieldValue.arrayUnion(activity("status", `AI spam filter moved this to ${STATUS_LABELS.junk}: ${check.reason}`, "system", now));
+  }
+  await ref.update(update);
+  return move;
+}
+
+/** Website leads still in New that the AI spam filter has not read, newest first. */
+export async function listUncheckedLeads(): Promise<LeadRow[]> {
+  return (await listLeadsAdmin()).filter(needsSpamCheck);
+}
+
+export const needsSpamCheck = (lead: Pick<LeadRow, "status" | "origin" | "spamCheck">) =>
+  lead.status === "new" && lead.origin !== "manual" && !lead.spamCheck;
+
 export type LeadPatch = {
   status?: LeadStatus;
   priority?: LeadPriority;
@@ -259,6 +293,8 @@ export async function updateLead(id: string, patch: LeadPatch, by: string): Prom
     const untouched = lead.status === "new" || isJunkStatus(lead.status);
     const responded = patch.status !== "new" && !isJunkStatus(patch.status);
     if (untouched && responded && !lead.firstContactedAt) update.firstContactedAt = now;
+    // Staff took it out of spam: their word replaces the AI's, so it is not labelled or moved again.
+    if (isJunkStatus(lead.status)) update.spamCheck = { verdict: "genuine", reason: "Taken out of spam by staff.", at: now } satisfies SpamCheck;
   }
   if (patch.priority && patch.priority !== lead.priority) {
     update.priority = patch.priority;

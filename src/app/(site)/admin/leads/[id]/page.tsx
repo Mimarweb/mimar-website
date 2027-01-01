@@ -25,6 +25,7 @@ import {
   formatDay,
   formatWhen,
   fullName,
+  isPossibleSpam,
 } from "@/lib/lead-constants";
 import { getLeadAdmin, getRelatedByEmail, isDueToday, isOverdue } from "@/lib/leads";
 
@@ -70,6 +71,7 @@ export default async function AdminLeadPage({
             {lead.priority !== "normal" && <span className={`rounded-full px-3 py-1 ${PRIORITY_BADGE[lead.priority]}`}>{lead.priority} priority</span>}
             {overdue && <span className="rounded-full bg-red-50 px-3 py-1 text-red-800">Follow-up overdue</span>}
             {isDueToday(lead) && <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-900">Follow-up due today</span>}
+            {isPossibleSpam(lead) && <span className="rounded-full bg-stone-200 px-3 py-1 text-stone-700">Possible spam</span>}
             {lead.jobSeeker && <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-900">Likely job seeker</span>}
             {lead.lang === "ar" && <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">Arabic site</span>}
             {lead.origin === "manual" && <span className="rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">Added manually</span>}
@@ -158,6 +160,11 @@ export default async function AdminLeadPage({
             <p dir="auto" className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed">
               {lead.message}
             </p>
+            {lead.spamCheck && (isPossibleSpam(lead) || lead.status === "junk") && (
+              <p className="mt-4 border-t border-line pt-4 text-xs text-muted">
+                AI spam check: {lead.spamCheck.reason} If this is a real enquiry, change its status.
+              </p>
+            )}
           </section>
 
           <VisitorCard lead={lead} />
