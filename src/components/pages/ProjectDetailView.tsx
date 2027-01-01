@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "@/components/ui/Link";
 import HeroReveal from "@/components/ui/HeroReveal";
 import PhoneCrop from "@/components/ui/PhoneCrop";
+import PhoneRender from "@/components/ui/PhoneRender";
 import Reveal from "@/components/ui/Reveal";
 import { creativeWorkJsonLd, faqJsonLd, jsonLdScript } from "@/lib/seo";
 import { projects as fallbackProjects, type Project } from "@/lib/site-config";
@@ -176,14 +177,16 @@ export default function ProjectDetailView({
                                 style={{ filter: "blur(40px) brightness(0.9)" }}
                               />
                             )}
-                            <Image
-                              src={image}
-                              alt={alt}
-                              fill
-                              unoptimized
-                              sizes={sizes}
-                              className={fit === "extend" ? "object-cover md:object-contain" : "object-cover"}
-                            />
+                            <PhoneRender src={image}>
+                              <Image
+                                src={image}
+                                alt={alt}
+                                fill
+                                unoptimized
+                                sizes={sizes}
+                                className={fit === "extend" ? "object-cover md:object-contain" : "object-cover"}
+                              />
+                            </PhoneRender>
                           </button>
                           {view && (
                             <figcaption className="mt-4 max-w-xl">
@@ -204,14 +207,16 @@ export default function ProjectDetailView({
               {gallery.map((image, index) => (
                 <Reveal key={image} delay={(index % 2) * 0.05} className={index % 3 === 0 ? "md:col-span-2" : ""}>
                   <div className={`motion-media relative ${index % 3 === 0 ? "aspect-[1.75]" : "aspect-[1.25]"}`}>
-                    <Image
-                      src={image}
-                      alt={projectGalleryAlt(project, lang, index + 1)}
-                      fill
-                      unoptimized
-                      sizes={index % 3 === 0 ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
-                      className="object-contain"
-                    />
+                    <PhoneRender src={image}>
+                      <Image
+                        src={image}
+                        alt={projectGalleryAlt(project, lang, index + 1)}
+                        fill
+                        unoptimized
+                        sizes={index % 3 === 0 ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
+                        className="object-contain"
+                      />
+                    </PhoneRender>
                   </div>
                 </Reveal>
               ))}
